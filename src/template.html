@@ -252,11 +252,11 @@ h2{font-size:15px;margin:0 0 8px}
     <h2>Testni izpiti</h2>
     <p class="small muted" style="margin-top:0">Pravi izpit je ustni, zato so tu vprašanja z izbiro odgovora za hitro preverjanje, v zavihku Ustni del pa vadiš odgovarjanje z lastnimi besedami. Cilj: vsaj 85 %.</p>
     <div class="grid2">
-      <button class="btn primary" data-t="exam">Nov testni izpit (24)</button>
+      <button class="btn primary" data-t="exam">Nov testni izpit (30)</button>
       <button class="btn" data-t="all">Vsa vprašanja</button>
       <button class="btn" data-t="s1">Pravila o radijski službi</button>
       <button class="btn" data-t="s2">Osnove radiotelefonije</button>
-      <button class="btn" data-t="s3">Delo na postaji</button>
+      <button class="btn" data-t="s3">Delo na VHF GMDSS postaji</button>
       <button class="btn" data-t="wrong">Ponovi napačne</button>
     </div>
     <div class="small muted" id="bestLbl" style="margin-top:10px"></div>
@@ -702,106 +702,196 @@ setInterval(()=>{if(R&&!R.screen&&R.holding===null)render();},15000);
 
 /* ---------- QUESTION BANK ---------- */
 const Q=[
-// 1 Pravila o radijski službi
+// ===== 1 Pravila o radijski službi (sistem GMDSS, pravila, kanali, jezik, postopki) =====
 [1,"Kaj pomeni kratica GMDSS?",["Global Maritime Distress and Safety System","General Marine DSC Safety Service","Global Mobile Digital Signalling System","Ground Maritime Distress Signal Service"],"Svetovni pomorski sistem za stisko in varnost."],
 [1,"Katera mednarodna konvencija določa GMDSS?",["SOLAS","MARPOL","COLREG","STCW"],"GMDSS je v poglavju IV konvencije SOLAS."],
+[1,"Katera organizacija je sprejela konvencijo SOLAS?",["IMO – Mednarodna pomorska organizacija","ITU – Mednarodna telekomunikacijska zveza","Evropska unija","Uprava RS za pomorstvo"],"ITU ureja frekvence in Radijski pravilnik, IMO pa SOLAS in SMCP."],
+[1,"Za katera plovila je oprema GMDSS po SOLAS obvezna?",["Tovorne ladje z 300 BT ali več in potniške ladje z več kot 12 potniki (mednarodna plovba)","Vse čolne, daljše od 7 m","Samo vojaške ladje","Vsa plovila z motornim pogonom"],"Čolni so neSOLAS plovila; če pa imajo VHF DSC postajo, mora biti na krovu oseba s potrdilom."],
 [1,"Kaj je morsko področje A1?",["Področje v dosegu vsaj ene obalne VHF postaje s stalno DSC stražo","Področje v dosegu obalne MF DSC postaje","Področje satelitskega pokritja Inmarsat","Polarno področje"],"A1 = VHF DSC, približno 20–30 NM od obale."],
 [1,"V katerem morskem področju je slovensko morje?",["A1","A2","A3","A4"],"Ves vzhodni Jadran je A1."],
-[1,"Do kod približno sega področje A2?",["100–150 NM od obalne MF postaje","20–30 NM","Med 70° S in 70° J","Celotna Zemlja"],"A2 pokriva obalna postaja MF DSC."],
+[1,"Do kod približno sega področje A2?",["Do ~150 NM od obalne MF postaje","20–30 NM","Med 70° S in 70° J","Celotna Zemlja"],"A2 pokriva obalna postaja MF DSC."],
 [1,"Koliko funkcij ima GMDSS?",["9","5","7","12"],"Alarmiranje (3 smeri), SAR koordinacija, on-scene, lociranje, MSI, splošne zveze, most–most."],
 [1,"Kaj od naštetega NI funkcija GMDSS?",["Sledenje plovil za carinske namene","Alarmiranje ladja–obala","Oddajanje pomorskih varnostnih informacij (MSI)","Komunikacije most–most"],"Carina ni funkcija GMDSS."],
+[1,"Katero potrdilo velja za operaterja na SOLAS ladji samo v področju A1?",["ROC – Restricted Operator's Certificate","GOC – General Operator's Certificate","LRC – Long Range Certificate","SRC – Short Range Certificate"],"SOLAS: GOC (vsa področja), ROC (A1). NeSOLAS: LRC (vsa), SRC (A1)."],
+[1,"Kateremu mednarodnemu potrdilu je vsebinsko najbližje slovensko potrdilo VHF GMDSS?",["SRC – Short Range Certificate","GOC – General Operator's Certificate","LRC – Long Range Certificate","STCW – potrdilo za častnika straže"],"Velja za VHF postajo v A1 na neSOLAS plovilih; v nekaterih državah ga ne priznavajo."],
+[1,"Najmanj koliko let mora biti star kandidat za izpit VHF GMDSS?",["16","18","14","21"],"Pravilnik o upravljanju s čolni, čl. 23."],
+[1,"Ali je tečaj pred izpitom VHF GMDSS obvezen?",["Ne","Da, vedno","Da, za mlajše od 18 let","Da, samo za praktični del"],"Čl. 23: tečaj ni obvezen."],
+[1,"Iz česa je sestavljen izpit VHF GMDSS?",["Iz ustnega teoretičnega dela in praktičnega dela na postaji ali simulatorju","Samo iz pisnega testa","Samo iz praktičnega dela","Iz pisnega testa in vožnje s čolnom"],"Čl. 25: teorija ustno (vsi trije predmeti), praksa na postaji VHF GMDSS ali simulatorju."],
+[1,"Padel si en predmet. Kdaj lahko opravljaš popravni izpit?",["Najprej po 14 dneh in najkasneje v 2 mesecih","Takoj naslednji dan","Šele po 6 mesecih","Popravnega izpita ni"],"Čl. 10. Če popravnega ne opraviš, izpita nisi opravil; nov izpit po 30 dneh."],
 [1,"Kaj je MMSI?",["9-mestna identifikacijska številka postaje v pomorski službi","Klicni znak plovila","Serijska številka postaje","Številka vpisa čolna v vpisnik"],"Maritime Mobile Service Identity — vpisan v DSC postajo."],
 [1,"Katere so prve tri števke MMSI slovenske ladijske postaje (MID)?",["278","238","247","228"],"278 = Slovenija; 238 = Hrvaška; 247 = Italija."],
 [1,"Kakšna je oblika MMSI obalne postaje?",["00 + MID + 4 števke","0 + MID + 5 števk","MID + 6 števk","111 + MID + 3 števke"],"Npr. MRCC Koper 002780200."],
 [1,"Komu pripada MMSI 027812345?",["Skupini ladij","Obalni postaji","SAR letalu","Posamezni ladji"],"Ena začetna ničla = skupina."],
 [1,"Komu pripada MMSI 002780200?",["MRCC Koper","Luki Koper","Slovenski vojski","Skupini slovenskih jaht"],"Obalna postaja (00 + 278 + 0200), MRCC Koper."],
 [1,"S katerimi števkami se začne MMSI AIS-SART naprave?",["970","972","974","111"],"970 AIS-SART, 972 MOB, 974 EPIRB-AIS."],
+[1,"Kje lahko MRCC po MMSI poišče podatke o ladijski postaji?",["V javni bazi ITU (MARS)","V sistemu NAVTEX","V dnevniku obalne postaje","Nikjer, MMSI je tajen"],"AKOS sporoči MMSI ITU, zato je dostopen vsem MRCC."],
 [1,"Kdo v Sloveniji izda potrdilo o usposobljenosti za upravljanje s postajo VHF GMDSS?",["Uprava RS za pomorstvo (URSP)","AKOS","MRCC Koper","Ministrstvo za notranje zadeve"],"Izpit in potrdilo: URSP v Kopru."],
 [1,"Kdo izda dovoljenje za radijsko postajo na plovilu (s klicnim znakom in MMSI)?",["AKOS","URSP","Luka Koper","Policija"],"AKOS upravlja radijski spekter."],
 [1,"Kakšna je mednarodna predpona klicnih znakov Slovenije?",["S5","9A","OE","I"],"9A Hrvaška, OE Avstrija, I Italija."],
+[1,"S čim se identificiraš pri klicu v stiski, nujnosti in varnosti?",["Z imenom plovila, klicnim znakom in MMSI","Samo z imenom plovila","Samo z MMSI","Z imenom in pristaniščem vpisa"],"Vsi trije identifikatorji; ime vsaj trikrat."],
+[1,"Kolikokrat izgovoriš svojo identifikacijo, ko klicana postaja tvoj klic pričakuje (zveza je vzpostavljena)?",["Enkrat","Dvakrat","Trikrat","Petkrat"],"3× stiska/nujnost/varnost ali slabe razmere, 2× ko nisi prepričan o identiteti, 1× ko te pričakujejo."],
+[1,"Kolikokrat ponoviš identifikacijo, ko nisi prepričan o identiteti klicane postaje?",["Dvakrat","Enkrat","Trikrat","Ni pomembno"],"Po gradivu tečaja."],
 [1,"Pravilen vrstni red prioritet sporočil je:",["Stiska – nujnost – varnost – rutina","Nujnost – stiska – varnost – rutina","Varnost – stiska – nujnost – rutina","Stiska – varnost – nujnost – rutina"],"MAYDAY → PAN PAN → SECURITE → rutina."],
 [1,"Kateri signal uporabiš za sporočilo NUJNOSTI?",["PAN PAN","MAYDAY","SECURITE","MAYDAY RELAY"],"PAN PAN = urgency."],
 [1,"Kateri signal uporabiš za VARNOSTNO sporočilo?",["SECURITE","PAN PAN","MAYDAY","SEELONCE"],"SECURITE = safety (navigacijsko ali vremensko opozorilo)."],
 [1,"Kdaj je upravičen MAYDAY?",["Ko plovilu ali osebi grozi resna in neposredna nevarnost in je potrebna takojšnja pomoč","Ko odpove motor v mirnem morju","Ko opaziš plavajoč hlod","Ko potrebuješ zdravniški nasvet za lažjo poškodbo"],"Stiska = resna IN neposredna nevarnost."],
 [1,"Član posadke se je poškodoval in potrebuješ zdravniški nasvet. Katero prioriteto uporabiš?",["Nujnost (PAN PAN)","Stisko (MAYDAY)","Varnost (SECURITE)","Rutino"],"Nujno, a brez neposredne življenjske nevarnosti."],
+[1,"Potrebuješ zdravniški nasvet. Koga pokličeš?",["MRCC Koper, ki te poveže z zdravnikom","Luko Koper na kanalu 12","Vse postaje z MAYDAY","AKOS"],"Nasloviš MRCC KOPER ×3 in poveš I REQUIRE MEDICAL ADVICE."],
 [1,"Kaj pomeni tajnost zvez?",["Vsebine zvez, ki niso namenjene tebi, ne smeš razkrivati ali izkoriščati","Zveze smeš snemati in deliti","Tajnost velja samo za vojaške zveze","Na kanalu 16 tajnost ne velja"],"Določa jo Radijski pravilnik ITU."],
+[1,"Kaj od naštetega je prepovedano?",["Oddajanje lažnih ali zavajajočih signalov","Poslušanje kanala 16","Uporaba delovnega kanala po klicu","Oddajanje z 1 W v marini"],"Prepovedano je tudi nepotrebno oddajanje, prekrivanje signalov in oddajanje brez identifikacije."],
 [1,"Kdo odloči o pošiljanju alarma v stiski?",["Poveljnik oz. voditelj čolna","Vsak član posadke","MRCC","Lastnik čolna, četudi ni na krovu"],"Postaja je pod nadzorom poveljnika."],
 [1,"Kateri čas uporabljaš v zvezah v stiski?",["UTC","Lokalni čas","Čas v pristanišču vpisa","Kateri koli, da je dogovorjen"],"Vse zveze v sili in dnevniki: UTC."],
+[1,"Poleti je v Sloveniji ura 14:00. Koliko je UTC?",["12:00","13:00","14:00","16:00"],"Poleti LT = UTC + 2."],
+[1,"Pozimi je 10:00 UTC. Koliko je ura v Sloveniji?",["11:00","10:00","12:00","09:00"],"Pozimi LT = UTC + 1."],
+[1,"S kakšno močjo začneš rutinski klic?",["Z 1 W; na 25 W preklopiš, če sogovornika ne dosežeš","Vedno s 25 W","S 5 W","Z največjo možno močjo"],"Izjema: klic v stiski, nujnosti in varnosti gre z 25 W."],
 [1,"Ali smeš preverjati postajo (radio check) na kanalu 16?",["Ne, uporabiš delovni kanal","Da, vedno","Da, vendar samo ponoči","Samo na kanalu 70"],"Kanal 16 je za klic in sporočila v sili."],
 [1,"Kateri kanal mora VHF DSC postaja med plovbo neprekinjeno spremljati?",["70","16 z dvojnim spremljanjem 13","06","72"],"DSC sprejemnik samodejno posluša kanal 70; kanal 16, kolikor je mogoče."],
-[1,"Kaj je MRCC?",["Pomorski center za koordinacijo iskanja in reševanja","Mednarodni register čolnov","Pomorska policijska enota","Obalna radijska postaja za javne zveze"],"Maritime Rescue Coordination Centre."],
+[1,"Kaj je MRCC?",["Pomorski center za koordinacijo iskanja in reševanja","Mednarodni register čolnov","Pomorska policijska enota","Obalna radijska postaja za javne zveze"],"Maritime Rescue Coordination Centre; podcenter je MRSC."],
 [1,"Kaj velja za oddajanje brez identifikacije?",["Prepovedano je","Dovoljeno na delovnih kanalih","Dovoljeno pri rutinskih zvezah","Dovoljeno z ročno postajo"],"Vsaka oddaja mora vsebovati identifikacijo."],
-// 2 Osnove radiotelefonije
+[1,"Zakaj je VHF postaja za varnost boljša od mobilnega telefona?",["Klic v stiski slišijo vsa plovila v dosegu in obalna postaja","Telefon ima na morju večji doseg","VHF deluje brez antene","VHF zveze so zasebne"],"Telefon nima funkcije za stisko, signal je nezanesljiv, bližnja plovila klica ne slišijo."],
+[1,"Kateri razred emisije uporablja govor na pomorskem VHF?",["G3E (fazna/frekvenčna modulacija)","J3E (SSB)","A1A (Morse)","F1B (telegraf)"],"J3E je SSB govor na MF/HF."],
+[1,"Kateri razred emisije uporablja DSC na kanalu 70?",["G2B","G3E","J3E","A3E"],"G3E je govor; F1B je DSC na MF/HF in NAVTEX."],
+[1,"Kaj je javna korespondenca?",["Plačljive telefonske zveze in radiotelegrami prek obalne radijske postaje","Pogovori med jahtami na kanalu 72","Promet v stiski","Oddajanje vremenske napovedi"],"Poteka na dupleks kanalih (npr. 24–28)."],
+[1,"Kaj je radiotelegram?",["Pisno sporočilo, poslano prek obalne radijske postaje naslovniku na kopnem","DSC klic vsem ladjam","NAVTEX sporočilo","Glasovni MAYDAY"],"Del javne korespondence; danes redek."],
+[1,"Pravilen vrstni red delov radiotelegrama je:",["Uvod (preambula) – naslov – besedilo – podpis","Naslov – podpis – besedilo – uvod","Besedilo – naslov – uvod – podpis","Podpis – uvod – naslov – besedilo"],"Uvod vsebuje številko, ime ladje, število besed, datum in čas."],
+[1,"Kaj so MSI?",["Pomorske varnostne informacije: navigacijska in vremenska opozorila, napovedi, nujna obvestila","MMSI številke skupin","Mednarodni signalni kodeks","Inmarsat satelitski sistem"],"Maritime Safety Information — sprejemaš jih z NAVTEX in VHF."],
+[1,"Kako izveš za vremensko napoved ali navigacijsko opozorilo obalne postaje na VHF?",["Napovedano je na kanalu 16, oddano na delovnem kanalu obalne postaje","Samo na kanalu 70","Samo po telefonu","Na kanalu 13"],"Kanal 16 ostane prost; sporočilo je na delovnem kanalu."],
+[1,"V katerem območju METAREA je Jadran?",["METAREA III (Sredozemlje)","METAREA I","METAREA VIII","METAREA XI"],"Sredozemlje in Črno morje sta METAREA/NAVAREA III."],
+// kanali
+[1,"Za kaj je namenjen kanal 70?",["Samo za DSC digitalne klice","Za klic in stisko z govorom","Za pogovore med ladjami","Za marine"],"Na kanalu 70 govor ni dovoljen."],
+[1,"Za kaj je namenjen kanal 16?",["Za stisko, nujnost, varnost in klicanje z govorom","Samo za DSC","Za javne zveze z obalno postajo","Za pogovore na krovu"],"156,800 MHz."],
+[1,"Kanal 13 je namenjen:",["Zvezam most–most za navigacijsko varnost","Stiski","DSC","Zvezam s pristaniščem v Kopru"],"Navadno z 1 W."],
+[1,"Kanal 06 se uporablja za:",["Zveze med ladjami in zveze SAR na kraju nesreče","DSC","Javne zveze","Vremenska poročila"],"Tudi za zveze z letali SAR."],
+[1,"Na katerem kanalu kličeš marino v Sloveniji ali na Hrvaškem?",["17","16","70","13"],"Po gradivu tečaja; javni privezi so na kanalu 9."],
+[1,"Kateri kanali se vedno oddajajo z 1 W?",["15, 17, 75 in 76","16 in 70","06, 08 in 72","24–28"],"15 in 17 sta za komunikacijo na krovu, 75 in 76 sta sosednja kanalu 16."],
+[1,"Kanali 24–28 so:",["Dupleks kanali za javne zveze z obalnimi postajami","Simpleks kanali med ladjami","DSC kanali","Kanali za AIS"],"Na njih se dve plovili ne moreta pogovarjati."],
+// jezik in postopki
+[1,"Kaj pomeni proceduralna beseda OVER?",["Končal sem, pričakujem odgovor","Zveza je končana","Ponovi","Počakaj"],"OVER = SPREJEM."],
+[1,"Kako pravilno zaključiš zvezo?",["OUT","OVER AND OUT","OVER","FINISHED"],"»Over and out« je protislovje."],
+[1,"Slovenska proceduralna beseda za OVER je:",["SPREJEM","KONEC","SPREJETO","PONOVI"],"OUT = KONEC, THIS IS = TUKAJ JE, ALL STATIONS = VSEM POSTAJAM."],
+[1,"Slovenska proceduralna beseda za OUT je:",["KONEC","SPREJEM","TUKAJ JE","ODJAVA"],"S KONEC zaključiš zvezo."],
+[1,"Kaj pomeni SAY AGAIN?",["Ponovi","Ponavljam","Popravek","Počakaj"],"I SAY AGAIN = ponavljam."],
+[1,"Kaj pomeni SEELONCE MAYDAY?",["Ukaz za tišino, ki ga da postaja v stiski ali postaja, ki vodi reševanje","Konec prometa v stiski","Omejen promet je dovoljen","Prošnja za ponovitev"],"Na tečaju: v praksi ga odda obalna postaja, ki vodi reševanje. Druga postaja uporabi SEELONCE DISTRESS."],
+[1,"Kdo sme oddati SEELONCE DISTRESS?",["Katerakoli postaja (plovilo) blizu nesreče","Samo MRCC","Samo plovilo v stiski","Nihče"],"SEELONCE MAYDAY, PRUDONCE in SEELONCE FEENEE odda postaja, ki vodi reševanje."],
+[1,"Kaj pomeni SEELONCE FEENEE?",["Promet v stiski je končan","Tišina na kanalu","Omejen promet je dovoljen","Napaka v sporočilu"],"Kanal 16 je spet prost."],
+[1,"Kaj pomeni PRUDONCE?",["Omejen (nujen) promet je spet dovoljen","Popolna tišina","Konec stiske","Prošnja za pomoč"],"Promet v stiski še traja, vendar ni več popolne tišine."],
+[1,"Kdo konča promet v stiski s SEELONCE FEENEE?",["Postaja, ki je vodila promet v stiski (običajno MRCC)","Katerakoli ladja","Plovilo, ki je poslalo MAYDAY RELAY","Nihče, promet se konča sam"],"Kanal je nato prost."],
+[1,"Katera beseda črkovalne abecede je za Q?",["Quebec","Queen","Quiet","Quintus"],"Q = Quebec."],
+[1,"Katera beseda črkovalne abecede je za W?",["Whiskey","Water","Wolf","Wind"],"W = Whiskey."],
+[1,"Kako črkuješ šumnik Č?",["Kot C – Charlie","Kot »Che«","Kot »Chocolate«","Šumnikov ne črkuješ"],"Šumnike črkuješ kot sičnike: Š = Sierra, Ž = Zulu."],
+[1,"Kako izgovoriš kanal 72?",["»seven two«","»seventy-two«","»seven-ty two«","»double seven«"],"Številke vedno posamično."],
+[1,"Kako po SMCP izgovoriš kurz 150°?",["»one five zero degrees«","»one hundred fifty degrees«","»fifteen zero degrees«","»one fifty«"],"Števke posamično; 2,5 = »two decimal five«."],
+[1,"Kaj sledi besedam I SPELL?",["Črkovanje s črkovalno abecedo","Ponovitev sporočila","Številka kanala","Položaj"],"Npr. ime čolna ali klicni znak."],
+[1,"Slišijo te odlično. Kaj odgovori druga postaja na HOW DO YOU READ?",["I READ YOU FIVE","I READ YOU ONE","LOUD AND CLEAR OUT","RECEIVED OVER AND OUT"],"Lestvica 1 (komaj zaznavno) do 5 (odlično)."],
+[1,"Kaj pomeni odgovor »I read you two«?",["Signal je šibek (slab)","Signal je odličen","Ponovi dvakrat","Pokliči čez dve minuti"],"SMCP: 1 bad, 2 poor, 3 fair, 4 good, 5 excellent."],
+[1,"Kolikokrat največ izgovoriš ime klicane postaje pri rutinskem klicu?",["3-krat","1-krat","5-krat","Dokler ne odgovori"],"In svoje ime prav tako do 3-krat."],
+[1,"Klicana postaja ne odgovori. Kaj velja (ITU)?",["Klic ponoviš do 3-krat v razmaku 2 min, nato premor vsaj 3 min","Kličeš neprekinjeno","Takoj pošlješ PAN PAN","Ponoviš čez 10 s"],"ITU-R M.1171."],
+[1,"Kateri označevalec sporočila (SMCP) uporabiš, ko napoveš lasten manever, npr. »I will reduce my speed«?",["INTENTION","INSTRUCTION","ADVICE","REQUEST"],"INTENTION = napoved lastnega navigacijskega dejanja."],
+[1,"Kateri označevalec sporočila sme uporabiti le pooblaščena postaja (npr. VTS) in je zavezujoč?",["INSTRUCTION","ADVICE","INFORMATION","WARNING"],"ADVICE je le priporočilo; odločitev ostane prejemniku."],
+[1,"Kako po SMCP vprašaš za dovoljenje za vplutje v plovni kanal?",["»QUESTION. Do I have permission to enter the fairway?«","»May I enter the fairway?«","»Can I enter, please?«","»Should I enter the fairway?«"],"SMCP se izogiba besedam may, might, should, could, can."],
+[1,"Narobe si povedal hitrost. Kako po SMCP popraviš?",["»Mistake. Correction, my speed is …«","»Sorry, I mean …«","»Over and out«","»Say again«"],"Po besedi Correction poveš popravljen del sporočila."],
+[1,"Kako po SMCP podaš položaj glede na svetilnik?",["S smerjo OD svetilnika (360°, pravi sever) in razdaljo","S smerjo DO svetilnika v kompasnih rumbih","Samo z razdaljo","S koordinatami svetilnika"],"Npr. »bearing 137 degrees from Big Head lighthouse, distance 2.4 nautical miles«."],
+
+// ===== 2 Osnove radiotelefonije =====
+[2,"Kaj so radijski valovi?",["Elektromagnetno valovanje","Zvočno valovanje","Valovanje morske gladine","Enosmerni tok v kablu"],"Izmenično električno in magnetno polje, ki se širi s svetlobno hitrostjo."],
+[2,"S kakšno hitrostjo se širijo radijski valovi?",["~300 000 km/s","~340 m/s","~30 000 km/s","~3 000 km/s"],"Svetlobna hitrost; 340 m/s je hitrost zvoka."],
+[2,"Kakšna je zveza med valovno dolžino (λ), hitrostjo (c) in frekvenco (f)?",["λ = c / f","λ = c × f","λ = f / c","λ = c – f"],"Praktično: λ [m] = 300 / f [MHz]."],
+[2,"Kolikšna je približno valovna dolžina kanala 16 (156,8 MHz)?",["1,9 m","19 m","19 cm","190 m"],"300 / 156,8 ≈ 1,9 m."],
+[2,"Kaj se zgodi z valovno dolžino, ko frekvenca naraste?",["Se skrajša","Se podaljša","Ostane enaka","Postane nič"],"Višja frekvenca = krajši val."],
+[2,"Enota za frekvenco je:",["Hertz (Hz)","Watt (W)","Volt (V)","Amper-ura (Ah)"],"1 MHz = 1 000 000 Hz."],
 [2,"V katerem frekvenčnem pasu deluje pomorski VHF?",["156–174 MHz","87,5–108 MHz","2–30 MHz","406 MHz"],"87,5–108 je FM radio, 2–30 MHz je MF/HF."],
+[2,"Kateri pas ima valovne dolžine od 10 do 1 m (30–300 MHz)?",["VHF","HF","MF","SHF"],"VHF = Very High Frequency, ultrakratki valovi."],
+[2,"V kateri frekvenčni pas spada NAVTEX na 518 kHz?",["MF (srednji valovi)","VHF","HF","SHF"],"MF = 300 kHz – 3 MHz."],
+[2,"Kateri valovi se odbijajo od ionosfere in omogočajo zveze po vsem svetu?",["HF (kratki valovi)","VHF","UHF","SHF"],"Zato je HF oprema za A3/A4."],
 [2,"Kako se širijo VHF valovi?",["Premočrtno (vidna linija)","Z odbojem od ionosfere","Kot površinski val okoli Zemlje","Enako dobro za ovire"],"Zato je doseg odvisen od višine anten."],
 [2,"Od česa je predvsem odvisen doseg VHF zveze?",["Od višine anten","Od izbranega kanala","Od vremena","Od glasnosti zvočnika"],"d ≈ 2,5 × (√h1 + √h2) NM."],
 [2,"Antena čolna je na 4 m, obalne postaje na 100 m. Približen doseg?",["30 NM","10 NM","60 NM","100 NM"],"2,5 × (2 + 10) = 30 NM."],
-[2,"Največja oddajna moč fiksne pomorske VHF postaje je:",["25 W","1 W","5 W","100 W"],"Nizka moč je 1 W."],
+[2,"Koliko kanalov ima mednarodni pomorski VHF?",["57 (1–28 in 60–88)","16","99","120"],"V ZDA in Kanadi so nekateri kanali drugačni."],
+[2,"Največja oddajna moč fiksne pomorske VHF postaje je:",["25 W","1 W","5 W","100 W"],"Nizka moč je 1 W; ročna postaja 5–6 W."],
 [2,"Zakaj v marini oddajaš z nizko močjo (1 W)?",["Da ne motiš drugih postaj","Da prihraniš gorivo","Ker je obvezno samo ponoči","Ker 25 W ne deluje blizu obale"],"Kratka razdalja → najmanjša potrebna moč."],
-[2,"Za kaj je namenjen kanal 70?",["Samo za DSC digitalne klice","Za klic in stisko z govorom","Za pogovore med ladjami","Za marine"],"Na kanalu 70 govor ni dovoljen."],
-[2,"Za kaj je namenjen kanal 16?",["Za stisko, nujnost, varnost in klicanje z govorom","Samo za DSC","Za javne zveze z obalno postajo","Za pogovore na krovu"],"156,800 MHz."],
-[2,"Kanal 13 je namenjen:",["Zvezam most–most za navigacijsko varnost","Stiski","DSC","Zvezam s pristaniščem v Kopru"],"Navadno z 1 W."],
-[2,"Kanal 06 se uporablja za:",["Zveze med ladjami in zveze SAR na kraju nesreče","DSC","Javne zveze","Vremenska poročila"],"Tudi za zveze z letali SAR."],
-[2,"Kanala 15 in 17 sta namenjena:",["Komunikaciji na krovu z 1 W","Stiski","Marinam v Italiji","AIS"],"On-board communications."],
-[2,"Kaj pomeni simpleks?",["Oddaja in sprejem na isti frekvenci, govori le eden","Dve frekvenci, oba govorita hkrati","Samo sprejem","Samo DSC"],"Vse zveze ladja–ladja so simpleks."],
+[2,"Kaj je prevzem signala (capture effect)?",["Močnejši signal na sprejemniku popolnoma prekrije šibkejšega","Postaja sama preklopi na kanal 16","Sprejemnik shrani zadnji klic","Antena sprejme signal z dveh kanalov"],"Zato z nepotrebnimi 25 W »povoziš« oddaljene postaje."],
+[2,"Katera je slabost oddajanja s 25 W, ko zadošča 1 W?",["Večja poraba energije in motenje drugih postaj","Slabša kakovost govora","Postaja se pregreje v nekaj sekundah","DSC ne deluje"],"Vedno najmanjša potrebna moč."],
+[2,"Kaj pomeni simpleks?",["Oddaja in sprejem na isti frekvenci, govori le eden","Dve frekvenci, oba govorita hkrati","Samo sprejem","Samo DSC"],"Vse zveze ladja–ladja so simpleks; slišijo jih vsi v dosegu."],
 [2,"Kaj pomeni dupleks?",["Oddaja in sprejem na dveh frekvencah, govorita lahko hkrati","Ista frekvenca, menjavanje s PTT","Dva kanala hkrati v sprejemu","Oddaja z dvema antenama"],"Za javne zveze z obalnimi postajami."],
+[2,"Zakaj se na dupleks kanalu dve plovili ne moreta pogovarjati?",["Ker obe oddajata na isti frekvenci in sprejemata na drugi","Ker je kanal rezerviran za DSC","Ker je dovoljen le 1 W","Ker je kanal šifriran"],"Ladijska oddajna frekvenca je obalna sprejemna in obratno."],
 [2,"Kaj naredi squelch (SQ)?",["Izklopi šum, ko ni signala","Poveča oddajno moč","Preklopi na kanal 16","Pošlje DSC klic"],"Nastavi ga ravno toliko, da šum izgine."],
-[2,"Kaj pomeni proceduralna beseda OVER?",["Končal sem, pričakujem odgovor","Zveza je končana","Ponovi","Počakaj"],"OVER = tvoj red."],
-[2,"Kako pravilno zaključiš zvezo?",["OUT","OVER AND OUT","OVER","FINISHED"],"»Over and out« je protislovje."],
-[2,"Kaj pomeni SAY AGAIN?",["Ponovi","Ponavljam","Popravek","Počakaj"],"I SAY AGAIN = ponavljam."],
-[2,"Kaj pomeni SEELONCE MAYDAY?",["Ukaz za tišino, ki ga da postaja v stiski ali koordinator reševanja","Konec prometa v stiski","Omejen promet je dovoljen","Prošnja za ponovitev"],"Druga postaja uporabi SEELONCE DISTRESS."],
-[2,"Kaj pomeni SEELONCE FEENEE?",["Promet v stiski je končan","Tišina na kanalu","Omejen promet je dovoljen","Napaka v sporočilu"],"Kanal 16 je spet prost."],
-[2,"Kaj pomeni PRUDONCE?",["Omejen (nujen) promet je spet dovoljen","Popolna tišina","Konec stiske","Prošnja za pomoč"],"Promet v stiski še traja, vendar ni več popolne tišine."],
-[2,"Katera beseda črkovalne abecede je za Q?",["Quebec","Queen","Quiet","Quintus"],"Q = Quebec."],
-[2,"Katera beseda črkovalne abecede je za W?",["Whiskey","Water","Wolf","Wind"],"W = Whiskey."],
-[2,"Kako izgovoriš kanal 72?",["»seven two«","»seventy-two«","»seven-ty two«","»double seven«"],"Številke vedno posamično."],
-[2,"Kaj sledi besedam I SPELL?",["Črkovanje s črkovalno abecedo","Ponovitev sporočila","Številka kanala","Položaj"],"Npr. ime čolna ali klicni znak."],
-[2,"Slišijo te odlično. Kaj odgovori druga postaja na HOW DO YOU READ?",["I READ YOU FIVE","I READ YOU ONE","LOUD AND CLEAR OUT","RECEIVED OVER AND OUT"],"Lestvica 1 (nerazumljivo) do 5 (odlično)."],
-[2,"Kolikokrat največ izgovoriš ime klicane postaje pri rutinskem klicu?",["3-krat","1-krat","5-krat","Dokler ne odgovori"],"In svoje ime prav tako do 3-krat."],
-[2,"Klicana postaja ne odgovori. Kaj velja (ITU)?",["Klic ponoviš do 3-krat v razmaku 2 min, nato premor vsaj 3 min","Kličeš neprekinjeno","Takoj pošlješ PAN PAN","Ponoviš čez 10 s"],"ITU-R M.1171."],
-// 3 Delo na postaji
-[3,"Kako pošlješ NEDOLOČEN DSC alarm v stiski?",["Dvigneš pokrov in držiš DISTRESS 3–5 s","Pritisneš 16/9","Pošlješ ALL SHIPS URGENCY","Kratko pritisneš DISTRESS"],"Kratek pritisk alarma ne sproži."],
+[2,"Kaj pomeni oznaka Tx?",["Oddajnik","Sprejemnik","Antena","Napajalnik"],"Rx = sprejemnik; transceiver = oboje."],
+[2,"Kaj dela antena?",["Pretvarja električni signal v radijski val in obratno","Ojača zvok za zvočnik","Shranjuje energijo","Filtrira šum"],"Pri oddaji seva, pri sprejemu lovi valove."],
+[2,"Kaj v oddajniku ustvari nosilni val izbranega kanala?",["Oscilator (sintetizator)","Mikrofon","Zvočnik","Squelch"],"Nosilni val nato modulira govor."],
+[2,"Kaj naredi modulator v oddajniku?",["Nosilnemu valu vtisne govorni signal","Izklopi šum","Ojača zvok za zvočnik","Izbere kanal pri sprejemu"],"Pri VHF se spreminja frekvenca/faza (FM)."],
+[2,"Kateri del sprejemnika iz moduliranega signala izlušči govor?",["Demodulator (detektor)","Oscilator","Ojačevalnik moči","Antena"],"Nato ga NF ojačevalnik ojača za zvočnik."],
+[2,"Kaj je medfrekvenca v superheterodinskem sprejemniku?",["Stalna frekvenca, na katero mešalnik pretvori sprejeti signal","Frekvenca kanala 16","Frekvenca DSC","Frekvenca zvočnika"],"Na stalni frekvenci je signal lažje filtrirati in ojačati."],
+[2,"Katero modulacijo uporablja pomorski VHF za govor?",["FM (frekvenčno oz. fazno)","AM","SSB","Brez modulacije"],"FM je manj občutljiv na motnje."],
+[2,"Čemu služi koaksialni kabel?",["Prenaša VF signal med postajo in anteno","Napaja postajo z 12 V","Povezuje GPS","Ozemljuje postajo"],"Dolg kabel in slabi spoji zmanjšajo moč."],
+[2,"Najmanj kako daleč od kompasa namestiš VHF postajo?",["1 m","10 cm","5 m","Razdalja ni pomembna"],"Magnet zvočnika odklanja kompas."],
+[2,"Kam namestiš anteno VHF postaje?",["Na najvišjo možno točko plovila","V kabino","Ob motor","Na krmo tik nad vodo"],"Višina antene = doseg."],
+[2,"Iz koliko celic je sestavljen 12 V svinčev akumulator?",["6","12","4","2"],"Vsaka celica ima ~2 V."],
+[2,"Kateri plin se sprošča pri polnjenju svinčevega akumulatorja?",["Vodik, ki je eksploziven","Ogljikov monoksid","Dušik","Klor"],"Prostor zračiš; brez isker in ognja."],
+[2,"Kaj doliješ v odprt svinčev akumulator, ko pade nivo elektrolita?",["Destilirano vodo","Žveplovo kislino","Morsko vodo","Vodo iz pipe"],"Kislina ne izhlapeva, voda pa."],
+[2,"S čim izmeriš gostoto elektrolita?",["Z areometrom","Z ampermetrom","Z barometrom","S termometrom"],"Poln ~1,28 kg/l, prazen ~1,10 kg/l."],
+[2,"Približna napetost polnega 12 V akumulatorja v mirovanju je:",["12,7 V","10,5 V","14,4 V","24 V"],"~14,4 V je napetost med polnjenjem."],
+[2,"Dva akumulatorja 12 V / 60 Ah vežeš VZPOREDNO. Kaj dobiš?",["12 V, 120 Ah","24 V, 60 Ah","24 V, 120 Ah","12 V, 60 Ah"],"Vzporedno se seštevajo kapacitete."],
+[2,"Dva akumulatorja 12 V / 60 Ah vežeš ZAPOREDNO. Kaj dobiš?",["24 V, 60 Ah","12 V, 120 Ah","24 V, 120 Ah","6 V, 60 Ah"],"Zaporedno se seštevajo napetosti."],
+[2,"Kaj pove kapaciteta akumulatorja 60 Ah?",["Koliko toka lahko daje v času, npr. 3 A približno 20 ur","Da ima napetost 60 V","Da ima moč 60 W","Da zdrži 60 polnjenj"],"Pri mrazu je kapaciteta manjša."],
+[2,"Kateri akumulator ima »spominski učinek«?",["NiCd","Li-ion","Svinčev gel","AGM"],"Li-ion ga nima, ne mara pa vročine in globoke izpraznitve."],
+[2,"Približno kolikšen tok porabi VHF postaja pri oddaji z 25 W?",["5–6 A","0,05 A","50 A","250 A"],"Pri sprejemu ~0,5 A."],
+[2,"Kaj je slabost ročne VHF postaje?",["Omejena baterija in kratek doseg (nizka antena, 5–6 W)","Prevelika moč","Ne more sprejemati kanala 16","Ne sme se uporabljati na morju"],"Pogosto tudi nima DSC."],
+
+// ===== 3 Delo na postaji VHF GMDSS ali simulatorju =====
+[3,"Kako pošlješ NEDOLOČEN DSC alarm v stiski?",["Dvigneš pokrov in držiš DISTRESS 3–5 s","Pritisneš 16/9","Pošlješ ALL SHIPS URGENCY","Kratko pritisneš DISTRESS"],"Kratek pritisk alarma ne sproži; na postaji s tečaja držiš 5 s."],
 [3,"Katere podatke DSC alarm v stiski vsebuje samodejno?",["MMSI, položaj, čas UTC in naravo stiske","Samo ime čolna","Število oseb na krovu","Klicni znak in pristanišče vpisa"],"Zato mora biti priključen GPS."],
 [3,"Kaj narediš takoj po poslanem DSC alarmu?",["Počakaš DSC potrditev (kratko) in oddaš MAYDAY po govoru na kanalu 16","Ugasneš postajo","Oddaš MAYDAY na kanalu 70","Pošlješ še testni klic"],"DSC samo napove, sporočilo gre po govoru."],
 [3,"Kaj se zgodi, če DSC alarma nihče ne potrdi?",["Postaja ga samodejno ponavlja vsakih 3,5–4,5 min","Alarm se ne ponovi","Postaja se izklopi","Alarm se pošlje na kanalu 16"],"Ponavlja do potrditve ali preklica."],
 [3,"Postaja nima podatka o položaju (GPS). Kaj narediš?",["Položaj vneseš ročno","Alarm pošlješ brez položaja, saj ni pomemben","Pošlješ PAN PAN","Ne pošlješ alarma"],"Položaj je ključen za reševanje."],
+[3,"Na tvoj MAYDAY nihče ne odgovori. Kaj narediš?",["MAYDAY ponoviš; vsa nadaljnja sporočila v stiski začneš z MAYDAY","Pošlješ PAN PAN","Preklopiš na kanal 70 in govoriš tam","Počakaš eno uro"],"Ostaneš na kanalu 16."],
 [3,"V področju A1 prejmeš DSC alarm v stiski. Kaj narediš najprej?",["Utišaš alarm in poslušaš kanal 16; z DSC ne potrdiš","Takoj potrdiš z DSC","Pošlješ DSC relay vsem ladjam","Preklopiš na kanal 72"],"DSC potrditev pošlje obalna postaja."],
 [3,"Kdo običajno potrdi DSC alarm v stiski z DSC potrditvijo?",["Obalna postaja / MRCC","Najbližja ladja","Vsaka ladja, ki ga sprejme","Nihče"],"Ladja z DSC potrdi le na zahtevo MRCC."],
+[3,"Kdaj smeš v področju A1 poslati DSC relay tujega alarma?",["Samo na zahtevo MRCC","Vedno, ko ga prejmeš","Nikoli, tudi če MRCC zahteva","Po eni minuti"],"Sicer obvestiš MRCC z glasovnim MAYDAY RELAY."],
 [3,"Prejel si alarm, obalna postaja se 5 minut ne odzove. Kaj narediš?",["Obvestiš MRCC — glasovni MAYDAY RELAY na kanalu 16","Ugasneš alarm in nadaljuješ plovbo","Pošlješ DSC ACK","Počakaš še eno uro"],"Ne pustiš alarma brez odziva."],
 [3,"Kdaj pošlješ MAYDAY RELAY?",["Ko plovilo v stiski samo ne more oddajati ali nihče ne odgovori","Ko sam potrebuješ vleko","Vedno, ko slišiš MAYDAY","Ko želiš preveriti postajo"],"Posreduješ stisko drugega plovila."],
-[3,"Pomotoma si poslal DSC alarm. Kaj narediš?",["Ne ugasneš postaje; prekličeš z DSC (če ima funkcijo) in z govorom na kanalu 16","Takoj ugasneš postajo","Ne narediš nič","Pošlješ še en alarm"],"Obvesti še MRCC."],
+[3,"Pomotoma si poslal DSC alarm. Kaj narediš?",["Ustaviš alarm (CANCEL), postajo pustiš vklopljeno in ga takoj prekličeš z govorom na kanalu 16","Ugasneš postajo in ne narediš nič več","Ne narediš nič, alarm se sam prekliče","Pošlješ še en alarm"],"Če ga drugače ne moreš ustaviti, postajo izklopiš in takoj vklopiš; nato preklic na 16 in obvestilo MRCC."],
 [3,"Kateri stavek spada v glasovni preklic lažnega alarma?",["CANCEL MY DISTRESS ALERT OF (datum) AT (čas) UTC","SEELONCE FEENEE","MAYDAY RELAY","RECEIVED MAYDAY"],"Začne se z ALL STATIONS ×3."],
+[3,"Kaj še poveš v glasovnem preklicu lažnega alarma?",["Položaj s časom in ime ter funkcijo odgovorne osebe (npr. skipper)","Število oseb na krovu","Naravo stiske","Številko svojega EPIRB"],"Na koncu ponovno ime plovila ×3 in OUT."],
 [3,"Kaj NE spada v MAYDAY sporočilo?",["ALL STATIONS, ALL STATIONS, ALL STATIONS","Položaj","Narava stiske","Število oseb na krovu"],"MAYDAY je že klic vsem."],
 [3,"Kateri je pravilen vrstni red v MAYDAY sporočilu po identifikaciji?",["Položaj – narava stiske – potrebna pomoč – osebe – Over","Narava – osebe – položaj – Out","Osebe – položaj – Over – narava","Pomoč – narava – položaj – Out"],"Mnemotehnika MIPDANIO."],
 [3,"Opazil si plavajoč zabojnik. Katero DSC kategorijo izbereš?",["SAFETY","URGENCY","DISTRESS","ROUTINE"],"Navigacijsko opozorilo = SECURITE."],
 [3,"Motor je odpovedal, ni neposredne nevarnosti. DSC kategorija?",["URGENCY","DISTRESS","SAFETY","ROUTINE"],"PAN PAN."],
+[3,"Za katere vrste klicev je dovoljen DSC klic ALL SHIPS (vsem postajam)?",["Samo za stisko, nujnost in varnost","Tudi za rutinske klice","Samo za rutinske klice","Samo za testni klic"],"Rutinsko kličeš posamezno postajo ali skupino."],
 [3,"Kako pokličeš drug čoln z DSC za pogovor?",["INDIVIDUAL CALL – MMSI – ROUTINE – delovni kanal","ALL SHIPS – URGENCY","DISTRESS","TEST CALL"],"Po potrditvi preklopiš na delovni kanal."],
 [3,"Kje poteka govor po DSC klicu ALL SHIPS URGENCY?",["Na kanalu 16","Na kanalu 70","Na kanalu 13","Na kateremkoli"],"Kanal 70 je samo za DSC."],
-[3,"Kje oddaš vsebino varnostnega sporočila SECURITE?",["Na delovnem kanalu, ki si ga napovedal na kanalu 16","Na kanalu 70","Celotno na kanalu 16, večkrat zapored","Na kanalu 15"],"Kanal 16 ostane prost."],
+[3,"Kaj narediš po DSC klicu ALL SHIPS SAFETY, preden govoriš?",["Počakaš nekaj trenutkov, da se postaje preklopijo na kanal","Ugasneš postajo","Pošlješ še alarm v stiski","Pošlješ testni klic"],"Nato oddaš SECURITE sporočilo."],
+[3,"Kje oddaš daljše varnostno sporočilo SECURITE?",["Napoveš ga na kanalu 16, vsebino oddaš na napovedanem delovnem kanalu","Na kanalu 70","Na kanalu 15 z 1 W","Na kanalu 13 brez napovedi"],"Kratko opozorilo (kot na tečaju) lahko oddaš kar na kanalu 16."],
 [3,"Kako preveriš delovanje DSC dela postaje?",["S TEST klicem obalni postaji","Z DSC alarmom v stiski","Z govornim klicem na kanalu 16","Z ALL SHIPS klicem"],"Nikoli s pravim alarmom."],
-[3,"Kaj pomeni odgovor ABLE TO COMPLY na tvoj DSC klic?",["Klicana postaja sprejema klic in predlagani kanal","Klicana postaja ne more odgovoriti","Alarm je potrjen","Kanal je zaseden"],"Nato preklopiš na kanal."],
+[3,"Kaj pomeni odgovor ABLE TO COMPLY na tvoj DSC klic?",["Klicana postaja sprejema klic in predlagani kanal","Klicana postaja ne more odgovoriti","Alarm je potrjen","Kanal je zaseden"],"Postaja nato sama preklopi na kanal."],
+[3,"Kje na postaji s tečaja najdeš prejete klice v stiski, nujnosti in varnosti?",["Rx LOG → ALARM CALLS","ADDR BOOK","Tx CALL → MORE","SHIFT + SCAN"],"Rutinski klici so v Rx LOG → CALLS."],
 [3,"Kaj naredi tipka 16/9?",["Takoj preklopi na kanal 16","Vklopi DSC","Preklopi moč","Pošlje alarm"],"Hiter dostop do 16."],
 [3,"Kaj je dvojno spremljanje (DW)?",["Hkratno poslušanje kanala 16 in izbranega kanala","Oddaja na dveh kanalih","Dve postaji na krovu","Dvojna moč"],"Triple watch doda še en kanal."],
+[3,"Kateri kanal se na prizorišču nesreče uporablja za zveze z letali in helikopterji SAR?",["06 (poleg 16)","70","13","72"],"Kanal 06 je tudi za zveze med ladjami pri SAR."],
+[3,"Kdo vodi komunikacije na prizorišču, ko ga MRCC določi?",["Koordinator na prizorišču (OSC – On Scene Coordinator)","Najmanjše plovilo","Policija","URSP"],"Navadno najbolj primerna ladja na kraju nesreče."],
+[3,"S katero besedo začneš vsako sporočilo v prometu v stiski na prizorišču?",["MAYDAY","PAN PAN","SECURITE","ALL STATIONS"],"Dokler promet v stiski ni končan s SEELONCE FEENEE."],
 [3,"Na kateri frekvenci oddaja EPIRB alarm prek satelitov Cospas-Sarsat?",["406 MHz","121,5 MHz","156,8 MHz","518 kHz"],"121,5 MHz služi za iskanje (homing)."],
+[3,"Kaj je GPIRB (izraz s tečaja)?",["406 MHz satelitska boja z vgrajenim GPS, natančna na ~100 m","Ročna VHF postaja z GPS","Radarski odzivnik","NAVTEX sprejemnik"],"Stara 121,5 MHz boja je bila natančna le na ~20 km; sateliti je od 2009 ne spremljajo."],
 [3,"Kdaj se samodejno sprosti EPIRB s hidrostatskim sprostilcem?",["Na globini 1,5–4 m","Ob dotiku z vodo","Na globini 20 m","Samo ročno"],"Plava na površje in se vklopi."],
 [3,"EPIRB se je pomotoma vklopil. Kaj narediš?",["Izklopiš ga in obvestiš MRCC","Ga pustiš delovati","Ga vržeš v morje","Pošlješ PAN PAN"],"Lažni alarm vedno prijaviš."],
 [3,"Kako se SART prikaže na radarju?",["Kot vrsta 12 pik od položaja SART navzven","Kot ena velika točka","Kot črta čez cel zaslon","Na radarju se ne vidi"],"Bližje kot ~1 NM pike preidejo v loke in kroge."],
 [3,"V katerem frekvenčnem pasu deluje radarski SART?",["9 GHz (radar X, 3 cm)","3 GHz (radar S)","406 MHz","VHF kanal 70"],"Odziva se samo na radar X."],
+[3,"Približen doseg SART do ladijskega radarja je:",["~5 NM (~8 km)","~50 NM","~500 m","~400 NM"],"Do letala je doseg večji."],
 [3,"Na kateri frekvenci oddaja mednarodni NAVTEX (v angleščini)?",["518 kHz","490 kHz","156,525 MHz","2182 kHz"],"490 kHz je za nacionalna sporočila."],
 [3,"Katere vrste NAVTEX sporočil ne moreš izklopiti?",["A, B in D","A, E in L","Samo A","Nobene"],"A nav. opozorila, B vremenska opozorila, D SAR in pirati."],
 [3,"V NAVTEX oznaki sporočila znak B2 = A pomeni:",["Navigacijsko opozorilo","Vremensko napoved","Poročilo o ledu","Pirate"],"B1 je postaja, B2 vrsta sporočila."],
-[3,"Kdo konča promet v stiski s SEELONCE FEENEE?",["Postaja, ki je vodila promet v stiski (običajno RCC)","Katerakoli ladja","Plovilo, ki je poslalo MAYDAY RELAY","Nihče, promet se konča sam"],"Kanal je nato prost."]
+[3,"Kaj prikazuje AIS?",["Plovila z imenom, MMSI, kurzom, hitrostjo in ciljem","Vremensko napoved","Globino morja","Navtex sporočila"],"Deluje na VHF (161,975 in 162,025 MHz), doseg ~10–20 NM."],
+[3,"Rutinski klic obalni postaji (npr. marini) opraviš:",["Na njenem delovnem kanalu ali z DSC Individual na njen MMSI","Z DSC ALL SHIPS","Na kanalu 70 z govorom","S PAN PAN na kanalu 16"],"Marine v SLO/HR: kanal 17."]
 ];
-const SUBJ={1:"Pravila o radijski službi",2:"Osnove radiotelefonije",3:"Delo na postaji"};
+const SUBJ={1:"Pravila o radijski službi",2:"Osnove radiotelefonije",3:"Delo na VHF GMDSS postaji"};
 
 /* ---------- quiz engine ---------- */
 let T=null;
 function qById(i){const q=Q[i];return {i,s:q[0],q:q[1],a:q[2],e:q[3]};}
 function startTest(kind){
   let ids=Q.map((_,i)=>i);
-  if(kind==="exam"){ids=[1,2,3].flatMap(s=>shuffle(ids.filter(i=>Q[i][0]===s)).slice(0,8));ids=shuffle(ids);}
+  if(kind==="exam"){ids=[1,2,3].flatMap(s=>shuffle(ids.filter(i=>Q[i][0]===s)).slice(0,10));ids=shuffle(ids);}
   else if(kind==="all")ids=shuffle(ids);
-  else if(kind==="wrong"){const w=store.get("wrong",[]);ids=shuffle(ids.filter(i=>w.includes(i)));if(!ids.length){$("#bestLbl").textContent="Ni shranjenih napačnih odgovorov — odlično.";return;}}
+  else if(kind==="wrong"){const w=store.get("wrong2",[]);ids=shuffle(ids.filter(i=>w.includes(i)));if(!ids.length){$("#bestLbl").textContent="Ni shranjenih napačnih odgovorov — odlično.";return;}}
   else ids=shuffle(ids.filter(i=>Q[i][0]===+kind.slice(1)));
   T={kind,ids,k:0,ans:[],order:null,picked:null};
   $("#testHome").style.display="none";$("#testRun").style.display="block";drawQ();
@@ -816,7 +906,7 @@ function drawQ(){
 }
 function pick(o){
   const q=qById(T.ids[T.k]);T.picked=o;const ok=o===0;T.ans.push({i:q.i,ok});
-  const w=new Set(store.get("wrong",[]));if(ok)w.delete(q.i);else w.add(q.i);store.set("wrong",[...w]);
+  const w=new Set(store.get("wrong2",[]));if(ok)w.delete(q.i);else w.add(q.i);store.set("wrong2",[...w]);
   $("#testRun").querySelectorAll(".opts button").forEach(b=>{const v=+b.dataset.o;if(v===0)b.classList.add("ok");else if(v===o)b.classList.add("no");b.disabled=true;});
   $("#qAfter").innerHTML=`<div class="expl"><b>${ok?"Pravilno.":"Napačno."}</b> ${esc(q.e)}</div><div class="row" style="margin-top:10px"><button class="btn primary" id="qNext">${T.k+1<T.ids.length?"Naprej":"Rezultat"}</button></div>`;
   $("#qNext").onclick=()=>{T.k++;if(T.k<T.ids.length)drawQ();else endTest();};
@@ -827,40 +917,58 @@ function endTest(){
   const c=T.ans.filter(a=>a.ok).length;const pct=Math.round(c/n*100);
   const per=[1,2,3].map(s=>{const a=T.ans.filter(x=>Q[x.i][0]===s);return a.length?`<div class="sub"><span>${SUBJ[s]}</span><b>${a.filter(x=>x.ok).length} / ${a.length}</b></div>`:"";}).join("");
   const miss=T.ans.filter(a=>!a.ok).map(a=>`<li><b>${esc(Q[a.i][1])}</b><br><span style="color:var(--ok)">${esc(Q[a.i][2][0])}</span></li>`).join("");
-  if(T.kind==="exam"&&n===T.ids.length){const b=store.get("best",0);if(pct>b)store.set("best",pct);}
+  if(T.kind==="exam"&&n===T.ids.length){const b=store.get("best2",0);if(pct>b)store.set("best2",pct);}
   $("#testRun").innerHTML=`<h2>Rezultat</h2><div class="big" style="color:${pct>=85?"var(--ok)":"var(--bad)"}">${pct} %</div><div class="small muted" style="margin-bottom:8px">${c} od ${n} pravilnih · ${pct>=85?"pripravljen":"še vadi"} (cilj 85 %)</div>${per}${miss?`<div class="miss"><b>Za ponovitev:</b><ul>${miss}</ul></div>`:""}<div class="row" style="margin-top:10px"><button class="btn primary" id="tAgain">Nov test</button><button class="btn" id="tHome">Nazaj</button></div>`;
   $("#tAgain").onclick=()=>startTest(T.kind==="wrong"?"wrong":T.kind);$("#tHome").onclick=backHome;
 }
-function backHome(){$("#testRun").style.display="none";$("#testHome").style.display="block";const b=store.get("best",0);const w=store.get("wrong",[]).length;$("#bestLbl").textContent=(b?`Najboljši testni izpit: ${b} %. `:"")+(w?`Shranjenih napačnih: ${w}.`:"");}
+function backHome(){$("#testRun").style.display="none";$("#testHome").style.display="block";const b=store.get("best2",0);const w=store.get("wrong2",[]).length;$("#bestLbl").textContent=(b?`Najboljši testni izpit: ${b} %. `:"")+(w?`Shranjenih napačnih: ${w}.`:"");}
 $("#testHome").querySelector(".grid2").onclick=e=>{const b=e.target.closest("button");if(b)startTest(b.dataset.t);};
 
 /* ---------- ORAL ---------- */
 const ORAL=[
-["Kaj je GMDSS in čemu služi?","Global Maritime Distress and Safety System, določen v SOLAS (pogl. IV), v celoti od 1. 2. 1999. Zagotavlja, da ob nesreči hitro alarmiramo obalni reševalni center in ladje v bližini ter omogoča koordinacijo reševanja, kjerkoli smo."],
+["Kako poteka izpit VHF GMDSS in kaj potrebuješ za prijavo?","Pravilnik o upravljanju s čolni, čl. 22–29. Pogoj 16 let, tečaj ni obvezen. Prijava na URSP s fotografijo 3,5 × 4,5 cm in dokazilom o plačilu takse (18,14 €) in pristojbine (22,00 €). Teorija ustno (vsi trije predmeti), praksa na postaji ali simulatorju. Popravni iz enega predmeta po 14 dneh do 2 mesecev."],
+["Kaj je GMDSS in čemu služi?","Global Maritime Distress and Safety System, določen v SOLAS (pogl. IV), ki jo je sprejela IMO; v celoti od 1. 2. 1999. Zagotavlja, da ob nesreči hitro alarmiramo obalni reševalni center (MRCC/MRSC) in ladje v bližini ter omogoča koordinacijo reševanja, kjerkoli smo. Obvezen za SOLAS ladje (tovorne ≥ 300 BT, potniške > 12 potnikov)."],
 ["Naštej funkcije GMDSS.","1) alarmiranje ladja–obala, 2) obala–ladja, 3) ladja–ladja, 4) SAR koordinacija, 5) zveze na kraju nesreče, 6) signali za lociranje (SART), 7) MSI – pomorske varnostne informacije, 8) splošne radijske zveze, 9) zveze most–most."],
-["Razloži morska področja A1–A4. Kje je Slovenija?","A1: doseg obalne VHF DSC postaje (~20–30 NM). A2: doseg MF DSC (~100–150 NM). A3: pokritje Inmarsat (70° S–70° J). A4: ostalo, polarna območja. Slovensko morje je A1."],
-["Kaj je MMSI in kako je sestavljen?","9-mestna številka postaje. Ladja: MID + 6 (278xxxxxx). Skupina: 0 + MID + 5. Obalna postaja: 00 + MID + 4 (MRCC Koper 002780200). SAR letalo 111…, AIS-SART 970…, MOB 972…, EPIRB-AIS 974…. MID Slovenije je 278."],
-["Kdo izda potrdilo operaterja in kdo dovoljenje za postajo?","Potrdilo o usposobljenosti za VHF GMDSS: Uprava RS za pomorstvo (URSP). Dovoljenje za radijsko postajo na plovilu s klicnim znakom (S5…) in MMSI: AKOS."],
+["Razloži morska področja A1–A4. Kje je Slovenija?","A1: doseg obalne VHF DSC postaje (~20–30 NM). A2: doseg MF DSC (~150 NM). A3: pokritje Inmarsat/Iridium (70° S–70° J). A4: ostalo, polarna območja. Slovensko morje je A1."],
+["Katera potrdila za GMDSS operaterje poznaš? Kaj velja slovensko potrdilo VHF GMDSS?","SOLAS: GOC (vsa področja) in ROC (A1). NeSOLAS: LRC (vsa) in SRC (A1). Slovensko potrdilo VHF GMDSS velja za VHF DSC postajo v A1 na neSOLAS plovilih (primerljivo s SRC); v nekaterih državah ga ne priznavajo."],
+["Kaj je MMSI in kako je sestavljen?","9-mestna številka postaje, dodeli jo AKOS in jo sporoči ITU (baza MARS). Ladja: MID + 6 (278xxxxxx). Skupina: 0 + MID + 5. Obalna postaja: 00 + MID + 4 (MRCC Koper 002780200). SAR letalo 111…, AIS-SART 970…, MOB 972…, EPIRB-AIS 974…. MID Slovenije je 278. Ne vpisuješ ga v ročno postajo."],
+["Kako se identificiraš in kolikokrat ponoviš identifikacijo?","Ime plovila, klicni znak (S5…), MMSI. Pri stiski, nujnosti in varnosti vse tri, ime 3×. 3× tudi, ko te ne pričakujejo ali so razmere slabe; 2×, ko nisi prepričan o identiteti klicane postaje; 1×, ko te pričakujejo ali je zveza vzpostavljena."],
+["Kdo izda potrdilo operaterja in kdo dovoljenje za postajo?","Potrdilo o usposobljenosti za VHF GMDSS: Uprava RS za pomorstvo (URSP). Dovoljenje za radijsko postajo na plovilu s klicnim znakom (S5…) in MMSI: AKOS. ITU vodi bazo postaj in razporeja frekvence."],
 ["Naštej prioritete sporočil in primer za vsako.","1) Stiska – MAYDAY (požar, potapljanje). 2) Nujnost – PAN PAN (okvara motorja brez nevarnosti, zdravniški nasvet). 3) Varnost – SECURITE (plavajoč zabojnik, vremensko opozorilo). 4) Rutina."],
-["Kaj je tajnost zvez in kaj je prepovedano?","Vsebine zvez, ki niso namenjene tebi, ne smeš razkrivati ali izkoriščati. Prepovedano: nepotrebne in lažne oddaje, oddaje brez identifikacije, nespodobno izražanje, motenje, klepet in radio check na kanalu 16."],
-["Kateri kanali so ključni in za kaj?","70 – samo DSC. 16 – stiska, nujnost, varnost, klicanje. 06 – med ladjami, SAR na kraju nesreče. 13 – most–most (1 W). 12 – pristanišče, MRCC Koper. 72/77/08 – delovni med ladjami. 15/17 – na krovu (1 W)."],
-["Kako se širijo VHF valovi in kako oceniš doseg?","Premočrtno, zato šteje višina anten: d ≈ 2,5 × (√h1 + √h2) NM. Čoln (4 m) – obalna postaja (100 m): ~30 NM; čoln–čoln: ~10 NM."],
-["Kaj je razlika med simpleks in dupleks?","Simpleks: ena frekvenca, govori eden (PTT) – ladja–ladja. Dupleks: dve frekvenci, govorita lahko hkrati – javne zveze z obalno postajo."],
-["Razloži besede za tišino na kanalu.","SEELONCE MAYDAY – tišino ukaže plovilo v stiski ali koordinator. SEELONCE DISTRESS – tišino ukaže druga postaja. PRUDONCE – omejen promet spet dovoljen. SEELONCE FEENEE – promet v stiski je končan."],
-["Kako pošlješ DSC alarm v stiski?","Nedoločen: dvigni pokrov, drži DISTRESS 3–5 s. Določen: MENU → Distress → izberi naravo → drži DISTRESS. Postaja preklopi na 16 in 25 W, alarm se ponavlja vsakih 3,5–4,5 min do potrditve. Nato MAYDAY po govoru na 16."],
-["Povej MAYDAY sporočilo na pamet.","MAYDAY ×3, THIS IS (ime ×3), klicni znak, MMSI; MAYDAY (ime, klicni znak, MMSI); MY POSITION …; narava stiske; I REQUIRE IMMEDIATE ASSISTANCE; število oseb; druge informacije; OVER. (MIPDANIO)"],
-["Kaj narediš, ko prejmeš tuj DSC alarm?","Utišam alarm, poslušam kanal 16, zapišem MMSI, položaj, čas, naravo. Z DSC ne potrdim (v A1 potrdi obalna postaja). Če lahko pomagam, po potrditvi obale potrdim po govoru in obvestim MRCC. Če po ~5 min ni odziva obale: MAYDAY RELAY po govoru."],
+["Kaj je tajnost zvez in kaj je prepovedano?","Vsebine zvez, ki niso namenjene tebi, ne smeš razkrivati ali izkoriščati. Prepovedano: nepotrebne oddaje, prekrivanje signalov, lažni ali zavajajoči signali, oddaje brez identifikacije, nespodobno izražanje, klepet in radio check na kanalu 16. Vedno najmanjša potrebna moč."],
+["Kateri kanali so ključni in za kaj?","70 – samo DSC. 16 – stiska, nujnost, varnost, klicanje. 06 – med ladjami, SAR na kraju nesreče. 13 – most–most (1 W). 12 – pristanišče, MRCC Koper. 17 – marine v SLO/HR. 9 – javni privezi. 72/77/08 – delovni med ladjami. 15, 17, 75, 76 – vedno 1 W. 24–28 – dupleks, javne zveze."],
+["Razloži namen in vrsto oddajanja.","Namen: stiska/klic (16), DSC (70), ladja–ladja, navigacijska varnost (13), pristaniške operacije (12), javna korespondenca (dupleks 24–28), na krovu (15, 17), SAR (16, 06), MSI. Vrsta (emisija): G3E – VHF govor (FM), G2B – DSC na VHF, J3E – SSB govor na MF/HF, F1B – NAVTEX in DSC na MF/HF."],
+["Kaj je radiotelegram in kako je sestavljen?","Pisno sporočilo, ki ga plovilo pošlje prek obalne radijske postaje naslovniku na kopnem (javna korespondenca, plačljivo). Deli: uvod/preambula (številka, ime ladje, število besed, datum, čas), službene oznake, naslov, besedilo, podpis. Danes ga nadomeščajo telefon in e-pošta."],
+["Kako v A1 dobiš navigacijska opozorila in vremensko napoved?","NAVTEX (518 kHz) jih sprejema samodejno. Obalne postaje jih napovejo na kanalu 16 (SECURITE) in oddajo na delovnem kanalu; vremenska napoved za METAREA III večkrat dnevno. Na Hrvaškem tudi neprekinjena vremenska napoved na VHF. Sam oddam SECURITE, ko opazim nevarnost."],
+["Kako zahtevaš zdravniški nasvet?","Pokličem MRCC Koper (kanal 16 ali DSC, nato delovni kanal), ki me poveže z zdravnikom. Če je nujno: PAN PAN, MRCC KOPER ×3, THIS IS …, položaj, I REQUIRE MEDICAL ADVICE. Pripravim starost, spol, simptome, utrip, dihanje, zavest, zdravila na krovu, ETA do pristanišča."],
+["Zakaj VHF postaja in ne mobilni telefon?","Klic v stiski slišijo vsa plovila v dosegu in obalna postaja; DSC alarm z eno tipko pošlje MMSI in položaj; VHF je laže locirati; kanal ne more biti zaseden; slišijo ga vsi na krovu. Telefon nima klica v stiski, signal je nezanesljiv, baterija omejena, ni vodotesen."],
+["Kaj je elektromagnetno valovanje? Kakšna je zveza med frekvenco in valovno dolžino?","Izmenično električno in magnetno polje, ki se širi s hitrostjo ~300 000 km/s. Frekvenca v Hz (nihaji na sekundo), valovna dolžina v metrih. λ = c / f, praktično λ [m] = 300 / f [MHz]. Kanal 16: 300 / 156,8 ≈ 1,9 m. Višja frekvenca = krajši val."],
+["Naštej frekvenčne pasove in kako se širijo.","MF 300 kHz–3 MHz (1000–100 m), površinski val, NAVTEX, A2. HF 3–30 MHz (100–10 m), odboj od ionosfere, ves svet. VHF 30–300 MHz (10–1 m), premočrtno do radijskega obzorja — pomorski VHF 156–174 MHz. UHF (EPIRB 406 MHz), SHF (radar in SART 9 GHz)."],
+["Kako se širijo VHF valovi in kako oceniš doseg?","Premočrtno, zato šteje višina anten: d ≈ 2,5 × (√h1 + √h2) NM. Čoln (4 m) – obalna postaja (100 m): ~30 NM; čoln–čoln: ~10 NM. Ovire zasenčijo zvezo."],
+["Kaj je razlika med simpleks in dupleks? Kaj je prevzem signala?","Simpleks: ena frekvenca, govori eden (PTT), slišijo vsi – ladja–ladja. Dupleks: dve frekvenci, govorita lahko hkrati – javne zveze z obalno postajo; dve plovili se na dupleks kanalu ne moreta pogovarjati. Prevzem signala: močnejši signal prekrije šibkejšega — zato začnem z 1 W."],
+["Opiši sestavo VHF postaje in kako jo namestiš.","Antena, koaksialni kabel, oddajnik-sprejemnik (Tx/Rx), DSC enota, napajanje 12 V, mikrofon s PTT, zvočnik, vmesnik GPS. Namestitev: zaščitena pred vremenom, stran od vibracij in hrupa, vsaj 1 m od kompasa, antena na najvišji točki, priključen GPS."],
+["Kako deluje oddajnik?","Mikrofon pretvori glas v NF signal, NF ojačevalnik ga ojača. Oscilator (sintetizator) ustvari nosilni val kanala. Modulator vtisne govor na nosilni val (FM). VF ojačevalnik moči ga ojača na 1 ali 25 W, antena ga izseva."],
+["Kako deluje sprejemnik?","Antena ujame signale, VF ojačevalnik in nihajni krogi izberejo kanal. Mešalnik z lokalnim oscilatorjem pretvori signal na medfrekvenco, kjer se filtrira in ojača. Demodulator izlušči govor, squelch utiša šum, NF ojačevalnik in zvočnik predvajata govor (superheterodin)."],
+["Akumulatorji: vrste, merjenje, vezava, varnost.","Svinčev 12 V = 6 celic × 2 V, elektrolit žveplova kislina; gel/AGM zaprt; NiCd (spominski učinek); Li-ion. Poln v mirovanju ~12,7 V, med polnjenjem ~14,4 V; gostoto meriš z areometrom. Zaporedno se seštejejo volti, vzporedno Ah. Pri polnjenju vodik → zračenje, brez isker. Doliješ destilirano vodo, priključki čisti, ne prazni do konca."],
+["Razloži besede za tišino na kanalu.","SEELONCE MAYDAY – tišino ukaže plovilo v stiski ali postaja, ki vodi reševanje. SEELONCE DISTRESS – tišino ukaže katerakoli druga postaja. PRUDONCE – omejen promet spet dovoljen. SEELONCE FEENEE – promet v stiski je končan (oboje odda postaja, ki vodi reševanje)."],
+["Kateri so označevalci sporočil po SMCP?","INSTRUCTION (zavezujoč ukaz pooblaščenega, npr. VTS), ADVICE (priporočilo), WARNING (nevarnost), INFORMATION (dejstva), QUESTION, ANSWER, REQUEST (prošnja za nekaj), INTENTION (napoved lastnega manevra). Izrečeš ga na začetku sporočila."],
+["Proceduralne besede v slovenščini in angleščini.","THIS IS – TUKAJ JE; ALL STATIONS – VSEM POSTAJAM; OVER – SPREJEM; OUT – KONEC; RECEIVED – SPREJETO; SAY AGAIN – PONOVI; I SPELL – ČRKUJEM; CORRECTION – POPRAVEK; WAIT – POČAKAJ."],
+["Kako pošlješ DSC alarm v stiski?","Nepripravljen: dvigni pokrov, drži DISTRESS 3–5 s. Pripravljen: MENU (Tx CALL → MORE) → Distress → izberi naravo → drži DISTRESS. Postaja preklopi na 16 in 25 W, alarm se ponavlja vsakih 3,5–4,5 min do potrditve. Nato MAYDAY po govoru na 16."],
+["Povej MAYDAY sporočilo na pamet.","MAYDAY ×3, THIS IS (ime ×3), klicni znak, MMSI; MAYDAY (ime, klicni znak, MMSI); MY POSITION … AT … UTC; narava stiske; I REQUIRE IMMEDIATE ASSISTANCE; število oseb; druge informacije; OVER. (MIPDANIO)"],
+["Povej MAYDAY v slovenščini.","MAYDAY ×3, TUKAJ JE (ime ×3), MMSI, klicni znak; MAYDAY, TUKAJ JE (ime ×3, MMSI, klicni znak); NA POZICIJI … OB … UTC; kaj se je zgodilo (npr. NA PLOVILU JE ZAGORELO); POTREBUJEM TAKOJŠNJO POMOČ; število oseb in druge informacije; SPREJEM."],
+["Kaj narediš, ko prejmeš tuj DSC alarm?","Utišam alarm, poslušam kanal 16, zapišem MMSI, položaj, čas, naravo. Z DSC ne potrdim (v A1 potrdi obalna postaja). Če lahko pomagam, po potrditvi obale potrdim po govoru in obvestim MRCC. Če po ~5 min ni odziva obale: MAYDAY RELAY po govoru. DSC relay le na zahtevo MRCC."],
 ["Kako potrdiš prejem MAYDAY po govoru?","MAYDAY, (ime ponesrečenca ×3), THIS IS (moje ime ×3), RECEIVED MAYDAY. Nato moj položaj, hitrost, ETA. OVER."],
 ["Kdaj in kako pošlješ MAYDAY RELAY?","Ko plovilo v stiski samo ne more oddajati ali nihče ne odgovori. MAYDAY RELAY ×3, ALL STATIONS ×3 (ali MRCC KOPER ×3), THIS IS (ime ×3), nato vsi podatki o plovilu v stiski. OVER."],
-["Kaj narediš ob lažnem DSC alarmu?","Ne ugasnem postaje. Prekličem z DSC (Cancel) in po govoru na 16: ALL STATIONS ×3, THIS IS (ime ×3), klicni znak, MMSI, položaj, CANCEL MY DISTRESS ALERT OF (datum, čas UTC), MASTER …, OUT. Obvestim MRCC."],
-["Kako poteka PAN PAN?","DSC: ALL SHIPS → URGENCY → kanal 16. Govor na 16: PAN PAN ×3, ALL STATIONS ×3, THIS IS (ime ×3), identiteta, položaj, težava, potrebna pomoč, osebe, OVER."],
-["Kako poteka SECURITE?","DSC: ALL SHIPS → SAFETY → kanal 16. Na 16 napoved: SECURITE ×3, ALL STATIONS ×3, THIS IS …, FOR NAVIGATIONAL WARNING LISTEN ON CHANNEL (delovni), OUT. Vsebino oddaš na delovnem kanalu."],
-["Kako pokličeš drug čoln z DSC?","MENU → Individual call → MMSI → Routine → predlagan kanal (npr. 72) → pošlji. Ko dobiš ABLE TO COMPLY, preklopiš na kanal in kličeš po govoru."],
-["Kaj je EPIRB in kako deluje?","Satelitska boja za alarm: 406 MHz prek Cospas-Sarsat (MMSI/ID, položaj iz GNSS) in 121,5 MHz za iskanje. Vklop ročno ali samodejno (hidrostatski sprostilec 1,5–4 m). Mora biti registrirana. Lažno aktivacijo izklopiš in javiš MRCC."],
-["Kaj je SART in kako ga vidiš?","Radarski odzivnik 9 GHz (radar X). Na radarju 12 pik od položaja navzven; bližje kot ~1 NM loki, nato krogi. Doseg ~5 NM do ladje, več do letala. AIS-SART se vidi na AIS s MMSI 970…."],
-["Kaj je NAVTEX?","Samodejni sprejem pomorskih varnostnih informacij na 518 kHz (angleško) in 490 kHz (nacionalno), doseg do ~400 NM. Oznaka B1B2B3B4: postaja, vrsta (A nav., B vreme opoz., D SAR, E napoved), številka. A, B, D ni mogoče izklopiti."],
-["Opiši kontrole VHF DSC postaje.","PWR/VOL, SQ (squelch), CH, 16/9 (takoj 16), H/L (25/1 W), DW/TW (dvojno/trojno spremljanje), SCAN, MENU/CALL (DSC meni), DISTRESS pod pokrovom, PTT na mikrofonu."],
-["Črkuj SIRENA in klicni znak S5AB2.","Sierra India Romeo Echo November Alfa. Sierra Five Alfa Bravo Two."]
+["Kako potekajo komunikacije na prizorišču nesreče?","Reševanje koordinira MRCC, ki lahko določi koordinatorja na prizorišču (OSC). Kanala 16 in 06 (tudi z letali SAR). Vsa sporočila začnejo z MAYDAY; tišina SEELONCE MAYDAY, nato PRUDONCE, konec SEELONCE FEENEE. Iskanje pomagajo SART, AIS-SART in EPIRB 121,5 MHz."],
+["Kaj narediš ob lažnem DSC alarmu?","Ustavim alarm (CANCEL, 16 ali izklop in takojšnji vklop) — postaje ne pustim ugasnjene. Prekličem z DSC (Cancel) in po govoru na 16: ALL STATIONS ×3, THIS IS (ime ×3), MMSI, klicni znak, POSITION … AT … UTC, CANCEL MY DISTRESS ALERT OF (datum) AT (čas) UTC, THIS IS (ime, skipper), ime ×3, OUT. Obvestim MRCC."],
+["Kako poteka PAN PAN?","DSC: ALL SHIPS → URGENCY → kanal 16. Govor na 16: PAN PAN ×3, ALL STATIONS ×3, THIS IS (ime ×3), MMSI, klicni znak, položaj, težava, potrebna pomoč, osebe, OVER."],
+["Kako poteka SECURITE?","DSC: ALL SHIPS → SAFETY → kanal 16, počakam nekaj trenutkov. SECURITE ×3, ALL STATIONS ×3, THIS IS (ime ×3, MMSI, klicni znak), lokacija, kaj je nevarnost in zakaj, OUT. Daljše sporočilo napovem na 16 z delovnim kanalom in ga oddam tam."],
+["Kako pokličeš drug čoln ali marino?","DSC: MENU (Tx CALL) → Individual → MMSI → Routine → predlagan kanal (npr. 72) → pošlji; ob ABLE TO COMPLY postaja preklopi na kanal. Govor: Burja ×3, TUKAJ JE Nautilus ×3, SPREJEM. Odgovor: Nautilus, TUKAJ JE Burja, SPREJEM. Konec s KONEC. Marina SLO/HR: kanal 17; najprej 1 W."],
+["Kaj je EPIRB in kako deluje?","Satelitska boja za alarm: 406 MHz prek Cospas-Sarsat in 121,5 MHz za iskanje. Z GPS (GPIRB) natančna na ~100 m. Vklop ročno ali samodejno (hidrostatski sprostilec 1,5–4 m). Mora biti registrirana. Lažno aktivacijo izklopiš in javiš MRCC."],
+["Kaj je SART in kako ga vidiš?","Radarski odzivnik 9 GHz (radar X). Na radarju 12 pik od položaja navzven; bližje kot ~1 NM loki, nato krogi. Doseg ~5 NM (~8 km) do ladje, več do letala. AIS-SART se vidi na AIS s MMSI 970…."],
+["Kaj je NAVTEX in kaj AIS?","NAVTEX: samodejni sprejem MSI na 518 kHz (angleško) in 490 kHz (nacionalno), doseg do ~400 NM. Oznaka B1B2B3B4: postaja, vrsta (A nav., B vreme opoz., D SAR, E napoved), številka. A, B, D ni mogoče izklopiti. AIS: VHF, prikazuje plovila (ime, MMSI, kurz, hitrost, cilj), doseg 10–20 NM."],
+["Opiši kontrole VHF DSC postaje.","PWR/VOL, SQ (squelch), CH, 16/9 (takoj 16), H/L (25/1 W), DW/TW (dvojno/trojno spremljanje), SCAN, MENU/CALL (DSC meni), DISTRESS pod pokrovom, PTT na mikrofonu. Na postaji s tečaja: Tx CALL, Rx LOG (ALARM CALLS, CALLS), ADDR BOOK."],
+["Črkuj SIRENA in klicni znak S5AB2. Kako črkuješ šumnike?","Sierra India Romeo Echo November Alfa. Sierra Five Alfa Bravo Two. Šumnike kot sičnike: Č – Charlie, Š – Sierra, Ž – Zulu. Številke posamično."]
 ];
 let O=null;
 function oralInit(){O={deck:shuffle(ORAL.map((_,i)=>i)),known:0,total:ORAL.length};oralDraw();}
