@@ -2,55 +2,159 @@
 <html lang="sl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Priprava na izpit VHF GMDSS v Sloveniji: gradivo, simulator VHF DSC postaje, testni izpiti in kartice za ustni del.">
-<meta name="theme-color" content="#0a131c">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f4f6fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a101c" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <title>VHF GMDSS trener</title>
+<script>try{var t=JSON.parse(localStorage.getItem("vhfg_theme")||"null");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
 <style>
-:root{--bg:#0d1823;--panel:#14232f;--panel2:#1a2e3e;--line:#24394c;--ink:#e9eff5;--muted:#9bb0c2;--accent:#4aa8ff;--ok:#3fcf8e;--bad:#ff6b6b;--warn:#ffc857;--lcd:#b8cf8a;--lcd2:#a9c27a;--lcdink:#1d2810}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
-button{font:inherit;cursor:pointer}
-header{position:sticky;top:0;z-index:20;background:#0a131c;border-bottom:1px solid var(--line)}
-.hwrap{max-width:760px;margin:0 auto;padding:10px 12px 0}
-.brand{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
-.brand h1{font-size:17px;margin:0;font-weight:700;letter-spacing:.2px}
-.brand a{font-size:13px;color:var(--accent);text-decoration:none;white-space:nowrap}
-nav{display:flex}
-nav button{flex:1;background:none;border:0;color:var(--muted);padding:9px 2px;font-weight:650;border-bottom:3px solid transparent}
-nav button.on{color:var(--ink);border-color:var(--accent)}
-main{max-width:760px;margin:0 auto;padding:12px 12px 40px}
-.view{display:none}.view.on{display:block}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
-.muted{color:var(--muted)}.small{font-size:13px}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-select,.btn{background:var(--panel2);color:var(--ink);border:1px solid #2f4a62;border-radius:9px;padding:9px 12px;font:inherit}
-select{flex:1;min-width:0}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:#06121d;font-weight:700}
-.btn.ghost{background:none}
-.seg{display:flex;border:1px solid #2f4a62;border-radius:9px;overflow:hidden}
-.seg button{background:none;border:0;color:var(--muted);padding:8px 12px;font-weight:600}
-.seg button.on{background:#25425b;color:var(--ink)}
-.task h3{margin:0 0 6px;font-size:15px}
-.hint{background:#16324a;border-left:3px solid var(--accent);padding:8px 10px;border-radius:6px;margin-top:8px;font-size:14px}
-.errs{margin:8px 0 0;padding-left:18px;font-size:13px}
-.errs li{color:var(--bad)}.errs li.minor{color:var(--warn)}
-.steps{display:flex;gap:4px;margin-top:8px}
-.steps span{flex:1;height:5px;border-radius:3px;background:#2a4256}
-.steps span.done{background:var(--ok)}.steps span.cur{background:var(--accent)}
-.result{padding:10px;border-radius:8px;margin-top:8px;font-weight:650}
-.result.pass{background:#123a2b;color:var(--ok)}.result.fail{background:#3a1717;color:var(--bad)}
+/* ===== design tokens ===== */
+:root{
+  --bg:#f4f6fa;--surface:#fff;--surface-2:#eef2f7;--surface-3:#e3e9f1;--border:#e1e6ee;--border-strong:#cbd4e0;
+  --text:#0e1726;--text-2:#46546a;--text-3:#66758c;
+  --accent:#0b63ce;--accent-hover:#0954b0;--accent-ink:#fff;--accent-soft:#e8f1fd;--accent-text:#0a58b8;
+  --ok:#0b7f54;--ok-soft:#e3f5ec;--bad:#c62f2f;--bad-soft:#fdeaea;--warn:#9a5c00;--warn-soft:#fff3dc;
+  --shadow-sm:0 1px 2px rgb(16 24 40/.06);--shadow:0 1px 2px rgb(16 24 40/.05),0 8px 24px -6px rgb(16 24 40/.10);--shadow-lg:0 24px 60px -12px rgb(16 24 40/.30);
+  --header-bg:rgb(244 246 250/.82);
+  --r:12px;--r-lg:18px;--hdr:60px;
+  --font:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  --lcd:#b8cf8a;--lcd2:#a9c27a;--lcdink:#1d2810;
+  color-scheme:light;
+}
+:root[data-theme=dark]{
+  --bg:#0a101c;--surface:#111a2a;--surface-2:#172235;--surface-3:#203049;--border:#1f2c43;--border-strong:#2e405f;
+  --text:#e7edf6;--text-2:#aab7cb;--text-3:#8292aa;
+  --accent:#4c9dff;--accent-hover:#6aaeff;--accent-ink:#03101f;--accent-soft:#14294a;--accent-text:#7cb8ff;
+  --ok:#3ccf8e;--ok-soft:#0f2c21;--bad:#ff7070;--bad-soft:#35171a;--warn:#f5b54a;--warn-soft:#2f2410;
+  --shadow-sm:0 1px 2px rgb(0 0 0/.35);--shadow:0 1px 2px rgb(0 0 0/.3),0 8px 24px -6px rgb(0 0 0/.45);--shadow-lg:0 24px 60px -12px rgb(0 0 0/.65);
+  --header-bg:rgb(10 16 28/.8);color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#0a101c;--surface:#111a2a;--surface-2:#172235;--surface-3:#203049;--border:#1f2c43;--border-strong:#2e405f;
+  --text:#e7edf6;--text-2:#aab7cb;--text-3:#8292aa;
+  --accent:#4c9dff;--accent-hover:#6aaeff;--accent-ink:#03101f;--accent-soft:#14294a;--accent-text:#7cb8ff;
+  --ok:#3ccf8e;--ok-soft:#0f2c21;--bad:#ff7070;--bad-soft:#35171a;--warn:#f5b54a;--warn-soft:#2f2410;
+  --shadow-sm:0 1px 2px rgb(0 0 0/.35);--shadow:0 1px 2px rgb(0 0 0/.3),0 8px 24px -6px rgb(0 0 0/.45);--shadow-lg:0 24px 60px -12px rgb(0 0 0/.65);
+  --header-bg:rgb(10 16 28/.8);color-scheme:dark;
+}}
 
-/* radio */
-.radio{background:linear-gradient(180deg,#2c323a,#1a1e23);border:1px solid #3d454f;border-radius:20px;padding:12px 12px 14px;box-shadow:0 10px 24px #0008, inset 0 1px 0 #ffffff14;position:relative;max-width:420px;margin:0 auto 12px}
-.rhead{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#aab4bf;letter-spacing:1.5px;margin:0 4px 8px;font-weight:700}
+/* ===== base ===== */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 15.5px/1.5 var(--font);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;-webkit-tap-highlight-color:transparent}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.skip{position:absolute;left:-9999px;top:8px;z-index:100;background:var(--accent);color:var(--accent-ink);padding:10px 14px;border-radius:10px;font-weight:600;text-decoration:none}
+.skip:focus{left:8px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+kbd{font-family:var(--mono);font-size:11.5px;padding:1px 6px;border:1px solid var(--border-strong);border-bottom-width:2px;border-radius:6px;background:var(--surface);color:var(--text-2)}
+.kbd-hint{display:none;margin:14px 0 0}
+@media (hover:hover) and (pointer:fine){.kbd-hint{display:block}}
+
+/* ===== header + tabs ===== */
+header.top{position:sticky;top:0;z-index:30;background:var(--header-bg);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--border)}
+.top-in{max-width:1180px;margin:0 auto;height:var(--hdr);padding:0 16px;display:flex;align-items:center;gap:16px}
+.brand{flex:1;display:flex;align-items:center;gap:10px;min-width:0;color:inherit;text-decoration:none}
+.brand img{width:34px;height:34px;border-radius:9px;flex:none}
+.brand b{display:block;font-size:15.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.brand small{display:block;font-size:12px;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.actions{flex:1;display:flex;justify-content:flex-end;gap:4px}
+.icon-btn{width:40px;height:40px;display:grid;place-items:center;border-radius:10px;border:0;background:transparent;color:var(--text-2)}
+.icon-btn:hover{background:var(--surface-2);color:var(--text)}
+.ic-sun{display:none}
+:root[data-theme=dark] .ic-sun{display:block}:root[data-theme=dark] .ic-moon{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ic-sun{display:block}:root:not([data-theme=light]) .ic-moon{display:none}}
+.tabs{display:flex;gap:2px;padding:4px;background:var(--surface-2);border:1px solid var(--border);border-radius:13px}
+.tabs button{display:flex;align-items:center;gap:8px;border:0;background:transparent;color:var(--text-2);padding:7px 14px;border-radius:9px;font-weight:600;font-size:14px;min-height:36px;white-space:nowrap;transition:background .15s,color .15s}
+.tabs button:hover{color:var(--text)}
+.tabs button.on{background:var(--surface);color:var(--text);box-shadow:var(--shadow-sm)}
+.tabs .ic{display:contents}
+.tabs svg.i{width:18px;height:18px}
+@media (max-width:759px){
+  /* backdrop-filter on the header would become the containing block of the fixed tab bar */
+  header.top{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--bg)}
+  .tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;border:0;border-top:1px solid var(--border);border-radius:0;background:var(--header-bg);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);padding:6px 6px calc(6px + env(safe-area-inset-bottom));gap:0}
+  .tabs button{flex:1;flex-direction:column;gap:3px;font-size:11.5px;padding:4px 2px;min-height:54px;border-radius:12px}
+  .tabs button.on{background:transparent;box-shadow:none;color:var(--accent-text)}
+  .tabs .ic{display:grid;place-items:center;width:56px;height:30px;border-radius:999px;transition:background .2s}
+  .tabs button.on .ic{background:var(--accent-soft)}
+  .tabs svg.i{width:20px;height:20px}
+}
+@media (max-width:380px){.brand small{display:none}}
+
+/* ===== layout + primitives ===== */
+main{max-width:1180px;margin:0 auto;padding:20px 16px 56px}
+@media (max-width:759px){main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}}
+.view{display:none}.view.on{display:block;animation:fade .22s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.narrow{max-width:760px;margin:0 auto}
+.page-h{margin:4px 0 18px}
+.page-h h2{font-size:clamp(22px,2.6vw,28px);line-height:1.2;letter-spacing:-.02em;margin:0 0 6px}
+.page-h p{margin:0;color:var(--text-2)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:18px;margin-bottom:14px;box-shadow:var(--shadow-sm)}
+.card-h{font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--text-3);margin:0 0 12px}
+.muted{color:var(--text-2)}.small{font-size:13.5px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grow{flex:1}
+.lbl{display:block;font-size:13px;font-weight:600;color:var(--text-2);margin-bottom:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:11px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font-weight:600;font-size:14.5px;text-align:center;transition:background .15s,border-color .15s,transform .06s}
+.btn:hover{background:var(--surface-2)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--text-2)}
+.btn.ghost:hover{background:var(--surface-2);color:var(--text)}
+.btn.lg{min-height:52px;font-size:16px;width:100%}
+.btn.sm{min-height:34px;padding:5px 12px;font-size:13.5px}
+select{appearance:none;-webkit-appearance:none;width:100%;min-height:46px;padding:10px 42px 10px 14px;border-radius:11px;border:1px solid var(--border-strong);background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238794a8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/16px;color:var(--text);font-weight:500}
+.seg{display:inline-flex;padding:3px;background:var(--surface-2);border:1px solid var(--border);border-radius:12px}
+.seg button{border:0;background:transparent;color:var(--text-2);padding:8px 14px;border-radius:9px;font-weight:600;font-size:14px;min-height:38px}
+.seg button.on{background:var(--surface);color:var(--text);box-shadow:var(--shadow-sm)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--surface-2);font-size:12.5px;font-weight:600;color:var(--text-2)}
+.chip:empty{display:none}
+.pbar{height:6px;background:var(--surface-3);border-radius:99px;overflow:hidden;margin-bottom:16px}
+.pbar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .3s ease}
+
+/* ===== simulator ===== */
+.sim{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.sim>.card{margin:0}
+@media (min-width:960px){
+  .sim{grid-template-columns:minmax(380px,440px) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;grid-template-areas:"radio ctrl" "radio task" "radio log" "radio help";align-items:start}
+  .sim>.radio{grid-area:radio;position:sticky;top:calc(var(--hdr) + 20px);margin:0}
+  #simCtrl{grid-area:ctrl}#taskCard{grid-area:task}#simLog{grid-area:log}#simHelp{grid-area:help}
+}
+.task h3{margin:0 0 6px;font-size:17px;letter-spacing:-.01em}
+.hint{background:var(--accent-soft);border-left:3px solid var(--accent);padding:10px 12px;border-radius:10px;margin-top:12px;font-size:14.5px}
+.errs{margin:10px 0 0;padding-left:20px;font-size:13.5px}
+.errs:empty{display:none}
+.errs li{color:var(--bad);margin:3px 0}.errs li.minor{color:var(--warn)}
+.steps{display:flex;gap:5px;margin-top:12px}
+.steps span{flex:1;height:6px;border-radius:99px;background:var(--surface-3)}
+.steps span.done{background:var(--ok)}.steps span.cur{background:var(--accent)}
+.result{padding:12px 14px;border-radius:12px;margin-top:12px;font-weight:650}
+.result.pass{background:var(--ok-soft);color:var(--ok)}.result.fail{background:var(--bad-soft);color:var(--bad)}
+.spk{font-family:var(--mono);font-size:12.5px;max-height:260px;overflow:auto;background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:4px 12px}
+.spk div{padding:6px 0;border-bottom:1px dashed var(--border-strong)}
+.spk div:last-child{border-bottom:0}
+.spk .tx{color:var(--accent-text)}.spk .rx{color:var(--text)}.spk .dsc{color:var(--warn)}.spk .sys{color:var(--text-3);font-style:italic}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--text-3);margin-top:10px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0}
+.wait{margin-top:10px}
+
+/* radio hardware (dark in both themes) */
+.radio{background:linear-gradient(180deg,#2e353e,#1a1e24);border:1px solid #3d454f;border-radius:22px;padding:14px 14px 16px;box-shadow:0 18px 40px -12px rgb(0 0 0/.55),inset 0 1px 0 #ffffff14;position:relative;max-width:440px;width:100%;margin:0 auto;color:#eef3f8}
+.rhead{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#aab4bf;letter-spacing:1.5px;margin:0 4px 10px;font-weight:700}
 .rhead .led{width:8px;height:8px;border-radius:50%;background:#3fcf8e;box-shadow:0 0 6px #3fcf8e;display:inline-block;margin-right:6px}
 .rhead .led.tx{background:#ff5050;box-shadow:0 0 8px #ff5050}
 .rhead .led.off{background:#444;box-shadow:none}
 .rtop{display:flex;gap:10px}
-.lcd{flex:1;background:linear-gradient(180deg,var(--lcd),var(--lcd2));color:var(--lcdink);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;border-radius:8px;padding:7px 9px;height:188px;position:relative;box-shadow:inset 0 2px 7px #0006;overflow:hidden;font-size:12.5px}
+.lcd{flex:1;background:linear-gradient(180deg,var(--lcd),var(--lcd2));color:var(--lcdink);font-family:var(--mono);border-radius:10px;padding:7px 9px;height:192px;position:relative;box-shadow:inset 0 2px 7px #0006;overflow:hidden;font-size:12.5px}
 .lcd.off{background:#2f3a2a;color:transparent}
 .lcd .bar{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700}
 .lcd .chbig{font-size:52px;font-weight:800;line-height:1;margin-top:6px;letter-spacing:-1px}
@@ -71,221 +175,291 @@ select{flex:1;min-width:0}
 .dwell{position:relative;width:74px;height:74px;border-radius:12px;background:#111;border:2px solid #555;display:flex;align-items:center;justify-content:center}
 .dbtn{width:54px;height:54px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#ff7a7a,#c41616 60%,#7a0b0b);color:#fff;font-weight:900;font-size:9.5px;box-shadow:0 3px 0 #500;touch-action:none;user-select:none;-webkit-user-select:none}
 .dbtn:active{transform:translateY(2px)}
-.cover{position:absolute;inset:-2px;border-radius:12px;background:repeating-linear-gradient(135deg,#7a5420 0 6px,#5e3f14 6px 12px);border:2px solid #ffae42;color:#ffd79a;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;text-align:center;transition:transform .2s;transform-origin:top;backdrop-filter:blur(1px)}
+.cover{position:absolute;inset:-2px;border-radius:12px;background:repeating-linear-gradient(135deg,#7a5420 0 6px,#5e3f14 6px 12px);border:2px solid #ffae42;color:#ffd79a;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;text-align:center;transition:transform .2s;transform-origin:top}
 .dwell.open .cover{transform:rotateX(80deg) translateY(-40px);opacity:.25;pointer-events:none}
-.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
-.key{background:linear-gradient(#4a525d,#3a414b);color:#eef3f8;border:0;border-radius:10px;padding:12px 0;font-weight:800;font-size:13px;box-shadow:0 3px 0 #0009;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.key{background:linear-gradient(#4a525d,#3a414b);color:#eef3f8;border:0;border-radius:11px;padding:12px 0;min-height:46px;font-weight:800;font-size:13px;box-shadow:0 3px 0 #0009;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 .key:active{transform:translateY(2px);box-shadow:0 1px 0 #0009}
+.key:focus-visible{outline-color:#8fd3ff}
 .key.sm{font-size:11.5px}
 .key.ptt{grid-column:span 2;background:linear-gradient(#2f7d5b,#235f45)}
 .key.pwr{background:linear-gradient(#5a4040,#463232)}
 .key.menu{background:linear-gradient(#35648f,#2a4f72)}
-.kpad{position:absolute;left:10px;right:10px;bottom:10px;background:#0f141aee;border:1px solid #445;border-radius:14px;padding:10px;display:none;z-index:4}
+.kpad{position:absolute;left:10px;right:10px;bottom:10px;background:#0f141af2;border:1px solid #445;border-radius:16px;padding:12px;display:none;z-index:4;color:#e7edf6}
 .kpad.on{display:block}
+.kpad .lblk{font-size:12.5px;color:#9fb0c3;margin-bottom:6px}
 .kpad .dir{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
-.kpad .dir button{background:#25425b;color:var(--ink);border:0;border-radius:7px;padding:6px 8px;font-size:12px}
+.kpad .dir button{background:#25425b;color:#e7edf6;border:0;border-radius:8px;padding:7px 10px;font-size:12px}
 .kpad .g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.kpad .g button{background:#3a414b;color:#fff;border:0;border-radius:8px;padding:11px 0;font-weight:800}
-.kpad .g button.ok{background:var(--accent);color:#06121d}
-.spk{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;max-height:220px;overflow:auto;background:#0a1219;border:1px solid var(--line);border-radius:10px;padding:8px}
-.spk div{padding:3px 0;border-bottom:1px dashed #1f3142}
-.spk .tx{color:#8fd3ff}.spk .rx{color:#e9eff5}.spk .dsc{color:#ffd27a}.spk .sys{color:#8aa0b4;font-style:italic}
-.wait{margin-top:8px}
+.kpad .g button{background:#3a414b;color:#fff;border:0;border-radius:9px;padding:11px 0;font-weight:800}
+.kpad .g button.ok{background:#4c9dff;color:#03101f}
 
-/* composer */
-.sheet{position:fixed;inset:0;background:#000a;z-index:50;display:none;align-items:flex-end;justify-content:center}
+/* ===== composer (PTT) ===== */
+.sheet{position:fixed;inset:0;background:rgb(5 10 20/.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);z-index:60;display:none;align-items:flex-end;justify-content:center}
 .sheet.on{display:flex}
-.sheet-in{background:var(--panel);width:100%;max-width:760px;max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;padding:14px;border-top:1px solid var(--line)}
-.sheet-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
-.sheet-h .x{background:none;border:0;color:var(--muted);font-size:20px}
-.onair{display:inline-block;background:#c41616;color:#fff;border-radius:5px;padding:1px 7px;font-size:12px;font-weight:800;margin-right:6px}
-.built{min-height:60px;background:#0a1219;border:1px dashed #36536c;border-radius:10px;padding:6px;margin:8px 0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px}
-.built div{padding:6px 8px;margin:3px 0;background:#173048;border-radius:7px;cursor:pointer}
-.built div.wrong{background:#4a1c1c;outline:1px solid var(--bad)}
-.built div.right{background:#163d2c}
+.sheet-in{background:var(--surface);width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:var(--shadow-lg);animation:up .22s ease}
+@keyframes up{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
+@media (min-width:760px){.sheet{align-items:center;padding:24px}.sheet-in{border-radius:22px}}
+.sheet-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.onair{display:inline-flex;align-items:center;gap:6px;background:#d62828;color:#fff;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;margin-right:8px;letter-spacing:.04em}
+.onair::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+.built{min-height:64px;background:var(--surface-2);border:1.5px dashed var(--border-strong);border-radius:12px;padding:6px;margin:10px 0;font-family:var(--mono);font-size:12.5px}
+.built div{padding:8px 10px;margin:4px 0;background:var(--surface);border:1px solid var(--border);border-radius:9px;cursor:pointer}
+.built div.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.built div.right{background:var(--ok-soft);border-color:var(--ok)}
 .tiles{display:flex;flex-direction:column;gap:6px;margin:8px 0}
-.tiles button{text-align:left;background:var(--panel2);color:var(--ink);border:1px solid #2f4a62;border-radius:8px;padding:9px 10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px}
+.tiles button{text-align:left;background:var(--surface);color:var(--text);border:1px solid var(--border-strong);border-radius:10px;padding:10px 12px;min-height:44px;font-family:var(--mono);font-size:12.5px;transition:border-color .15s,background .15s}
+.tiles button:hover{border-color:var(--accent);background:var(--accent-soft)}
 .cmsg{font-size:14px;margin:6px 0;min-height:20px}
 
-/* quiz */
-.qhead{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:6px}
-.qtxt{font-size:16px;font-weight:600;margin:4px 0 10px}
-.opts{display:flex;flex-direction:column;gap:8px}
-.opts button{text-align:left;background:var(--panel2);color:var(--ink);border:1px solid #2f4a62;border-radius:10px;padding:11px 12px}
-.opts button.ok{background:#143a2a;border-color:var(--ok)}
-.opts button.no{background:#3d1a1a;border-color:var(--bad)}
-.expl{margin-top:10px;font-size:14px;background:#16324a;border-radius:8px;padding:8px 10px}
-.pbar{height:6px;background:#22384c;border-radius:3px;overflow:hidden;margin-bottom:10px}
-.pbar i{display:block;height:100%;background:var(--accent)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.big{font-size:34px;font-weight:800}
-.sub{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--line);font-size:14px}
-.miss{font-size:13px;margin-top:8px}
-.miss li{margin-bottom:6px}
-.flash{min-height:180px;display:flex;flex-direction:column;justify-content:center}
-.flash .ans{margin-top:12px;background:#16324a;border-radius:8px;padding:10px;font-size:14.5px;white-space:pre-line}
-h2{font-size:15px;margin:0 0 8px}
-.linkbtn{background:none;border:0;color:var(--accent);font-size:13px;padding:0}
-.toc{display:flex;flex-wrap:wrap;gap:6px}
-.toc a{background:var(--panel2);border:1px solid #2f4a62;border-radius:999px;padding:5px 10px;color:var(--ink);text-decoration:none;font-size:13px}
-.gradivo{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 16px 18px;line-height:1.55}
-.gradivo h1{font-size:21px;margin:14px 0 6px}
-.gradivo h2{font-size:18px;margin:26px 0 8px;padding-top:12px;border-top:1px solid var(--line);color:#fff}
-.gradivo h3{font-size:15.5px;margin:18px 0 6px;color:#cfe6ff}
-.gradivo h1,.gradivo h2,.gradivo h3{scroll-margin-top:110px}
-.gradivo a{color:var(--accent)}
-.gradivo p,.gradivo li{font-size:15px}
+/* ===== tests ===== */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.stat{background:var(--surface-2);border-radius:12px;padding:12px 14px}
+.stat b{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.2}
+.stat span{font-size:12.5px;color:var(--text-3)}
+.list{display:flex;flex-direction:column}
+.list-item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:transparent;border:0;border-top:1px solid var(--border);padding:12px 8px;min-height:60px;color:var(--text);border-radius:0;transition:background .15s}
+.list-item:first-child{border-top:0}
+.list-item:hover{background:var(--surface-2)}
+.li-num{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-text);font-weight:700;flex:none}
+.li-t{flex:1;font-weight:600}
+.li-t small{display:block;font-weight:400;color:var(--text-3);font-size:13px}
+.chev{color:var(--text-3);font-size:22px;line-height:1}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13.5px;color:var(--text-3);margin-bottom:12px}
+.qhead b{color:var(--text);font-variant-numeric:tabular-nums}
+.qtxt{font-size:clamp(17px,2.2vw,20px);font-weight:650;letter-spacing:-.01em;line-height:1.4;margin:4px 0 16px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opts button{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--surface);color:var(--text);border:1.5px solid var(--border-strong);border-radius:14px;padding:12px 14px;min-height:54px;line-height:1.45;transition:border-color .15s,background .15s}
+.opts button:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
+.opts .k{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);font-size:13px;font-weight:700;color:var(--text-2)}
+.opts button.ok{border-color:var(--ok);background:var(--ok-soft)}.opts button.ok .k{background:var(--ok);color:#fff}
+.opts button.no{border-color:var(--bad);background:var(--bad-soft)}.opts button.no .k{background:var(--bad);color:#fff}
+.opts button:disabled{cursor:default}
+.opts button:disabled:not(.ok):not(.no){opacity:.55}
+.expl{margin-top:14px;font-size:14.5px;background:var(--surface-2);border-left:3px solid var(--ok);border-radius:10px;padding:12px 14px}
+.expl.bad{border-left-color:var(--bad)}
+.score{--p:0;--c:var(--accent);width:136px;height:136px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p) * 1%),var(--surface-3) 0);display:grid;place-items:center;margin:6px auto 12px}
+.score span{width:108px;height:108px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-size:28px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.sub{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);font-size:14.5px}
+.miss{font-size:14px;margin-top:16px}
+.miss ul{padding-left:18px}.miss li{margin-bottom:10px}
+
+/* ===== oral ===== */
+.flash{min-height:220px;display:flex;flex-direction:column;justify-content:center;padding:4px 0 12px}
+.flash .qtxt{font-size:clamp(19px,2.6vw,23px);margin-bottom:12px}
+.flash .ans{background:var(--accent-soft);border-radius:14px;padding:14px 16px;font-size:15.5px;line-height:1.6;white-space:pre-line;animation:fade .2s ease}
+#oBtns .btn{flex:1}
+
+/* ===== gradivo ===== */
+.doc{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+.toc{position:sticky;top:var(--hdr);z-index:20;margin:-20px -16px 16px;padding:10px 16px;background:var(--header-bg);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--border)}
+.toc-h{display:none}
+.toc-l{position:relative;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
+.toc-l::-webkit-scrollbar{display:none}
+.toc a{flex:none;scroll-snap-align:start;padding:6px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--border);color:var(--text-2);text-decoration:none;font-size:13.5px;font-weight:500;white-space:nowrap;transition:background .15s,color .15s}
+.toc a.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+@media (min-width:1000px){
+  .doc{grid-template-columns:250px minmax(0,1fr);gap:32px}
+  .toc{top:calc(var(--hdr) + 20px);margin:0;padding:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;max-height:calc(100vh - var(--hdr) - 40px);overflow:auto;align-self:start}
+  .toc-h{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text-3);margin:4px 14px 10px}
+  .toc-l{flex-direction:column;gap:2px;overflow:visible}
+  .toc a{background:none;border:0;border-left:2px solid transparent;border-radius:0 8px 8px 0;padding:7px 12px;white-space:normal;line-height:1.35}
+  .toc a:hover{background:var(--surface-2);color:var(--text)}
+  .toc a.on{background:var(--accent-soft);color:var(--accent-text);border-left-color:var(--accent);font-weight:600}
+}
+.gradivo{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:clamp(18px,4vw,44px);box-shadow:var(--shadow-sm);line-height:1.65;font-size:16px;min-width:0}
+.gradivo>p,.gradivo>ul,.gradivo>ol{max-width:72ch}
+.gradivo h1{font-size:clamp(24px,3.4vw,32px);letter-spacing:-.025em;line-height:1.2;margin:0 0 8px}
+.gradivo h2{font-size:clamp(20px,2.4vw,24px);letter-spacing:-.02em;line-height:1.25;margin:44px 0 12px;padding-top:28px;border-top:1px solid var(--border)}
+.gradivo h3{font-size:17px;letter-spacing:-.01em;margin:28px 0 8px}
+.gradivo h1,.gradivo h2,.gradivo h3{scroll-margin-top:calc(var(--hdr) + 72px)}
+@media (min-width:1000px){.gradivo h1,.gradivo h2,.gradivo h3{scroll-margin-top:calc(var(--hdr) + 20px)}}
+.gradivo a{color:var(--accent-text);text-decoration-thickness:1px;text-underline-offset:3px}
+.gradivo strong{font-weight:650}
 .gradivo ul,.gradivo ol{padding-left:22px}
-.gradivo .tw{overflow-x:auto;margin:10px 0;-webkit-overflow-scrolling:touch}
-.gradivo table{border-collapse:collapse;font-size:13.5px;min-width:100%}
-.gradivo th,.gradivo td{border:1px solid #2a4357;padding:6px 8px;text-align:left;vertical-align:top}
-.gradivo th{background:#1b3247}
-.gradivo tr:nth-child(even) td{background:#17293a}
-.gradivo pre{background:#0a1219;border:1px solid var(--line);border-radius:8px;padding:10px;overflow-x:auto;font-size:12.5px;line-height:1.5}
-.gradivo code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-.gradivo .formula{text-align:center;font-size:17px;background:#16324a;border-radius:8px;padding:10px;font-family:Georgia,serif}
-.gradivo hr{border:0;border-top:1px solid var(--line);margin:22px 0 10px}
-.gradivo em{color:var(--muted)}
+.gradivo li{margin:4px 0}
+.gradivo li::marker{color:var(--text-3)}
+.gradivo .tw{overflow-x:auto;margin:16px 0;border:1px solid var(--border);border-radius:12px;-webkit-overflow-scrolling:touch}
+.gradivo table{border-collapse:collapse;font-size:14px;width:100%}
+.gradivo th,.gradivo td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border)}
+.gradivo td+td,.gradivo th+th{border-left:1px solid var(--border)}
+.gradivo tr:last-child td{border-bottom:0}
+.gradivo th{background:var(--surface-2);font-weight:650;font-size:13px;color:var(--text-2)}
+.gradivo pre{background:var(--surface-2);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:13px;line-height:1.6}
+.gradivo code{font-family:var(--mono)}
+.gradivo .formula{text-align:center;font-size:18px;background:var(--accent-soft);border-radius:12px;padding:14px;font-family:Georgia,"Times New Roman",serif;max-width:none}
+.gradivo hr{border:0;border-top:1px solid var(--border);margin:32px 0 12px}
+.gradivo em{color:var(--text-2)}
+
+/* ===== motion + print ===== */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media print{
-  header,.toc,#v-sim,#v-test,#v-oral{display:none!important}
+  header.top,.tabs,.toc,.skip,#v-sim,#v-test,#v-oral,.sheet{display:none!important}
   html,body{background:#fff;color:#000}
   main{padding:0;max-width:none}
-  #v-gradivo{display:block!important}
-  .gradivo{background:#fff;border:0;padding:0;color:#000}
+  .doc{display:block}
+  #v-gradivo{display:block!important;animation:none}
+  .gradivo{background:#fff;border:0;padding:0;color:#000;box-shadow:none;font-size:11pt}
   .gradivo h2{color:#000;border-color:#999;break-after:avoid}
   .gradivo h3{color:#000;break-after:avoid}
   .gradivo a{color:#000;text-decoration:none}
-  .gradivo th{background:#eee}
-  .gradivo tr:nth-child(even) td{background:#fff}
+  .gradivo .tw{border-color:#999;overflow:visible}
+  .gradivo th{background:#eee;color:#000}
   .gradivo th,.gradivo td{border-color:#999}
   .gradivo pre{background:#f4f4f4;border-color:#ccc;color:#000;white-space:pre-wrap;break-inside:avoid}
   .gradivo .formula{background:#f4f4f4}
+  .gradivo em{color:#333}
   .gradivo table{break-inside:auto}.gradivo tr{break-inside:avoid}
 }
 </style>
 </head>
 <body>
-<header><div class="hwrap">
-  <div class="brand"><h1>VHF GMDSS trener</h1><button class="linkbtn" id="printBtn">Natisni gradivo</button></div>
-  <nav>
-    <button data-v="gradivo" class="on">Gradivo</button>
-    <button data-v="sim">Simulator</button>
-    <button data-v="test">Testi</button>
-    <button data-v="oral">Ustni del</button>
+<a class="skip" href="#main">Preskoči na vsebino</a>
+<header class="top"><div class="top-in">
+  <a class="brand" href="#gradivo"><img src="icon.svg" alt="" width="34" height="34"><span><b>VHF GMDSS trener</b><small>Priprava na izpit · URSP Koper</small></span></a>
+  <nav class="tabs" role="tablist" aria-label="Razdelki">
+    <button role="tab" data-v="gradivo" class="on" aria-selected="true" aria-controls="v-gradivo"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></span><span>Gradivo</span></button>
+    <button role="tab" data-v="sim" aria-selected="false" aria-controls="v-sim"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="7" width="12" height="15" rx="2"/><path d="M9 7 7.5 2"/><circle cx="12" cy="17" r="2"/><path d="M9.5 11h5"/></svg></span><span>Simulator</span></button>
+    <button role="tab" data-v="test" aria-selected="false" aria-controls="v-test"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span><span>Testi</span></button>
+    <button role="tab" data-v="oral" aria-selected="false" aria-controls="v-oral"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg></span><span>Ustni del</span></button>
   </nav>
+  <div class="actions">
+    <button class="icon-btn" id="printBtn" title="Natisni gradivo" aria-label="Natisni gradivo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
+    <button class="icon-btn" id="themeBtn" title="Svetla / temna tema" aria-label="Preklopi svetlo ali temno temo"><svg class="i ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </div>
 </div></header>
 
-<main>
+<main id="main" tabindex="-1">
 <!-- GRADIVO -->
-<section id="v-gradivo" class="view on">
-  <div class="card toc" id="toc"><!--TOC--></div>
-  <article class="gradivo" id="gradivo"><!--GRADIVO--></article>
+<section id="v-gradivo" class="view on" role="tabpanel" aria-label="Gradivo">
+  <div class="doc">
+    <nav class="toc" id="toc" aria-label="Vsebina gradiva"><div class="toc-h">Vsebina</div><div class="toc-l"><!--TOC--></div></nav>
+    <article class="gradivo" id="gradivo"><!--GRADIVO--></article>
+  </div>
 </section>
 
 <!-- SIMULATOR -->
-<section id="v-sim" class="view">
-  <div class="card">
-    <div class="row">
+<section id="v-sim" class="view" role="tabpanel" aria-label="Simulator">
+  <div class="page-h"><h2>Simulator VHF DSC postaje</h2><p>Lastno plovilo SIRENA · klicni znak S5AB2 · MMSI 278123456. V načinu Učenje dobiš namige korak za korakom, v načinu Izpit ne.</p></div>
+  <div class="sim">
+    <div class="card" id="simCtrl">
+      <label class="lbl" for="scSel">Scenarij</label>
       <select id="scSel"></select>
-      <div class="seg" id="modeSeg"><button data-m="learn" class="on">Učenje</button><button data-m="exam">Izpit</button></div>
-    </div>
-    <div class="row" style="margin-top:8px"><button class="btn primary" id="startBtn">Začni scenarij</button><button class="btn ghost" id="freeBtn">Prosta vaja</button></div>
-  </div>
-
-  <div class="card task" id="taskCard">
-    <h3 id="taskTitle">Izberi scenarij</h3>
-    <div id="taskDesc" class="small muted">Postaja je že vklopljena. Lastno plovilo: SIRENA, klicni znak S5AB2, MMSI 278123456. V načinu Učenje dobiš namige korak za korakom, v načinu Izpit ne.</div>
-    <div class="steps" id="taskSteps"></div>
-    <div id="taskHint"></div>
-    <ul class="errs" id="taskErrs"></ul>
-    <div id="taskRes"></div>
-  </div>
-
-  <div class="radio" id="radio">
-    <div class="rhead"><span><span class="led" id="led"></span>SIM-VHF  DSC CLASS D</span><span id="pwrLbl">25W</span></div>
-    <div class="rtop">
-      <div class="lcd" id="lcd"></div>
-      <div class="dbox">
-        <div class="dlbl">DISTRESS</div>
-        <div class="dwell" id="dwell">
-          <button class="dbtn" id="dbtn">DISTRESS</button>
-          <div class="cover" id="cover">TAP<br>ODPRI<br>POKROV</div>
-        </div>
-        <div class="dlbl" style="color:#9aa">drži 3 s</div>
+      <div class="row" style="margin-top:12px">
+        <div class="seg" id="modeSeg" role="group" aria-label="Način"><button data-m="learn" class="on">Učenje</button><button data-m="exam">Izpit</button></div>
+        <span class="grow"></span>
+        <button class="btn ghost" id="freeBtn">Prosta vaja</button>
+        <button class="btn primary" id="startBtn">Začni scenarij</button>
       </div>
     </div>
-    <div class="keys">
-      <button class="key" data-k="16">16/9</button>
-      <button class="key sm" data-k="HL">H/L</button>
-      <button class="key sm" data-k="DW">DW</button>
-      <button class="key menu sm" data-k="MENU">MENU<br>CALL</button>
-      <button class="key" data-k="CHD">CH ▼</button>
-      <button class="key" data-k="CHU">CH ▲</button>
-      <button class="key" data-k="UP">▲</button>
-      <button class="key" data-k="DN">▼</button>
-      <button class="key pwr sm" data-k="PWR">PWR</button>
-      <button class="key sm" data-k="CLR">CLR</button>
-      <button class="key ptt" data-k="PTT">PTT · govor</button>
-      <button class="key" data-k="ENT" style="grid-column:span 4">ENT</button>
-    </div>
-    <div class="kpad" id="kpad">
-      <div class="small muted" style="margin-bottom:6px">Imenik:</div>
-      <div class="dir" id="kdir"></div>
-      <div class="g" id="kg"></div>
-    </div>
-  </div>
 
-  <div class="card">
-    <h2>Zvočnik in dnevnik</h2>
-    <div class="spk" id="spk"><div class="sys">Tu se izpisuje, kar postaja sprejme in odda.</div></div>
-    <button class="btn wait" id="waitBtn" style="display:none">⏩ Počakaj 5 minut</button>
-  </div>
+    <div class="card task" id="taskCard" aria-live="polite">
+      <h3 id="taskTitle">Izberi scenarij</h3>
+      <div id="taskDesc" class="small muted">Postaja je že vklopljena. Izberi scenarij zgoraj in pritisni »Začni scenarij«.</div>
+      <div class="steps" id="taskSteps"></div>
+      <div id="taskHint"></div>
+      <ul class="errs" id="taskErrs"></ul>
+      <div id="taskRes"></div>
+    </div>
 
-  <div class="card small muted">
-    <b style="color:var(--ink)">Kako uporabljaš postajo:</b> MENU odpre DSC meni; ▲▼ premikata izbiro (ali tapni vrstico na zaslonu), ENT potrdi, CLR gre nazaj. Za alarm v stiski tapni oranžni pokrov in <b>drži</b> rdečo tipko 3 s. PTT odpre okno za govor: vrstice sporočila tapni v pravilnem vrstnem redu, kot bi jih izgovoril.
+    <div class="radio" id="radio">
+      <div class="rhead"><span><span class="led" id="led"></span>SIM-VHF  DSC CLASS D</span><span id="pwrLbl">25W</span></div>
+      <div class="rtop">
+        <div class="lcd" id="lcd"></div>
+        <div class="dbox">
+          <div class="dlbl">DISTRESS</div>
+          <div class="dwell" id="dwell">
+            <button class="dbtn" id="dbtn">DISTRESS</button>
+            <div class="cover" id="cover">TAP<br>ODPRI<br>POKROV</div>
+          </div>
+          <div class="dlbl" style="color:#9aa">drži 3 s</div>
+        </div>
+      </div>
+      <div class="keys">
+        <button class="key" data-k="16">16/9</button>
+        <button class="key sm" data-k="HL">H/L</button>
+        <button class="key sm" data-k="DW">DW</button>
+        <button class="key menu sm" data-k="MENU">MENU<br>CALL</button>
+        <button class="key" data-k="CHD" aria-label="Kanal dol">CH ▼</button>
+        <button class="key" data-k="CHU" aria-label="Kanal gor">CH ▲</button>
+        <button class="key" data-k="UP" aria-label="Gor">▲</button>
+        <button class="key" data-k="DN" aria-label="Dol">▼</button>
+        <button class="key pwr sm" data-k="PWR">PWR</button>
+        <button class="key sm" data-k="CLR">CLR</button>
+        <button class="key ptt" data-k="PTT">PTT · govor</button>
+        <button class="key" data-k="ENT" style="grid-column:span 4">ENT</button>
+      </div>
+      <div class="kpad" id="kpad">
+        <div class="lblk">Imenik:</div>
+        <div class="dir" id="kdir"></div>
+        <div class="g" id="kg"></div>
+      </div>
+    </div>
+
+    <div class="card" id="simLog">
+      <h3 class="card-h">Zvočnik in dnevnik</h3>
+      <div class="spk" id="spk" aria-live="polite"><div class="sys">Tu se izpisuje, kar postaja sprejme in odda.</div></div>
+      <div class="legend"><span><i style="background:var(--accent-text)"></i>oddaja</span><span><i style="background:var(--text)"></i>sprejem govor</span><span><i style="background:var(--warn)"></i>DSC</span><span><i style="background:var(--text-3)"></i>sistem</span></div>
+      <button class="btn wait" id="waitBtn" style="display:none">⏩ Počakaj 5 minut</button>
+    </div>
+
+    <div class="card small muted" id="simHelp">
+      <h3 class="card-h">Kako uporabljaš postajo</h3>
+      MENU odpre DSC meni; ▲▼ premikata izbiro (ali tapni vrstico na zaslonu), ENT potrdi, CLR gre nazaj. Za alarm v stiski tapni oranžni pokrov in <b>drži</b> rdečo tipko 3 s. PTT odpre okno za govor: vrstice sporočila tapni v pravilnem vrstnem redu, kot bi jih izgovoril.
+    </div>
   </div>
 </section>
 
 <!-- TEST -->
-<section id="v-test" class="view">
-  <div id="testHome" class="card">
-    <h2>Testni izpiti</h2>
-    <p class="small muted" style="margin-top:0">Pravi izpit je ustni, zato so tu vprašanja z izbiro odgovora za hitro preverjanje, v zavihku Ustni del pa vadiš odgovarjanje z lastnimi besedami. Cilj: vsaj 85 %.</p>
-    <div class="grid2">
-      <button class="btn primary" data-t="exam">Nov testni izpit (30)</button>
-      <button class="btn" data-t="all">Vsa vprašanja</button>
-      <button class="btn" data-t="s1">Pravila o radijski službi</button>
-      <button class="btn" data-t="s2">Osnove radiotelefonije</button>
-      <button class="btn" data-t="s3">Delo na VHF GMDSS postaji</button>
-      <button class="btn" data-t="wrong">Ponovi napačne</button>
+<section id="v-test" class="view" role="tabpanel" aria-label="Testi"><div class="narrow">
+  <div id="testHome">
+    <div class="page-h"><h2>Testni izpiti</h2><p>Pravi izpit je ustni, zato so tu vprašanja z izbiro odgovora za hitro preverjanje; v zavihku Ustni del vadiš odgovarjanje z lastnimi besedami. Cilj: vsaj 85 %.</p></div>
+    <div class="card">
+      <div class="stats">
+        <div class="stat"><b id="stTotal">–</b><span>vprašanj v banki</span></div>
+        <div class="stat"><b id="stBest">–</b><span>najboljši izpit</span></div>
+        <div class="stat"><b id="stWrong">0</b><span>za ponovitev</span></div>
+      </div>
+      <button class="btn primary lg" data-t="exam">Začni testni izpit · 30 vprašanj</button>
     </div>
-    <div class="small muted" id="bestLbl" style="margin-top:10px"></div>
+    <div class="card">
+      <h3 class="card-h">Vadi po predmetih</h3>
+      <div class="list">
+        <button class="list-item" data-t="s1"><span class="li-num">1</span><span class="li-t">Pravila o radijski službi<small data-count="1"></small></span><span class="chev" aria-hidden="true">›</span></button>
+        <button class="list-item" data-t="s2"><span class="li-num">2</span><span class="li-t">Osnove radiotelefonije<small data-count="2"></small></span><span class="chev" aria-hidden="true">›</span></button>
+        <button class="list-item" data-t="s3"><span class="li-num">3</span><span class="li-t">Delo na VHF GMDSS postaji<small data-count="3"></small></span><span class="chev" aria-hidden="true">›</span></button>
+        <button class="list-item" data-t="all"><span class="li-num">∑</span><span class="li-t">Vsa vprašanja<small data-count="all"></small></span><span class="chev" aria-hidden="true">›</span></button>
+        <button class="list-item" data-t="wrong"><span class="li-num">↺</span><span class="li-t">Ponovi napačne<small data-count="wrong"></small></span><span class="chev" aria-hidden="true">›</span></button>
+      </div>
+    </div>
+    <div class="small muted" id="bestLbl" role="status"></div>
   </div>
   <div id="testRun" class="card" style="display:none"></div>
-</section>
+</div></section>
 
 <!-- ORAL -->
-<section id="v-oral" class="view">
+<section id="v-oral" class="view" role="tabpanel" aria-label="Ustni del"><div class="narrow">
+  <div class="page-h"><h2>Ustni del — kartice</h2><p>Preberi vprašanje, odgovori na glas, nato preveri. Kartice z »Še ne znam« se vrnejo na konec kupa.</p></div>
   <div class="card">
-    <h2>Ustni del — kartice</h2>
-    <p class="small muted" style="margin-top:0">Preberi vprašanje, odgovori na glas, nato preveri. Kartice z »Še ne znam« se vrnejo na konec kupa.</p>
-    <div class="qhead"><span id="oCount"></span><span id="oKnown"></span></div>
+    <div class="qhead"><span id="oCount" class="chip"></span><span id="oKnown"></span></div>
     <div class="pbar"><i id="oBar" style="width:0"></i></div>
-    <div class="flash"><div class="qtxt" id="oQ"></div><div class="ans" id="oA" style="display:none"></div></div>
-    <div class="row" style="margin-top:12px" id="oBtns"></div>
+    <div class="flash"><div class="qtxt" id="oQ"></div><div class="ans" id="oA" style="display:none" aria-live="polite"></div></div>
+    <div class="row" id="oBtns"></div>
+    <p class="kbd-hint small muted">Tipkovnica: <kbd>Preslednica</kbd> pokaži odgovor · <kbd>1</kbd> še ne znam · <kbd>2</kbd> znam</p>
   </div>
-</section>
+</div></section>
 </main>
 
 <!-- composer -->
-<div class="sheet" id="cmp"><div class="sheet-in">
-  <div class="sheet-h"><div><span class="onair">ON AIR</span><b id="cmpTitle"></b></div><button class="x" id="cmpX">✕</button></div>
+<div class="sheet" id="cmp"><div class="sheet-in" role="dialog" aria-modal="true" aria-labelledby="cmpTitle">
+  <div class="sheet-h"><div><span class="onair">ON AIR</span><b id="cmpTitle"></b></div><button class="icon-btn" id="cmpX" aria-label="Zapri"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
   <div class="small muted" id="cmpHint"></div>
   <div class="built" id="cmpBuilt"></div>
   <div class="small muted">Tapni vrstice v vrstnem redu, kot jih izgovoriš (tap na zgornjo vrstico jo vrne):</div>
   <div class="tiles" id="cmpTiles"></div>
-  <div class="cmsg" id="cmpMsg"></div>
-  <div class="row"><button class="btn" id="cmpUndo">Razveljavi</button><button class="btn primary" id="cmpSend">Oddaj · spusti PTT</button></div>
+  <div class="cmsg" id="cmpMsg" aria-live="polite"></div>
+  <div class="row"><button class="btn" id="cmpUndo">Razveljavi</button><span class="grow"></span><button class="btn primary" id="cmpSend">Oddaj · spusti PTT</button></div>
 </div></div>
 
 <script>
@@ -300,15 +474,16 @@ const store={get(k,d){try{const v=localStorage.getItem("vhfg_"+k);return v?JSON.
 const HASH={gradivo:"gradivo",simulator:"sim",test:"test",ustni:"oral"};
 const HASHOF={gradivo:"gradivo",sim:"simulator",test:"test",oral:"ustni"};
 function showView(v,noHash){
-  document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x.dataset.v===v));
+  document.querySelectorAll(".tabs button").forEach(x=>{const on=x.dataset.v===v;x.classList.toggle("on",on);x.setAttribute("aria-selected",on);});
   document.querySelectorAll(".view").forEach(el=>el.classList.toggle("on",el.id==="v-"+v));
   if(!noHash&&location.hash!=="#"+HASHOF[v]){try{history.replaceState(null,"","#"+HASHOF[v]);}catch(e){}}
   window.scrollTo(0,0);
 }
 function route(){const h=(location.hash||"").slice(1);if(HASH[h]){showView(HASH[h],true);return true;}
   const el=h&&document.getElementById(h);if(el&&el.closest("#v-gradivo")){showView("gradivo",true);setTimeout(()=>el.scrollIntoView(),0);return true;}return false;}
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>showView(b.dataset.v));
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>showView(b.dataset.v));
 window.addEventListener("hashchange",route);
+document.getElementById("themeBtn").onclick=()=>{const root=document.documentElement;const cur=root.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");const n=cur==="dark"?"light":"dark";root.dataset.theme=n;store.set("theme",n);};
 document.getElementById("printBtn").onclick=()=>{showView("gradivo");setTimeout(()=>{try{window.print();}catch(e){}},50);};
 
 /* ---------- world constants ---------- */
@@ -898,9 +1073,10 @@ function startTest(kind){
 }
 function drawQ(){
   const q=qById(T.ids[T.k]);T.order=shuffle([0,1,2,3]);T.picked=null;
-  $("#testRun").innerHTML=`<div class="qhead"><span>${T.k+1} / ${T.ids.length} · ${esc(SUBJ[q.s])}</span><button class="btn ghost small" id="qQuit" style="padding:2px 8px">Končaj</button></div>
+  $("#testRun").innerHTML=`<div class="qhead"><span class="chip">${esc(SUBJ[q.s])}</span><span><b>${T.k+1}</b> / ${T.ids.length} <button class="btn ghost sm" id="qQuit">Končaj</button></span></div>
   <div class="pbar"><i style="width:${(T.k/T.ids.length*100).toFixed(1)}%"></i></div>
-  <div class="qtxt">${esc(q.q)}</div><div class="opts">${T.order.map(o=>`<button data-o="${o}">${esc(q.a[o])}</button>`).join("")}</div><div id="qAfter"></div>`;
+  <div class="qtxt">${esc(q.q)}</div><div class="opts">${T.order.map((o,n)=>`<button data-o="${o}"><span class="k">${"ABCD"[n]}</span><span>${esc(q.a[o])}</span></button>`).join("")}</div><div id="qAfter" aria-live="polite"></div>
+  <p class="kbd-hint small muted">Tipkovnica: <kbd>1</kbd>–<kbd>4</kbd> ali <kbd>A</kbd>–<kbd>D</kbd> izbere odgovor, <kbd>Enter</kbd> naprej.</p>`;
   $("#qQuit").onclick=()=>endTest();
   $("#testRun").querySelector(".opts").onclick=e=>{const b=e.target.closest("button");if(!b||T.picked!==null)return;pick(+b.dataset.o);};
 }
@@ -908,7 +1084,7 @@ function pick(o){
   const q=qById(T.ids[T.k]);T.picked=o;const ok=o===0;T.ans.push({i:q.i,ok});
   const w=new Set(store.get("wrong2",[]));if(ok)w.delete(q.i);else w.add(q.i);store.set("wrong2",[...w]);
   $("#testRun").querySelectorAll(".opts button").forEach(b=>{const v=+b.dataset.o;if(v===0)b.classList.add("ok");else if(v===o)b.classList.add("no");b.disabled=true;});
-  $("#qAfter").innerHTML=`<div class="expl"><b>${ok?"Pravilno.":"Napačno."}</b> ${esc(q.e)}</div><div class="row" style="margin-top:10px"><button class="btn primary" id="qNext">${T.k+1<T.ids.length?"Naprej":"Rezultat"}</button></div>`;
+  $("#qAfter").innerHTML=`<div class="expl${ok?"":" bad"}"><b>${ok?"Pravilno.":"Napačno."}</b> ${esc(q.e)}</div><div class="row" style="margin-top:10px"><button class="btn primary" id="qNext">${T.k+1<T.ids.length?"Naprej":"Rezultat"}</button></div>`;
   $("#qNext").onclick=()=>{T.k++;if(T.k<T.ids.length)drawQ();else endTest();};
   $("#qNext").scrollIntoView({behavior:"smooth",block:"nearest"});
 }
@@ -918,11 +1094,13 @@ function endTest(){
   const per=[1,2,3].map(s=>{const a=T.ans.filter(x=>Q[x.i][0]===s);return a.length?`<div class="sub"><span>${SUBJ[s]}</span><b>${a.filter(x=>x.ok).length} / ${a.length}</b></div>`:"";}).join("");
   const miss=T.ans.filter(a=>!a.ok).map(a=>`<li><b>${esc(Q[a.i][1])}</b><br><span style="color:var(--ok)">${esc(Q[a.i][2][0])}</span></li>`).join("");
   if(T.kind==="exam"&&n===T.ids.length){const b=store.get("best2",0);if(pct>b)store.set("best2",pct);}
-  $("#testRun").innerHTML=`<h2>Rezultat</h2><div class="big" style="color:${pct>=85?"var(--ok)":"var(--bad)"}">${pct} %</div><div class="small muted" style="margin-bottom:8px">${c} od ${n} pravilnih · ${pct>=85?"pripravljen":"še vadi"} (cilj 85 %)</div>${per}${miss?`<div class="miss"><b>Za ponovitev:</b><ul>${miss}</ul></div>`:""}<div class="row" style="margin-top:10px"><button class="btn primary" id="tAgain">Nov test</button><button class="btn" id="tHome">Nazaj</button></div>`;
+  $("#testRun").innerHTML=`<div style="text-align:center" role="status"><h2 style="margin:0 0 4px">Rezultat</h2><div class="score" style="--p:${pct};--c:${pct>=85?"var(--ok)":"var(--bad)"}"><span>${pct} %</span></div><div class="small muted" style="margin-bottom:14px">${c} od ${n} pravilnih · ${pct>=85?"pripravljen":"še vadi"} (cilj 85 %)</div></div>${per}${miss?`<div class="miss"><b>Za ponovitev:</b><ul>${miss}</ul></div>`:""}<div class="row" style="margin-top:10px"><button class="btn primary" id="tAgain">Nov test</button><button class="btn" id="tHome">Nazaj</button></div>`;
   $("#tAgain").onclick=()=>startTest(T.kind==="wrong"?"wrong":T.kind);$("#tHome").onclick=backHome;
 }
-function backHome(){$("#testRun").style.display="none";$("#testHome").style.display="block";const b=store.get("best2",0);const w=store.get("wrong2",[]).length;$("#bestLbl").textContent=(b?`Najboljši testni izpit: ${b} %. `:"")+(w?`Shranjenih napačnih: ${w}.`:"");}
-$("#testHome").querySelector(".grid2").onclick=e=>{const b=e.target.closest("button");if(b)startTest(b.dataset.t);};
+function backHome(){$("#testRun").style.display="none";$("#testHome").style.display="block";const b=store.get("best2",0);const w=store.get("wrong2",[]).length;$("#bestLbl").textContent="";
+  $("#stTotal").textContent=Q.length;$("#stBest").textContent=b?b+" %":"–";$("#stWrong").textContent=w;
+  document.querySelectorAll("#testHome [data-count]").forEach(el=>{const k=el.dataset.count;const n=k==="all"?Q.length:(k==="wrong"?w:Q.filter(x=>x[0]===+k).length);el.textContent=k==="wrong"?(n?n+" shranjenih":"ni napačnih"):n+" vprašanj";});}
+$("#testHome").onclick=e=>{const b=e.target.closest("[data-t]");if(b)startTest(b.dataset.t);};
 
 /* ---------- ORAL ---------- */
 const ORAL=[
@@ -980,6 +1158,38 @@ function oralDraw(){
   $("#oShow").onclick=()=>{$("#oA").style.display="block";$("#oBtns").innerHTML='<button class="btn" id="oNo">Še ne znam</button><button class="btn primary" id="oYes">Znam</button>';
     $("#oNo").onclick=()=>{O.deck.push(O.deck.shift());oralDraw();};$("#oYes").onclick=()=>{O.deck.shift();O.known++;oralDraw();};};
 }
+
+/* ---------- keyboard ---------- */
+document.addEventListener("keydown",e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey||e.repeat)return;
+  const tg=e.target;if(tg.closest&&tg.closest("input,select,textarea"))return;
+  if(tg.tagName==="BUTTON"&&(e.key==="Enter"||e.key===" "))return;
+  if($("#cmp").classList.contains("on"))return;
+  const v=document.querySelector(".view.on");if(!v)return;
+  if(v.id==="v-test"&&T&&$("#testRun").style.display!=="none"){
+    const btns=[...$("#testRun").querySelectorAll(".opts button")];
+    let n="1234".indexOf(e.key);if(n<0&&e.key.length===1)n="abcd".indexOf(e.key.toLowerCase());
+    if(n>=0&&btns[n]&&T.picked===null){btns[n].click();e.preventDefault();}
+    else if(e.key==="Enter"&&$("#qNext")){$("#qNext").click();e.preventDefault();}
+  }else if(v.id==="v-oral"){
+    if((e.key===" "||e.key==="Enter")&&$("#oShow")){$("#oShow").click();e.preventDefault();}
+    else if(e.key==="1"&&$("#oNo"))$("#oNo").click();
+    else if(e.key==="2"&&$("#oYes"))$("#oYes").click();
+  }
+});
+
+/* ---------- gradivo: active section in TOC ---------- */
+(function(){
+  const links=[...document.querySelectorAll("#toc a")];if(!links.length||!("IntersectionObserver" in window))return;
+  const byId=new Map(links.map(a=>[decodeURIComponent(a.getAttribute("href").slice(1)),a]));
+  const box=$("#toc .toc-l");
+  function mark(a){links.forEach(x=>x.classList.toggle("on",x===a));
+    const sc=box.scrollWidth>box.clientWidth+2?box:$("#toc");
+    if(sc===box)box.scrollTo({left:a.offsetLeft-box.clientWidth/2+a.offsetWidth/2,behavior:"smooth"});
+    else if(sc.scrollHeight>sc.clientHeight+2)sc.scrollTo({top:a.offsetTop-sc.clientHeight/2,behavior:"smooth"});}
+  const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){const a=byId.get(en.target.id);if(a)mark(a);}});},{rootMargin:"-15% 0px -75% 0px"});
+  document.querySelectorAll("#gradivo h2[id]").forEach(h=>io.observe(h));
+})();
 
 /* ---------- init ---------- */
 resetRadio();fillSel();render();backHome();oralInit();route();
