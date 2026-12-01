@@ -1,5 +1,5 @@
 // Offline predpomnilnik: stran deluje tudi brez povezave (npr. na čolnu).
-const CACHE = "vhf-gmdss-eab6d8951f";
+const CACHE = "vhf-gmdss-1e2d27cbfb";
 const ASSETS = ["./", "index.html", "manifest.webmanifest", "icon.svg"];
 
 self.addEventListener("install", e => {
