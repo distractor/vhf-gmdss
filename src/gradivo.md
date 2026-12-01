@@ -8,7 +8,7 @@ Izpit ureja **Pravilnik o upravljanju s čolni** (Uradni list RS, št. 42/05, 10
 | --- | --- |
 | Kdo ga potrebuje | Na čolnu z VHF DSC postajo mora biti oseba s potrdilom o usposobljenosti za upravljanje z VHF GMDSS postajo (čl. 22). |
 | Pogoji | Najmanj 16 let. Tečaj **ni obvezen** (čl. 23). Zdravniško spričevalo ni potrebno. |
-| Prijava | Obrazec »Prijava za pristop k VHF GMDSS izpitu« na Upravi RS za pomorstvo (URSP), Kopališko nabrežje 9, Koper. Priloge: fotografija 3,5 × 4,5 cm, dokazilo o plačilu upravne takse **18,14 €** in pristojbine **22,00 €**. Na izpit prineseš osebni dokument. |
+| Prijava | »Vloga za pridobitev potrdila … in prijava na izpit« ([obrazec na e-Upravi](https://e-uprava.gov.si/si/podrocja/vloge/vloga.html?id=200)) na Upravi RS za pomorstvo (URSP), Kopališko nabrežje 9, Koper. Priloge: fotografija 3,5 × 4,5 cm, dokazilo o plačilu upravne takse **19,50 €** in pristojbine **30,00 €** (zneska z obrazca URSP, preverjeno 1. 12. 2026; stran SPOT še navaja stare zneske). Na izpit prineseš osebni dokument. |
 | Rok | Rok določi URSP. Po podatkih tečaja so roki v Kopru vsak drugi petek ob 15. uri. Rok lahko spremeniš le s tehtnim pisnim opravičilom, poslanim pred rokom; neopravičen izostanek šteje kot neuspeh. |
 | Komisija | Vodja in dva člana (čl. 2a). |
 | Izpit | **Teoretični del ustno** — vse vsebine vseh treh predmetov. **Praktični del** na postaji VHF GMDSS ali simulatorju (čl. 25). Trajanje za VHF izpit ni predpisano. |
@@ -41,7 +41,7 @@ Dodaten brezplačen spletni tečaj s simulatorjem (tudi v slovenščini) je [eGM
 
 ## Učni načrt
 
-Sedem dni po 60–90 minut zadostuje. Če imaš manj časa, združi dneva 1+2 in 4+5.
+Sedem dni po 60–90 minut zadostuje. Vprašanja iz dodatka k skripti s tečaja najdeš v zavihku [Ustni del](#ustni) (filter »Skripta«). Če imaš manj časa, združi dneva 1+2 in 4+5.
 
 | Dan | Tema | Kaj narediš | Mejnik (preden greš naprej) |
 | --- | --- | --- | --- |
@@ -65,7 +65,9 @@ GMDSS (Global Maritime Distress and Safety System) je svetovni sistem za alarmir
 
 Lastnosti sistema: temelji na mednarodno sprejetih postopkih; oddaja pomorske varnostne informacije (MSI); omogoča vzpostavitev klica; določa obvezno opremo, območja plovbe in potrdila za operaterje.
 
-**SOLAS plovila** (zanje je GMDSS oprema obvezna): tovorne ladje z bruto tonažo 300 ali več in potniške ladje z več kot 12 potniki na mednarodnih plovbah ter plovila, ki jih določi država. Čolni so **neSOLAS** plovila — zanje oprema ni obvezna, a če imaš VHF DSC postajo, potrebuješ potrdilo.
+Osnovni namen sistema (tako odgovori na izpitu): **iskanje in reševanje ponesrečene ladje organizirati v najkrajšem možnem času**. Način alarmiranja ladja–obala zagotavlja, da MRCC, obalna postaja (CRS) in bližnja plovila hitro izvedo za nesrečo; SAR akcijo vodi najbližji MRCC ali MRSC. GMDSS zagotavlja tudi samodejno oddajanje pomorskih varnostnih informacij (MSI).
+
+**SOLAS plovila** (zanje je GMDSS oprema obvezna): tovorne ladje z bruto tonažo 300 ali več in potniške ladje z več kot 12 potniki na mednarodnih plovbah ter plovila, ki jih določi država. Pozor: potnik ni isto kot član posadke. Čolni so **neSOLAS** plovila — zanje oprema načeloma ni obvezna, a jo države (npr. Slovenija, Hrvaška, Italija, Grčija) za nekatera plovila pod svojo zastavo predpišejo, na primer VHF postajo na plovilih za najem (čarter). Če upravljaš VHF DSC postajo, potrebuješ potrdilo.
 
 Devet funkcij GMDSS (pogosto vprašanje):
 
@@ -81,12 +83,16 @@ Devet funkcij GMDSS (pogosto vprašanje):
 
 ### Morska področja
 
-| Področje | Pokritost | Doseg (približno) | Oprema (SOLAS) |
+| Področje | Pokritost | Doseg (približno) | Radijska in satelitska oprema (SOLAS) |
 | --- | --- | --- | --- |
-| A1 | vsaj ena obalna postaja VHF DSC s stalno stražo na kanalu 70 | 20–30 NM | VHF DSC, NAVTEX, EPIRB, SART, ročna VHF |
-| A2 | obalna postaja MF DSC (2187,5 kHz), zunaj A1 | do ~150 NM | + MF DSC |
-| A3 | priznana satelitska služba (Inmarsat, od 2020 tudi Iridium), zunaj A1 in A2 | med 70° S in 70° J | + satelitska postaja ali HF |
-| A4 | vse ostalo (polarna območja) | nad 70° S / pod 70° J | + HF DSC |
+| A1 | vsaj ena obalna postaja VHF DSC s stalno stražo na kanalu 70 | 20–30 NM od obale (lahko več, zagotovljeno za klice v sili) | VHF postaja z DSC in radiotelefonijo (RT), NAVTEX |
+| A2 | obalna postaja MF DSC (2187,5 kHz), zunaj A1 | 100–150 NM od obale | oprema za A1 + MF postaja z DSC in RT |
+| A3 | satelitska služba (Inmarsat, od 2020 tudi Iridium), zunaj A1 in A2 | med 70° S in 70° J | oprema za A1 in A2 + HF (DSC) ali Inmarsat, sprejem MSI (EGC ali radio-teleks) |
+| A4 | vse ostalo (polarna območja) | nad 70° S / pod 70° J | oprema za A1 in A2 + HF postaja z DSC |
+
+**Samodejna in prenosna oprema** je v tabeli skripte pri vseh štirih področjih enaka: 406 MHz EPIRB, SART in ročna VHF postaja.
+
+Po skripti **nimajo vzpostavljenega področja A1** (ni obalnih VHF MRCC centrov): Albanija, Egipt, Libija, Maroko in Tunizija. V Jadranu torej Albanija.
 
 Slovensko morje in ves vzhodni Jadran sta v področju **A1**.
 
@@ -97,6 +103,8 @@ Slovensko morje in ves vzhodni Jadran sta v področju **A1**.
 | vsa področja (A1–A4) | GOC — General Operator's Certificate | LRC — Long Range Certificate |
 | samo A1 | ROC — Restricted Operator's Certificate | SRC — Short Range Certificate |
 
+Potrdila so opredeljena s konvencijama **SOLAS** in **STCW** (Standards of Training, Certification and Watchkeeping), izdajajo jih državni organi. Skripta kot peto potrdilo navaja **VHF** (Restricted Radiotelephone Operator's Certificate): samo za VHF GMDSS postajo na **neSOLAS** plovilih v A1. Na SOLAS ladji to potrdilo **ne zadošča**.
+
 Slovensko **potrdilo VHF GMDSS** dokazuje usposobljenost za VHF DSC postajo v področju A1 na neSOLAS plovilih (vsebinsko primerljivo s SRC). V nekaterih državah ga ne priznavajo — pred plovbo v tujini preveri.
 
 ### Kdo je kdo
@@ -105,14 +113,23 @@ Slovensko **potrdilo VHF GMDSS** dokazuje usposobljenost za VHF DSC postajo v po
 - **ITU** (Mednarodna telekomunikacijska zveza) — Radijski pravilnik (Radio Regulations), razporeja frekvence med uporabnike (ladje, letala, radio, TV, vojska), določa namen VHF kanalov, vodi javno bazo ladijskih postaj [MARS](https://www.itu.int/mmsapp/ShipStation/list) z MMSI in opremo, dostopno vsem MRCC.
 - **URSP** (Uprava RS za pomorstvo, Koper) — izpit in potrdilo o usposobljenosti operaterja.
 - **AKOS** (Agencija za komunikacijska omrežja in storitve) — dovoljenje za radijsko postajo na plovilu; dodeli klicni znak in MMSI ter ju sporoči ITU ([AKOS](https://arhiv.akos-rs.si/radios-on-vessels-and-aircrafts)).
-- **MRCC Koper** — center za iskanje in reševanje; VHF kanala 16 in 12, DSC kanal 70, MMSI 002780200 ([Luka Koper, Port Info Book](https://www.luka-kp.si/wp-content/uploads/2024/02/PORT-info-BOOK-2024.pdf)).
+- **MRCC (RCC) Koper** — center za iskanje in reševanje; VHF kanal 16, delovni kanali 07 in 12 (priročnik Luke Koper navaja tudi 08), DSC kanal 70, MMSI 002780200 ([Luka Koper, Port Info Book](https://www.luka-kp.si/wp-content/uploads/2024/02/PORT-info-BOOK-2024.pdf)).
 - **Obalne postaje** — komunicirajo s plovili, izvajajo naloge GMDSS, nekatere nudijo javno korespondenco, nekatere oddajajo NAVTEX/MSI, nekatere vodijo SAR. Urejene so hierarhično.
+
+### Obalne postaje in reševalni centri
+
+**Obalna radijska postaja** (CRS – Coast Radio Station) je postaja na kopnem, ki posreduje informacije s kopnega na morje in obratno. Spremlja frekvence za pomoč v stiski (**VHF DSC kanal 70 in kanal 16**), nadzira, koordinira in spremlja radijski promet ter po potrebi posreduje zveze med plovili ali s kopnim. Nekatere postaje plovilo lahko le locirajo po VHF signalu, druge so tudi koordinacijski centri (**MRCC**, **MRSC**).
+
+- Delovni kanal pri zvezi z obalno postajo **vedno izbere obalna postaja**.
+- Večje države imajo osrednji MRCC in podcentre: Italija MRCC Rim in izpostave na obali, Hrvaška MRCC Split.
+- Kjer ni obalnih postaj, njihovo vlogo prevzamejo organi za varnost plovbe. **V Sloveniji je samo RCC (MRCC) Koper** z eno radijsko postajo, s sedežem na Upravi RS za pomorstvo.
+- **Obalna straža** (Coast Guard) ponuja podobno kot obalna postaja, le zvez s kopenskim telekomunikacijskim omrežjem ne posreduje.
 
 ### Identifikacija: ime, klicni znak, MMSI
 
-Identifikacija je pri vsaki oddaji **obvezna**. Načini: ime plovila, klicni (pozivni) znak, MMSI, pri satelitskih zvezah Inmarsat številka. Pri klicu v stiski, nujnosti in varnosti se identificiraš z **vsemi tremi** (ime, klicni znak, MMSI).
+Identifikacija je pri vsaki oddaji **obvezna** (ob začetku; pri daljši oddaji zaželeno tudi na koncu). Načini: ime plovila, klicni (pozivni) znak, MMSI, pri satelitskih zvezah Inmarsat številka. Pri klicu v stiski, nujnosti in varnosti poveš **ime plovila (3×) ter klicni znak ali MMSI** — najbolje vse troje. Pri **rutinskem** klicu zadošča ime plovila. **DSC klic vedno vsebuje MMSI** (postaja ga doda sama). Komuniciraš v lokalnem jeziku ali angleščini.
 
-**Klicni znak** (call sign) je enolična alfanumerična oznaka postaje; za Slovenijo predpona **S5**, ki ji sledi še nekaj znakov (npr. S5AB2). Izda ga AKOS skupaj z MMSI. Imajo ga tudi obalne postaje. Po gradivu tečaja klicni znak ostane plovilu ob menjavi lastnika, MMSI pa ne.
+**Klicni znak** (call sign) je enolična alfanumerična oznaka postaje; za Slovenijo predpona **S5**, ki ji sledi še nekaj znakov (npr. S5AB2). Izda ga AKOS skupaj z MMSI. Imajo ga tudi obalne postaje. Klicni znak se začne s **predpono (prefiksom)** države, ki ji sledi 2–7 znakov (**sufiks**), npr. S5K2010; Hrvaška ima 9A, Italija I. Z njim pri govoru ločimo dve plovili z enakim imenom. Imajo ga tudi obalne postaje.
 
 Kolikokrat ponoviš identifikacijo:
 
@@ -122,7 +139,7 @@ Kolikokrat ponoviš identifikacijo:
 | 2× | ko nisi prepričan o identiteti klicane postaje |
 | 1× | ko klicana postaja tvoj klic pričakuje oz. je zveza že vzpostavljena |
 
-**MMSI** (Maritime Mobile Service Identity) je 9-mestna številka, vpisana v DSC postajo in poslana samodejno ob vsakem DSC klicu. Vpisana je tudi v vpisnik morskih čolnov. Prve tri števke so MID (Maritime Identification Digits) = koda države: **Slovenija 278**, Hrvaška 238, Italija 247. MMSI fiksne postaje se ne sme vpisati v ročno postajo.
+**MMSI** (Maritime Mobile Service Identity) je 9-mestna številka, vpisana v DSC postajo in poslana samodejno ob vsakem DSC klicu. Dodeli jo AKOS vsaki VHF DSC postaji; ob tem predložiš **vpisni list plovila**, zato reševalci po MMSI dobijo podatke o plovilu in lastniku. Vpisana je tudi v vpisnik morskih čolnov. Ko druga postaja pokliče z DSC, se na zaslonu izpiše MMSI klicatelja. Prve tri števke so MID (Maritime Identification Digits) = koda države: **Slovenija 278**, Hrvaška 238, Italija 247, Grčija 239. MMSI fiksne postaje se ne sme vpisati v ročno postajo.
 
 | Vrsta postaje | Oblika | Primer |
 | --- | --- | --- |
@@ -135,6 +152,15 @@ Kolikokrat ponoviš identifikacijo:
 | EPIRB z AIS | 974 + 6 števk | 974123456 |
 
 MMSI vneseš v postajo enkrat; večina naprav ga po vnosu zaklene. Brez MMSI tipka DISTRESS ne pošlje alarma.
+
+| | MMSI | Klicni znak |
+| --- | --- | --- |
+| Dobiš ga | ob registraciji DSC enote | ob registraciji VHF naprave (hkrati z MMSI) |
+| Oblika | MID države + 6 števk | prefiks države (S5) + alfanumerični sufiks |
+| Vezan na | **napravo** — če jo prestaviš na drugo plovilo, to sporočiš AKOS in jo ponovno registriraš | **plovilo** — ostane tudi ob menjavi lastnika |
+| Identifikacija | da | da |
+| Klicanje določene naprave | **da** | ne |
+| Določa | AKOS | AKOS |
 
 ### Prioritete sporočil
 
@@ -153,7 +179,7 @@ Sporočilo višje prioritete ima vedno prednost: ko slišiš MAYDAY, prekineš v
 - **Prepovedano**: nepotrebno oddajanje; oddajanje prekrivajočih se signalov (motenje); lažni ali zavajajoči signali; oddajanje brez identifikacije; nespodobno izražanje; klepet in preverjanje postaje (radio check) na kanalih 16 in 70.
 - **Najmanjša potrebna moč**: klic začneš z 1 W; na 25 W preklopiš le, če z 1 W ne dosežeš sogovornika. Izjema: klic v stiski, nujnosti in varnosti gre z 25 W.
 - **Avtoriteta**: radijska postaja je pod nadzorom poveljnika oz. voditelja čolna; alarm v stiski se pošlje le po njegovem ukazu.
-- **Čas**: v zvezah se uporablja **UTC**. Lokalni čas LT = UTC + časovna cona: v Sloveniji pozimi LT = UTC + 1, poleti LT = UTC + 2.
+- **Čas**: v zvezah se uporablja **UTC**. Lokalni čas LT = UTC + časovna cona: v Sloveniji pozimi (CET) LT = UTC + 1, poleti (CEST) LT = UTC + 2. UTC zapišeš s štirimi številkami (npr. 2359) in izgovoriš po števkah.
 - **Straža**: med plovbo mora biti VHF DSC postaja vklopljena in mora neprekinjeno poslušati DSC kanal 70 (to dela samodejno), in kolikor je mogoče, kanal 16.
 - **Dovoljenje** za postajo in **potrdilo** operaterja morata biti na plovilu.
 
@@ -192,8 +218,17 @@ Pomorski VHF torej uporablja **FM** (točneje fazno modulacijo), MF/HF pa SSB.
 
 - **NAVTEX** jih samodejno sprejema in shranjuje (518 kHz, glej Druga oprema).
 - **Obalne postaje** opozorila in vreme **najavijo na kanalu 16** (SECURITE), nato jih oddajo na svojem delovnem kanalu.
-- **Vremenska napoved** se izdaja za posamezna območja **METAREA** (Sredozemlje = METAREA III); lokalne obalne postaje jo oddajajo večkrat na dan (po tečaju trikrat dnevno). Navigacijska opozorila za Sredozemlje se izdajajo za **NAVAREA III**.
-- Hrvaška obalna služba oddaja vremensko napoved za Jadran tudi neprekinjeno na VHF (npr. kanali 67, 69 in 73) — aktualne kanale preveri v peljarju ali priročniku za plovbo.
+- **Vremenska napoved** se izdaja za območja **METAREA**, na katera je svet razdeljen po podobnih vremenskih pojavih (Sredozemlje = **METAREA III**). Navigacijska opozorila za Sredozemlje se izdajajo za **NAVAREA III**.
+- Obalne postaje MSI oddajajo na delovnih kanalih ob objavljenih urah ali po DSC klicu na kanalu 70:
+
+| Obalna postaja | Delovni kanali | UTC | Poletni lokalni čas |
+| --- | --- | --- | --- |
+| RCC Koper | 07, 12 | — | — |
+| Rijeka Radio | 04, 20, 24, 81 | 0545, 1245, 1945 | 0745, 1445, 2145 |
+| Split Radio | 07, 21, 23, 28, 81 | 0545, 1245, 1945 | 0745, 1445, 2145 |
+| Dubrovnik Radio | 04, 07, 28, 85 | 0545, 1245, 1945 | 0745, 1445, 2145 |
+
+- Na hrvaški obali teče tudi **neprekinjena posneta vremenska napoved** (hrvaško, angleško, italijansko, nemško), predvajana vsakih 10 minut vse leto in osvežena ob 7., 13. in 19. uri po lokalnem času: trenutne razmere, napoved za 24 ur in zračni tlak. Kanali po skripti: **73** severni Jadran/Istra, **69** severni Jadran, **67** srednji Jadran, **73** južni Jadran. Aktualne kanale in ure preveri v peljarju.
 - Sam oddajaš **SECURITE**, ko opaziš nevarnost za plovbo (plavajoč predmet, ugasnjen svetilnik, odtrgana boja) ali nevarno vreme.
 
 **Zdravniški nasvet** (radio medical): pokliči **MRCC Koper** (kanal 16 ali DSC, nato delovni kanal), ki te poveže z zdravnikom. Če je stanje nujno, začneš s **PAN PAN** in na koncu poveš »I REQUIRE MEDICAL ADVICE«; ob življenjski nevarnosti je to **MAYDAY**. Pripravi: starost in spol bolnika, simptome, kdaj se je začelo, utrip, dihanje, zavest, zdravila na krovu, svoj položaj in ETA do pristanišča. Mednarodno brezplačno svetuje tudi CIRM (Rim).
@@ -214,9 +249,11 @@ Postopek: obalno postajo pokličeš (na 16 ali z DSC), dogovoriš delovni kanal,
 
 ### Radijska postaja ali mobilni telefon?
 
-Za varnost na morju je VHF boljši: klic v stiski slišijo **vsi** v dosegu (tudi bližnja plovila), z DSC pošlješ alarm z eno tipko in položajem, VHF postajo je lažje locirati (radiogoniometrija), kanal ne more biti »zaseden« ali preobremenjen, glasnik slišijo vsi na krovu. Telefon nima funkcije za klic v stiski, signal na morju je nezanesljiv, baterija omejena, ni vodotesen, bližnja plovila klica ne slišijo.
+Za varnost na morju je VHF boljši: klic v stiski slišijo **vsi** v dosegu (tudi bližnja plovila), z DSC pošlješ alarm z eno tipko in položajem, VHF postajo je lažje locirati (radiogoniometrija), kanal ne more biti »zaseden« ali preobremenjen, glasnik slišijo vsi na krovu. Štirje razlogi iz skripte proti telefonu: omejen vir energije, ni digitalnega sistema za klic v stiski, slabša pokritost na morju in reševalci kraja klica ne morejo locirati (VHF postajo lahko). Poleg tega bližnja plovila telefonskega klica ne slišijo.
 
 ## Predmet 2: Osnove radiotelefonije
+
+**Telekomunikacije** so vsak prenos, oddaja ali sprejem znakov, signalov, besedil, slik in zvokov po žičnih, radijskih, optičnih ali drugih elektromagnetnih sistemih. Prenos v eni smeri neomejenemu številu uporabnikov je difuzija (npr. radio). Radiotelefonija (**RT**) uporablja oddajnik **Tx** za pošiljanje in sprejemnik **Rx** za sprejem radijskih valov iste valovne dolžine. Frekvenčne pasove razporeja **ITU** (sedež v Ženevi) in vodi seznam ladijskih in obalnih postaj.
 
 ### Elektromagnetno valovanje
 
@@ -228,7 +265,7 @@ Radijski valovi so **elektromagnetno valovanje**: izmenično električno in magn
 
 <p class="formula">λ [m] = 300 / f [MHz]</p>
 
-Primer: kanal 16 = 156,8 MHz → λ = 300 / 156,8 ≈ **1,9 m**. Antena je navadno polovica (λ/2 ≈ 1 m) ali četrtina valovne dolžine. SART na 9 GHz → λ ≈ 3 cm (zato »3 cm radar«).
+Primer: kanal 16 = 156,8 MHz → λ = 300 / 156,8 ≈ **1,9 m**. Primer iz skripte: 160 MHz → 300 / 160 = **1,875 m**. Antena je navadno polovica (λ/2 ≈ 1 m ali manj) ali četrtina valovne dolžine. SART na 9 GHz → λ ≈ 3 cm (zato »3 cm radar«).
 
 ### Frekvenčni pasovi in širjenje valov
 
@@ -244,16 +281,25 @@ VHF valovi se ne odbijajo od ionosfere in ne sledijo ukrivljenosti Zemlje, zato 
 
 ### Lastnosti VHF
 
-Pomorski VHF deluje v pasu 156–174 MHz in ima **57 kanalov** (1–28 in 60–88). Doseg je odvisen predvsem od **višine anten**, ne od moči:
+Pomorski VHF deluje v pasu 156–174 MHz in ima **57 kanalov** (1–28 in 60–88). Valovi potujejo skoraj premočrtno: omejujejo jih ukrivljenost Zemlje, otoki, hribi in zgradbe. Doseg je odvisen predvsem od **višine anten**, ne od moči; v normalnih razmerah je **20–30 NM**. Kakovost zveze se meri z razmerjem signal/šum.
 
-<p class="formula">d [NM] ≈ 2,5 × ( √h<sub>1</sub> [m] + √h<sub>2</sub> [m] )</p>
+<p class="formula">d [NM] = 2,25 × ( √h<sub>1</sub> [m] + √h<sub>2</sub> [m] )</p>
 
-Primer: čoln z anteno na 4 m in obalna postaja na 100 m → 2,5 × (2 + 10) = 30 NM. Dva čolna s 4 m antenama → približno 10 NM. Ročna postaja v roki (~1,5 m) doseže drug čoln le nekaj milj.
+To je formula iz skripte (za eno anteno do obzorja: 2,25 × √h). V literaturi pogosto vidiš tudi faktor 2,5 — na izpitu uporabi 2,25.
 
-- **Moč**: fiksna postaja 25 W (HIGH) ali 1 W (LOW); ročna 5–6 W. Kanali **15, 17, 75 in 76** (75 in 76 sta sosednja kanalu 16) se vedno oddajajo z **1 W**.
-- **Slabosti 25 W**: večja poraba energije in **prevzem signala** (capture effect): močnejši signal na sprejemniku popolnoma prekrije šibkejšega, zato bi z nepotrebno visoko močjo »povozil« bolj oddaljene postaje.
-- **Simpleks**: ena frekvenca za oddajo in sprejem, govori le eden naenkrat (PTT). Pogovor slišijo vsi v dosegu — ni zasebnosti. Vse zveze ladja–ladja (npr. kanal 06).
-- **Dupleks**: dve frekvenci (razmik 4,6 MHz), oddaja in sprejem hkrati kot telefon; postaja potrebuje dve anteni oz. duplekser. Za javne zveze z obalnimi postajami (npr. kanali 24–28). Na dupleks kanalu se dve plovili **ne moreta** pogovarjati, ker obe oddajata na isti frekvenci.
+| Zveza | Višini anten | Doseg |
+| --- | --- | --- |
+| velika jadrnica – obalna postaja | 25 m in 80 m | 31,4 NM |
+| manjša jadrnica – obalna postaja | 8 m in 80 m | 26,5 NM |
+| rešilni čoln / ročna – obalna postaja | 1,5 m in 80 m | 22,9 NM |
+| jadrnica – jadrnica | 8 m in 8 m | 12,7 NM |
+| jadrnica – ročna postaja | 8 m in 1,5 m | 9,1 NM |
+| ročna – ročna | 1,5 m in 1,5 m | 5,5 NM |
+
+- **Moč**: fiksna postaja 25 W (HIGH) ali 1 W (LOW); ročna 5–6 W. Kanali **15, 17, 75 in 76** se vedno oddajajo z **1 W** in jih ni mogoče preklopiti na 25 W, da ne motijo sosednjega kanala 16. Z 1 W in dobro anteno dosežeš vsaj 5–10 NM.
+- **Slabosti 25 W**: večja poraba energije in **prevzem signala** (capture effect): sprejemnik sprejme le najmočnejši signal. Primer iz skripte: dve plovili 1 NM narazen se pogovarjata z 1 W, 5 NM stran pa začne nekdo oddajati s 25 W — dokler oddaja, prekrije oba. Zato pred oddajo vedno poslušaj in uporabi najmanjšo potrebno moč; 25 W le pri klicu v stiski, zvezi z obalno postajo ali ko 1 W ne zadošča.
+- **Simpleks**: ena frekvenca za oddajo in sprejem, govori le eden naenkrat (PTT). Hkratno poslušanje in govor nista mogoča; pogovor slišijo vsa plovila in obalne postaje v dosegu — ni zasebnosti. Vse zveze ladja–ladja (npr. kanal 06).
+- **Dupleks**: dve frekvenci (razmik 4,6 MHz), oddaja in sprejem hkrati kot telefon; postaja potrebuje dve anteni oz. duplekser. Za javne zveze z obalnimi postajami (npr. kanali 24–28). Postaja A oddaja na frekvenci 1 in sprejema na 2, postaja B obratno. Naše oddaje druga plovila **ne slišijo** (sliši jo obalna postaja), oddajo obalne postaje pa slišijo vsi. Zato se dve plovili tam **ne moreta** pogovarjati. Namen dupleksa je zasebnost in telefonu podoben pogovor.
 - **Semidupleks**: dve frekvenci, a izmenično (PTT) — večina čolnov na dupleks kanalu tako dela.
 - **Squelch** (SQ, zapora šuma) izklopi šum, ko ni signala; nastavi ga ravno toliko, da šum izgine — previsoko pomeni, da ne slišiš šibkih postaj.
 
@@ -272,11 +318,13 @@ Osnovni elementi radijske postaje:
 | **Mikrofon s tipko PTT, zvočnik** | govor in poslušanje |
 | **Vmesnik GPS** (NMEA) | samodejni položaj in čas za DSC alarm |
 
-Postaja, ki združuje oddajnik in sprejemnik, je **oddajnik-sprejemnik** (transceiver).
+Postaja, ki združuje oddajnik in sprejemnik, je **oddajnik-sprejemnik** (transceiver, Tx/Rx). Sestavni deli po skripti, ki jih naštej na izpitu: **sprejemnik z zvočnikom ali slušalko, oddajnik z mikrofonom, antena, napajanje (baterija), DSC enota, GPS**.
 
-Namestitev: postaja ne sme biti izpostavljena vremenu; vibracije in hrup motorja ne smejo motiti komunikacije; vsaj **1 m od kompasa** (magnetno polje zvočnika); antena čim višje; priporočljiva je priključitev na GPS.
+Slabost postaje brez DSC: ne moreš poklicati le ene določene postaje. DSC enota prek kanala 70 »pozvoni« samo klicani postaji (po MMSI), nato obe preklopita na delovni kanal.
 
-**Ročna VHF postaja**: priročna in rezervna, a ima omejeno baterijo, kratek doseg (nizka antena, 5–6 W) in pogosto nima DSC.
+Namestitev: postaja ne sme biti izpostavljena vremenu; vibracije in hrup motorja ne smejo motiti komunikacije; vsaj **1 m od kompasa** (magnetno polje zvočnika); antena čim višje; priporočljiva je priključitev na GPS ali chartplotter. Na manjših plovilih je postaja v kabini, na večjih na mostu; priporočljivi so vodoodporen zvočnik pri krmilu in **rezervna antena**.
+
+**Ročna VHF postaja** je neodvisna rezerva ob okvari fiksne, za zveze na večjih ladjah in v rešilnem čolnu. Pomanjkljivosti: omejena baterija (govori razločno, da ne ponavljaš), zelo omejen doseg (antena npr. le 1,5 m nad morjem, največ 5 W) in po skripti nima DSC (novejši modeli ga lahko imajo).
 
 ### Oddajnik in sprejemnik
 
@@ -338,6 +386,38 @@ Postaja se napaja iz akumulatorja (enosmerni tok, 12 V ali 24 V). Brez energije 
 
 Kanal 16 je samo za klic in sporočila v sili; po vzpostavljeni zvezi takoj preideš na delovni kanal.
 
+### Tabela VHF kanalov
+
+S = simpleks, D = dupleks. Tabela velja mednarodno; v **ZDA in Kanadi** so nekateri kanali drugačni.
+
+| Kanali | S/D | Uporaba |
+| --- | --- | --- |
+| 01–05, 07, 18–28, 60–66, 78–88 | D | javna korespondenca (po tabeli skripte) |
+| 06 | S | ladja–ladja in Aero SAR |
+| 08, 09, 69, 72, 77 | S | ladja–ladja |
+| 10, 67, 73 | S | ladja–ladja in SAR |
+| 11, 12, 14, 68, 71, 74 | S | pristaniška služba |
+| 13 | S | ladja–ladja (navigacijska varnost) in pristaniška služba |
+| 15 (1 W) | S | komunikacija na ladji |
+| 16 | S | stiska, nujnost, varnost (25 W) in klic |
+| 17 (1 W) | S | na ladji in z marinami |
+| 70 | S | samo DSC |
+| 75, 76 (1 W) | S | samo zveze, povezane z navigacijo |
+
+Skripta ima kanal 67 označen kot dupleks; po tabeli ITU je simpleks.
+
+**Vrste uporabe kanalov:**
+
+- **DSC** (kanal 70): vsi digitalni klici, govor ni mogoč.
+- **Klic v sili, nujni in varnostni klic** (kanal 16): govor.
+- **Javna korespondenca**: zveze s kopenskim omrežjem; po skripti tudi testiranje postaj, vremenske napovedi, navigacijska opozorila in koordinacija reševanja.
+- **Pristaniške službe**: pristanišče, piloti, vlačilci (VTS/VTMS – nadzor in vodenje plovbe).
+- **Ladja–ladja**: neformalni pogovori običajno na **6, 8, 9, 69, 72, 77**.
+- **Na ladji**: ročne postaje na istem plovilu.
+- **Marine**: privezi, navodila za vplutje, storitve; na Jadranu kanal **17**.
+- **SAR**: iskanje in reševanje ter razlitja in onesnaženja; **Aero SAR** (helikopter, letalo) kanala **6 in 16**.
+- **Navigacijska varnost**: kanal **13** ni splošni klicni kanal, temveč za varnostne in navigacijske informacije med plovili (npr. v ozkih prehodih).
+
 ### Mednarodna črkovalna abeceda
 
 | A–I | J–R | S–Z | Številke |
@@ -364,6 +444,20 @@ Pravila:
 - Kurz in čas: »my course zero nine five degrees«, »at zero eight one zero UTC«.
 
 Primer: »SIRENA, I spell: Sierra India Romeo Echo November Alfa«.
+
+Izgovorjava, kot jo navaja skripta: Charlie »čarli«, Echo »ekou«, Juliett »džuliet«, Mike »majk«, November »nouvember«, Quebec »kuebek«, Romeo »roumeo«, Uniform »juniform«, Whiskey »viski«, X-ray »eksrej«, Yankee »jenki«.
+
+Primeri, ki jih vadi na glas:
+
+| Pomen | Povej |
+| --- | --- |
+| klicni znak S5K2010 | »THIS IS S5K2010, I SPELL Sierra Five Kilo Two Zero One Zero« |
+| 45° 36' S, 013° 32' V | »Position four five degrees three six minutes north, zero one three degrees three two minutes east« |
+| hitrost 18 vozlov | »My speed is one eight knots« |
+| Koper, 60°, 2 NM od vas | »City of Koper in direction six zero degrees, two nautical miles from your position« |
+| kurz 096° | »My course is zero nine six degrees« |
+| ob 8.10 po lokalnem času | »At zero eight one zero local time« |
+| kanal 16, kanal 60 | »one six«, »six zero« |
 
 ### Govorna komunikacija
 
@@ -426,15 +520,41 @@ Primeri iz SMCP za stisko: »I am on fire«, »I am flooding«, »I am aground«
 
 Postaja s tečaja (meniji se med znamkami razlikujejo): dvojno spremljanje SHIFT+DW, iskanje SHIFT+SCAN, imenik ADDR BOOK (ACCEPT izbere, MORE → ADD/DELETE), oddaja klica Tx CALL (MORE → EXTENDED za vrsto naslovnika), seznam prejetih klicev Rx LOG (ALARM CALLS = stiska, nujnost, varnost; CALLS = rutinski), pregled podatkov za DSC TEL/DSC, nastavitev položaja/časa/MMSI SHIFT+FUNC → DSC.
 
+Postaja mora biti **vklopljena ves čas plovbe**; ob vklopu se samodejno vklopi tudi DSC modem.
+
+- **Squelch**: gumb vrti v smeri urinega kazalca do meje, ko šum izgine. Večja občutljivost ujame več šibkih signalov, a tudi več motenj.
+- **Osvetlitev zaslona**: tipka s simbolom žarnice ali sonca.
+- **PTT** (Push To Talk): pritisnjena = oddaja (Tx na zaslonu), spuščena = sprejem (Rx).
+- **Izbrani kanal** imenujemo **delovni kanal**; izbereš ga s tipkovnico ali vrtljivim gumbom.
+- **16**: iz katerega koli menija takoj na začetni prikaz in kanal 16.
+- **Scan**: zaporedno posluša vse kanale in se ustavi, kjer nekdo oddaja.
+- **Dvojno poslušanje**: izmenično kanal 16 in izbrani delovni kanal.
+
+### Naloge na postaji (dodatek k skripti)
+
+| Naloga | Postopek na postaji s tečaja |
+| --- | --- |
+| Dvojno poslušanje na kanalu 8 | izberi kanal 8 → SHIFT + D/W (tipka 6) |
+| Preklop moči | Lo/Hi oziroma 1/25 |
+| Ročni GPS položaj (in čas) | SHIFT → FUNC (0) → DSC → Position |
+| Navadni klic na kanalu 6 | Tx CALL → Ship → imenik ali MMSI → kanal 6 → pošlji |
+| Sprejem navadnega klica | Acknowledge |
+| Varnostni ali nujni klic | Tx CALL → MORE → All ships → kanal 16 → pošlji |
+| Nepripravljen klic v stiski | drži DISTRESS 5 s |
+| Pripravljen klic v stiski (npr. potapljanje) | nastavi položaj in UTC → Tx CALL → MORE → Distress → vrsta nesreče → Send |
+| Seznam prejetih klicev | Rx LOG |
+
+Pokazati moraš tudi, kje sta VHF postaja in DSC modem (če sta ločena). Meniji se med znamkami razlikujejo, funkcije so enake.
+
 ### Kaj je DSC
 
 DSC (Digital Selective Calling) je kratek digitalni klic na kanalu 70, ki samodejno vsebuje tvoj MMSI. Alarm v stiski vsebuje še položaj in čas (UTC) iz GPS ter naravo stiske. DSC samo **napove** klic; pravo sporočilo vedno sledi z govorom na kanalu, navedenem v klicu. DSC deluje le na postaji z DSC enoto in vpisanim MMSI.
 
 Prednosti DSC: klic določene postaje po MMSI, hitrejša oddaja, prejemnik vidi vrsto klica, alarm v stiski z eno tipko, samodejno posredovan MMSI in položaj.
 
-Vrste klicev glede na **naslovnika**: posamezna postaja (Individual), vse postaje (All ships — le stiska, nujnost, varnost), skupina (Group), geografsko območje (Area).
+Vrste klicev glede na **naslovnika**: posamezna postaja (**Individual**), vse postaje v dosegu (**All ships** — le stiska, nujnost, varnost), skupina s skupinskim MMSI (**Group**), postaje na določenem območju (**Geo**).
 
-Vrste klicev glede na **vsebino**: Routine, Safety, Urgency, Distress.
+**Kategorije** (prioritete): **Distress** (ogroženi plovilo ali življenja, potrebna takojšnja pomoč), **Urgency** (ogroženost, a takojšnja pomoč ni potrebna), **Safety** (vremenska in navigacijska opozorila), **Routine** (vse ostalo).
 
 | DSC klic | Komu | Kategorija | Govor nato |
 | --- | --- | --- | --- |
@@ -448,13 +568,19 @@ Narava stiske, ki jo lahko izbereš: Fire/Explosion, Flooding, Collision, Ground
 
 ### Pošiljanje alarma v stiski (MAYDAY)
 
+Poznamo **pripravljen** klic (vrsta nesreče, preverjena položaj in čas) in **nepripravljen** klic (ko ni časa; položaj in čas nista preverjena, vrsta nesreče ni določena).
+
 1. Preveri, da ima postaja položaj (GPS) in čas — če ju nima, ju vneseš ročno.
 2. **Nepripravljen (nedoločen) alarm**: dvigni pokrov, drži DISTRESS 3–5 s (na postaji s tečaja 5 s).
 3. **Pripravljen (določen) alarm**: MENU (Tx CALL → MORE) → DISTRESS → izberi naravo stiske → drži DISTRESS 3–5 s.
 4. Postaja sama preklopi na kanal 16 in moč 25 W. Počakaj na DSC potrditev (do približno 15 s).
-5. Oddaj glasovni klic in sporočilo MAYDAY na kanalu 16 (predloga spodaj).
-6. Alarm se brez potrditve samodejno ponavlja vsakih 3,5–4,5 min ([ITU-R M.541](https://www.itu.int/rec/R-REC-M.541/en)). Ostani na kanalu 16.
+5. Oddaj glasovni klic in sporočilo MAYDAY na kanalu 16 (predloga spodaj). Po skripti začneš z govorom, ko obalna postaja potrdi prejem (izpis na zaslonu, postaja zapiska); če potrditve po kratkem čakanju ni, z govorom ne odlašaj.
+6. Alarm se brez potrditve neomejeno dolgo samodejno ponavlja vsakih 3,5–4,5 min ([ITU-R M.541](https://www.itu.int/rec/R-REC-M.541/en)). Ostani na kanalu 16.
 7. Če na MAYDAY ni odgovora, ga ponoviš. Vsa nadaljnja sporočila v prometu v stiski začneš z besedo MAYDAY.
+
+Ko obala odgovori, sporočiš: **1)** položaj, **2)** vrsto nesreče, **3)** število poškodovanih, **4)** število vseh oseb na krovu, **5)** oceno, koliko časa imaš še do izgube plovila.
+
+Standardne vrste nesreče: Fire/Explosion (požar/eksplozija), Flooding (poplavljanje), Collision (trčenje), Grounding (nasedanje), Listing/Capsizing (nagibanje/prevračanje), Sinking (potapljanje), Disabled and adrift (onesposobljenost/nevarno odnašanje), Abandoning ship (zapuščanje plovila), Man overboard (človek v morju), Piracy (pirati), Undesignated (nedoločena nesreča).
 
 ### Ko sam prejmeš tuj DSC alarm
 
@@ -464,6 +590,8 @@ Narava stiske, ki jo lahko izbereš: Fire/Explosion, Flooding, Collision, Ground
 4. Če MRCC potrdi: sledi navodilom, pomagaj, če lahko.
 5. Če si blizu in lahko pomagaš: po potrditvi obalne postaje (ali če te ni) potrdi prejem po govoru na kanalu 16 in obvesti MRCC Koper.
 6. Če po približno 5 min ni potrditve obalne postaje in ni govora: obvesti MRCC z glasovnim MAYDAY RELAY na kanalu 16. DSC potrditev ali DSC relay pošlješ samo na zahtevo MRCC.
+
+**Zunaj področja A1** (po skripti): če obalna postaja klica ne potrdi, ga lahko posreduješ naprej in počakaš na navodila. Če ne potrdi niti posredovanega klica, ga potrdiš sam in pomagaš.
 
 ### Potrditev MAYDAY po govoru
 
@@ -485,7 +613,7 @@ Pošlješ ga, ko plovilo v stiski samo ne more oddajati (vidiš rakete, nima rad
 
 Takoj ustavi in prekliči:
 
-1. Ustavi oddajanje alarma: tipka CANCEL, preklop na kanal 16 ali — če drugače ne gre — izklop in takojšnji ponovni vklop. **Postaje ne pusti ugasnjene**: alarm je že odšel in preklic mora slediti.
+1. Ustavi oddajanje alarma: skripta uči **izklop in takojšnji ponovni vklop** postaje; novejše postaje imajo tipko CANCEL. Če si z obalno postajo že v zvezi, klic prekličeš kar po govoru. **Postaje ne pusti ugasnjene**: alarm je že odšel in preklic mora slediti.
 2. DSC: MENU → Cancel distress (če ga naprava ima).
 3. Govor na kanalu 16: »ALL STATIONS ×3, THIS IS [ime] ×3, [klicni znak], MMSI […], POSITION […] AT [čas] UTC, CANCEL MY DISTRESS ALERT OF [datum] AT [čas] UTC, THIS IS [ime in priimek, funkcija], [ime čolna], OUT.«
 4. Obvesti MRCC Koper. Pravočasno preklican lažni alarm ni prekršek, nepreklican pa sproži iskanje.
@@ -496,7 +624,15 @@ Takoj ustavi in prekliči:
 - **SECURITE**: MENU (Tx CALL → MORE) → All ships → Safety → kanal 16 → pošlji; počakaj nekaj trenutkov, da se drugi preklopijo, nato govor. Kratko opozorilo (kot na tečaju) lahko oddaš kar na kanalu 16; daljše po ITU napoveš na 16 z delovnim kanalom in ga oddaš tam.
 - **Rutina**: MENU → Individual → vnesi MMSI → Routine → predlagaj kanal (npr. 72) → pošlji → počakaj potrditev (Able to comply) → postaja preklopi na kanal → kliči po govoru.
 
+Po DSC nujnem ali varnostnem klicu **ne dobiš potrditve**. Počakaj približno **pol minute**, da se drugi preklopijo, nato govori na kanalu 16.
+
+- **Nujni klic** uporabiš npr. ob resni bolezni člana posadke ali okvari, ko imaš razmere še pod nadzorom, a bo pomoč morda potrebna. Za zdravniško pomoč: **PAN PAN MEDICO ×3**.
+- **Varnostni klic** je za vremenska in navigacijska opozorila. Kratko opozorilo oddaš na 16. Če je namenjeno drugemu plovilu, prvo sporočilo gre po 16, nadaljevanje po **13**; daljša komunikacija tudi po 6, 8, 9, 72 ali 77.
+- **Odpoved krmila** (primer iz skripte): pravilna kategorija je odvisna od tvoje ocene nevarnosti. Napačna ocena in s tem napačen klic sta pogosta napaka.
+
 ### Rutinski klic: DSC in govor
+
+Postopek rutinskega klica je predpisan; govoriti začne klicatelj. **Delovni kanal** med dvema plovilima določi klicatelj, pri zvezi z obalno postajo pa obalna postaja. Govor običajno na kanalih **6, 8, 9, 72 ali 77**.
 
 1. Poslušaj, ali je kanal prost; uporabi 1 W, če zadošča.
 2. Klic: »[ime klicane postaje] ×3, THIS IS [tvoje ime] ×3, OVER.« / »Burja, Burja, Burja, TUKAJ JE Nautilus, Nautilus, Nautilus, SPREJEM.«
@@ -515,8 +651,10 @@ Takoj ustavi in prekliči:
 | PLB | osebna boja | kot EPIRB, ročni vklop, nosiš jo na sebi |
 | SART (radarski) | radarski odzivnik v reševalnem splavu | 9 GHz (radar X, 3 cm); na radarju 12 pik od položaja navzven; bližje kot ~1 NM pike preidejo v loke in kroge; doseg ~5 NM (~8 km) do ladje, več do letala; 96 h pripravljenosti |
 | AIS-SART | AIS odzivnik | MMSI 970…; na plotterju krog s križem |
-| NAVTEX | sprejemnik varnostnih sporočil | MF: 518 kHz (angleščina) in 490 kHz (nacionalno); doseg do ~400 NM; shranjuje sporočila; ID B1 = postaja, B2 = vrsta (A navigacijsko opozorilo, B vremensko opozorilo, D SAR/pirati, E vremenska napoved; A, B, D ne moreš izklopiti) |
+| NAVTEX | sprejemnik varnostnih sporočil; besedilo hrani običajno do 24 ur | MF: 518 kHz (angleščina) in 490 kHz (nacionalno); doseg do ~400 NM; shranjuje sporočila; ID B1 = postaja, B2 = vrsta (A navigacijsko opozorilo, B vremensko opozorilo, D SAR/pirati, E vremenska napoved; A, B, D ne moreš izklopiti) |
 | AIS | samodejni identifikacijski sistem | VHF 161,975 in 162,025 MHz; prikazuje plovila, ime, MMSI, kurz, hitrost, cilj; doseg ~10–20 NM; obvezen za SOLAS ladje; na čolnu lahko le sprejemnik ali sprejemnik-oddajnik (razred B) |
+
+**EPIRB in SART:** EPIRB deluje prek satelitov, SART pa se odziva na radar. Skripta navaja, da je SART na radarju viden kot utripajoča pika; natančnejši odgovor je vrsta 12 pik, ki se z bližanjem spremenijo v loke in kroge. **AIS** je sprva služil obalnemu sledenju velikih ladij, danes tudi preprečevanju trčenj; napravo, ki podatke tudi oddaja, imenujemo transponder.
 
 ## Predloge glasovnih sporočil
 
@@ -642,6 +780,69 @@ RADIO CHECK, HOW DO YOU READ? OVER
 — ALBATROS, THIS IS SIRENA, RECEIVED, THANK YOU. OUT
 ```
 
+### Primeri iz skripte
+
+Klic v stiski:
+
+```
+MAYDAY, MAYDAY, MAYDAY
+THIS IS SAILBOAT NAUTICA, NAUTICA, NAUTICA
+CALL SIGN S5E44, MMSI 278642894
+MAYDAY NAUTICA, CALL SIGN S5E44, MMSI 278642894
+POSITION 45°35,8' N 013°32,5' E AT 1235 UTC
+WE HAVE A HOLE IN THE SHIP AND WE ARE SINKING
+WE REQUIRE IMMEDIATE ASSISTANCE
+6 PERSONS AND 2 CHILDREN ON BOARD
+OVER
+```
+
+MAYDAY RELAY v obliki iz skripte:
+
+```
+MAYDAY RELAY, MAYDAY RELAY, MAYDAY RELAY
+THIS IS STARTUS, STARTUS, STARTUS, MMSI 278123456
+RECEIVED THE FOLLOWING MAYDAY FROM
+ARGO, ARGO, ARGO, MMSI 278467598
+MESSAGE BEGINS
+POSITION 45°35' N 013°33' E AT 1700 UTC
+WE HAVE HIT THE CONTAINER AND ARE SINKING, IMMEDIATE ASSISTANCE REQUIRED
+8 PERSONS ON BOARD
+MESSAGE ENDS
+THIS IS STARTUS, STARTUS, STARTUS
+OUT
+```
+
+Slovensko: SPREJEM MAYDAY OD … ZAČETEK SPOROČILA … KONEC SPOROČILA … KONEC.
+
+Rutinski pogovor med jadrnicama (DSC Individual, nato kanal 72):
+
+```
+MOJCA, MOJCA, MOJCA, KLIČE JANKO, JANKO, JANKO, SPREJEM
+JANKO, JANKO, JANKO, TUKAJ MOJCA, MOJCA, MOJCA, POTRJUJEM SPREJEM, ZVEZA JE DOBRA, SPREJEM
+IMAM OBVESTILO: TAKOJ TELEFONIRAJ DOMOV V LJUBLJANO, SPREJEM
+POTRJUJEM SPREJEM, HVALA ZA SPOROČILO, KONEC
+```
+
+Telefonski pogovor prek obalne postaje (Rijeka Radio, DSC Individual ali dupleks kanal 24):
+
+```
+RIJEKA RADIO ×3, KLIČE JADRNICA MOJCA. KAKO ME SPREJEMATE?
+NAROČAM TELEFONSKI POGOVOR Z LJUBLJANO. SPREJEM
+— MOJCA ×3, TUKAJ RIJEKA RADIO. SPREJEMAM VAS DOBRO.
+  POVEJTE TELEFONSKO ŠTEVILKO IN ŠTEVILKO POGODBE ZA OBRAČUN. SPREJEM
+ŠTEVILKA TELEFONA JE …, STROŠKE PORAVNA …, ŠTEVILKA POGODBE … SPREJEM
+— POČAKAJTE, VEŽEM … GOVORITE, IMATE ZVEZO
+```
+
+Preverjanje postaje z RCC Koper (po DSC klicu, ne na kanalu 16):
+
+```
+RCC KOPER ×3, THIS IS STARTUS ×3, CALL SIGN …, MMSI … OVER
+— STARTUS, THIS IS RCC KOPER, OVER
+RCC KOPER, THIS IS STARTUS, RADIO CHECK, OVER
+— STARTUS, THIS IS RCC KOPER, I READ YOU 4 OUT OF 5, OUT
+```
+
 ### Predloge v slovenščini
 
 Pravilnik zahteva postopke v stiski, nujnosti in varnosti **v slovenskem in angleškem jeziku**. Signali MAYDAY, PAN PAN in SECURITE ostanejo enaki.
@@ -696,10 +897,10 @@ KONEC.
 | Stiska / klic govor | 16 (156,800 MHz) |
 | SAR na kraju nesreče | 06 |
 | Most–most | 13 (1 W) |
-| MRCC Koper | kanala 16 in 12, MMSI 002780200 |
+| MRCC Koper | kanal 16; delovni 07 in 12; MMSI 002780200 |
 | Marine SLO/HR | 17; javni privezi 9 |
 | Vedno 1 W | 15, 17, 75, 76 |
-| MID Slovenija | 278 (Hrvaška 238, Italija 247) |
+| MID Slovenija | 278 (Hrvaška 238, Italija 247, Grčija 239) |
 | Klicni znak Slovenija | S5… |
 | MMSI obalne postaje | 00 + MID + 4 |
 | MMSI skupine | 0 + MID + 5 |
@@ -707,7 +908,7 @@ KONEC.
 | Moč | 25 W / 1 W (ročna 5–6 W) |
 | VHF pas | 156–174 MHz, 57 kanalov |
 | Valovna dolžina | λ = 300 / f [MHz]; kanal 16 ≈ 1,9 m |
-| Doseg | 2,5 × (√h1 + √h2) NM |
+| Doseg | 2,25 × (√h1 + √h2) NM; običajno 20–30 NM |
 | Emisija | G3E govor VHF, G2B DSC VHF, J3E SSB |
 | Akumulator 12 V | poln 12,6–12,8 V; 6 celic × 2 V; polnjenje = vodik |
 | Držanje DISTRESS | 3–5 s |
@@ -720,9 +921,28 @@ KONEC.
 | NAVTEX | 518 kHz / 490 kHz; A, B, D obvezni |
 | Morsko področje Slovenije | A1 |
 | Čas | UTC; pozimi LT = UTC+1, poleti UTC+2 |
-| Izpit | 16 let; 18,14 € + 22,00 €; popravni po 14 dneh do 2 mesecev |
+| Izpit | 16 let; 19,50 € + 30,00 €; popravni po 14 dneh do 2 mesecev |
 
 Vrstni red prioritet: MAYDAY → PAN PAN → SECURITE → rutina. Tišina: SEELONCE MAYDAY / SEELONCE DISTRESS → PRUDONCE → SEELONCE FEENEE.
+
+## Kje bodi pozoren: skripta in predpisi
+
+Na teh mestih se skripta s tečaja razlikuje od drugih virov ali sama sebi. Na izpitu praviloma velja, kar si slišal na tečaju — če dvomiš, vprašaj predavatelja.
+
+| Tema | V skripti | Pojasnilo |
+| --- | --- | --- |
+| Formula za doseg | 2,25 × (√h1 + √h2) | Pogost je tudi faktor 2,5. Testi tu uporabljajo 2,25. |
+| Človek v morju | enkrat primer stiske, drugič nujnosti | Odloča nevarnost: če je življenje v neposredni nevarnosti, MAYDAY. |
+| Vremensko in navigacijsko opozorilo | pri nujnem klicu omenjeno tudi to | Drugje v skripti (in po pravilih) je to **varnostni** klic — SECURITE. |
+| Konec varnostnega sporočila | slovensko KONEC, angleško OVER | Če ne pričakuješ odgovora, končaš z **OUT**. |
+| Govor po alarmu v stiski | po potrditvi obalne postaje | Mednarodni postopek: če potrditve kmalu ni (približno 15 s), vseeno oddaj MAYDAY. |
+| Preklic lažnega alarma | izklop in vklop postaje | Če ima postaja funkcijo CANCEL, jo uporabi; v vsakem primeru sledi govorni preklic na 16. |
+| Zdravniška pomoč | PAN PAN MEDICO | Starejša oblika; mednarodno zadošča PAN PAN z zahtevo po zdravniškem nasvetu. |
+| Nagovor vsem | VSEM LADJAM / ALL SHIPS | Pravilno je tudi VSEM POSTAJAM / ALL STATIONS (uporablja ga simulator). |
+| Kanal 67 | dupleks | Po tabeli ITU simpleks. |
+| SART na radarju | utripajoča pika | Vrsta 12 pik, od blizu loki in krogi. |
+| Ročne postaje in DSC | nimajo DSC | Novejše ročne postaje ga lahko imajo. |
+| Cene izpita | — | Veljajo zneski z obrazca URSP: 19,50 € in 30,00 €. |
 
 ---
 
