@@ -3,7 +3,7 @@
 Statična spletna stran za pripravo na izpit **VHF GMDSS** (Uprava RS za pomorstvo, Koper):
 
 - **Gradivo** – pogoji izpita po Pravilniku o upravljanju s čolni, uradni izpitni program (čl. 24) s povezavami na poglavja, 7-dnevni učni načrt, snov po treh izpitnih predmetih (tudi osnove radiotelefonije: valovi, oddajnik/sprejemnik, akumulatorji; radiotelegrami, MSI, SMCP), predloge glasovnih sporočil v angleščini in slovenščini, kartica številk (z gumbom za tisk/PDF)
-- **Simulator** – VHF DSC postaja z 21 scenarijem (MAYDAY za požar, potapljanje, človeka v morju, nasedanje in trčenje, lažni alarm, PAN PAN in zdravniški nasvet, SECURITE, rutinski, radio check, skupinski in prejeti klic, prejem alarma, MAYDAY RELAY, test in nastavitve postaje), način Učenje in Izpit
+- **Simulator** – VHF DSC postaja s 33 scenariji v naključnem vrstnem redu in gumbom Naključni (MAYDAY za požar, eksplozijo, potapljanje, človeka v morju, nasedanje, trčenje, nevarno odnašanje, prevračanje in zapuščanje plovila, lažni alarm, PAN PAN in zdravniški nasvet, SECURITE, rutinski, radio check, skupinski in prejeti klic, prejem alarma, MAYDAY RELAY, test in nastavitve postaje), način Učenje in Izpit
 - **Testi** – 297 vprašanj; po napačnem odgovoru pokaže tvoj in pravilni odgovor z razlago, naključni testni izpit (30 vprašanj, 10 iz vsakega predmeta), ponavljanje napačnih
 - **Ustni del** – 97 kartic z vzorčnimi odgovori (od tega 54 vprašanj iz dodatka k skripti s tečaja)
 

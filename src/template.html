@@ -353,6 +353,7 @@ select{appearance:none;-webkit-appearance:none;width:100%;min-height:46px;paddin
         <div class="seg" id="modeSeg" role="group" aria-label="Način"><button data-m="learn" class="on">Učenje</button><button data-m="exam">Izpit</button></div>
         <span class="grow"></span>
         <button class="btn ghost" id="freeBtn">Prosta vaja</button>
+        <button class="btn" id="rndBtn" title="Izbere in zažene naključni scenarij">Naključni</button>
         <button class="btn primary" id="startBtn">Začni scenarij</button>
       </div>
     </div>
@@ -492,7 +493,10 @@ document.getElementById("printBtn").onclick=()=>{showView("gradivo");setTimeout(
 
 /* ---------- world constants ---------- */
 const OWN={name:"SIRENA",cs:"S5AB2",mmsi:"278123456",pos:"45°32,5' N, 013°30,0' E"};
-const MARE={name:"MARE",mmsi:"278555111",pos:"45°34,0' N, 013°31,5' E"};
+const MARE={name:"MARE",mmsi:"278555111",pos:"45°34,0' N, 013°31,5' E",dsc:"SINKING",say:"SINKING",persons:"FOUR"};
+const LUNA={name:"LUNA",mmsi:"278444222",pos:"45°30,2' N, 013°27,1' E",dsc:"FIRE/EXPLOSION",say:"FIRE ON BOARD",persons:"THREE"};
+const DELFIN={name:"DELFIN",mmsi:"278333777",pos:"45°38,5' N, 013°20,0' E",dsc:"FLOODING",say:"FLOODING, TAKING WATER FAST",persons:"TWO"};
+let VES=MARE; /* plovilo v stiski v trenutnem scenariju */
 const MRCC="002780200";
 const DIRECTORY=[{n:"MRCC KOPER",m:MRCC},{n:"ALBATROS",m:"278987654"},{n:"FLOTILJA (skupina)",m:"027800100"}];
 const CHANNELS=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,60,61,62,63,64,65,66,67,68,69,71,72,73,74,77,78,79,80,81,82,83,84,85,86];
@@ -606,9 +610,9 @@ function distressAcked(){if(!R.distress)return;R.distress.acked=true;beep(1800,.
 
 /* incoming distress */
 function incomingDistress(){
-  R.alert={from:MARE.mmsi,name:MARE.name,nature:"SINKING",pos:MARE.pos,time:utc(),silenced:false};
-  R.ch=16;R.screen=list("!! DISTRESS RCVD !!",[{t:"ALARM OFF (utišaj)",f:()=>silence()},{t:"DSC ACK",f:()=>{emit({type:"dsc_ack"});}},{t:"DSC RELAY ALL SHIPS",f:()=>{emit({type:"dsc_relay"});}}],{head:["FROM "+MARE.mmsi+" "+MARE.name,"SINKING",MARE.pos.replace(", "," "),hh_mm(R.alert.time)+" UTC"]});R.stack=[];
-  alarmOn();spk("dsc","DSC SPREJET: DISTRESS od "+MARE.mmsi+" MARE — SINKING — "+MARE.pos+" — "+hh_mm(R.alert.time)+" UTC");logLine("RX DISTRESS "+MARE.mmsi);
+  R.alert={from:VES.mmsi,name:VES.name,nature:VES.dsc,pos:VES.pos,time:utc(),silenced:false};
+  R.ch=16;R.screen=list("!! DISTRESS RCVD !!",[{t:"ALARM OFF (utišaj)",f:()=>silence()},{t:"DSC ACK",f:()=>{emit({type:"dsc_ack"});}},{t:"DSC RELAY ALL SHIPS",f:()=>{emit({type:"dsc_relay"});}}],{head:["FROM "+VES.mmsi+" "+VES.name,VES.dsc,VES.pos.replace(", "," "),hh_mm(R.alert.time)+" UTC"]});R.stack=[];
+  alarmOn();spk("dsc","DSC SPREJET: DISTRESS od "+VES.mmsi+" "+VES.name+" — "+VES.dsc+" — "+VES.pos+" — "+hh_mm(R.alert.time)+" UTC");logLine("RX DISTRESS "+VES.mmsi);
   render();
 }
 /* incoming routine individual call */
@@ -618,7 +622,7 @@ function incomingRoutine(){
   beep(1600,.3,.05);spk("dsc","DSC SPREJET: INDIVIDUAL ROUTINE od 278987654 ALBATROS — predlagan CH 72");logLine("RX IND 278987654");render();
 }
 function acceptCall(){R.screen=null;R.stack=[];R.ch=72;R.info={t:"ACK SENT",l:["ABLE TO COMPLY","TO 278987654","CH 72"]};txFlash();spk("tx","DSC ODDAN → ACK: ABLE TO COMPLY, CH 72");logLine("TX ACK 278987654");emit({type:"call_accept",ch:72});}
-function silence(){if(!R.alert||R.alert.silenced)return;R.alert.silenced=true;alarmOff();R.screen=null;R.stack=[];R.info={t:"DISTRESS RCVD",l:["FROM "+MARE.mmsi+" MARE","SINKING","LISTEN CH 16"]};render();emit({type:"alarm_silenced"});}
+function silence(){if(!R.alert||R.alert.silenced)return;R.alert.silenced=true;alarmOff();R.screen=null;R.stack=[];R.info={t:"DISTRESS RCVD",l:["FROM "+VES.mmsi+" "+VES.name,VES.dsc,"LISTEN CH 16"]};render();emit({type:"alarm_silenced"});}
 
 /* ---------- render LCD ---------- */
 function render(){
@@ -702,6 +706,16 @@ const L={
 function maydayMsg(title,nature,persons){return {title,hint:"Enak vrstni red kot vsak MAYDAY: najprej klic, nato sporočilo.",
   slots:[[L.m3],[L.ti],[L.id],["MAYDAY SIRENA, CALL SIGN S5AB2, MMSI 278123456"],[L.pos],[nature],["I REQUIRE IMMEDIATE ASSISTANCE"],[persons],[L.over]],
   extra:[L.all,L.p3,L.wpos,L.out]};}
+const vesMayday=tag=>VES.name+" (CH16"+(tag||"")+"): MAYDAY MAYDAY MAYDAY, THIS IS "+VES.name+" "+VES.name+" "+VES.name+", MMSI "+VES.mmsi+", MAYDAY "+VES.name+", POSITION "+VES.pos+", "+VES.say+", "+VES.persons+" PERSONS ON BOARD, REQUIRE IMMEDIATE ASSISTANCE, OVER";
+const panMsg=(title,problem,assist,persons)=>({title,hint:"PAN PAN ×3 · ALL STATIONS ×3 · identiteta · položaj · težava · potrebna pomoč · osebe · Over",
+  slots:[[L.p3],[L.all],[L.ti],[L.id],[L.pos],[problem],[assist],[persons],[L.over]],extra:[L.m3,"I REQUIRE IMMEDIATE ASSISTANCE",L.s3]});
+const medMsg=(title,patient)=>({title,hint:"PAN PAN MEDICO ×3 · MRCC KOPER ×3 · identiteta · položaj · bolnik · I REQUIRE MEDICAL ADVICE · Over",
+  slots:[["PAN PAN MEDICO, PAN PAN MEDICO, PAN PAN MEDICO"],["MRCC KOPER, MRCC KOPER, MRCC KOPER"],[L.ti],[L.id],[L.pos],[patient],["I REQUIRE MEDICAL ADVICE"],[L.over]],
+  extra:[L.p3,L.all,L.m3,"I REQUIRE IMMEDIATE ASSISTANCE"]});
+const secShort=(title,content)=>({title,hint:"Kratko opozorilo v celoti na 16: SECURITE ×3 · ALL STATIONS ×3 · identiteta · vsebina · Out",
+  slots:[[L.s3],[L.all],[L.ti],[L.id],[content],[L.out]],extra:[L.p3,L.over,"I REQUIRE A TOW"]});
+const routineMsg=(title,text)=>({title,hint:"Po DSC potrditvi: ime klicane postaje · THIS IS · tvoje ime · vsebina · Over",
+  slots:[["ALBATROS"],["THIS IS SIRENA"],[text],[L.over]],extra:[L.m3,L.all,L.out]});
 function cancelLine(){const d=(S&&S.alertTime)||utc(-2);return "CANCEL MY DISTRESS ALERT OF "+d.getUTCDate()+" "+MONTHS[d.getUTCMonth()]+" AT "+hhmm(d)+" UTC";}
 const MSG={
   mayday_fire:()=>({title:"MAYDAY — požar",hint:"MIPDANIO: Mayday ×3 · identiteta · Mayday + ime · položaj · narava · pomoč · število oseb · Over",
@@ -726,20 +740,16 @@ const MSG={
     slots:[["ALBATROS"],["THIS IS SIRENA"],["REQUEST YOUR ETA PIRAN MARINA"],[L.over]],
     extra:[L.m3,L.all,L.out]}),
   ack:()=>({title:"Potrditev prejema MAYDAY",hint:"MAYDAY · ime ponesrečenca ×3 · THIS IS · tvoje ime ×3 · RECEIVED MAYDAY · tvoj položaj in ETA · Over",
-    slots:[["MAYDAY"],["MARE, MARE, MARE"],[L.ti],["RECEIVED MAYDAY"],[L.pos+", PROCEEDING TO YOUR POSITION, ETA 15 MINUTES"],[L.over]],
+    slots:[["MAYDAY"],[VES.name+", "+VES.name+", "+VES.name],[L.ti],["RECEIVED MAYDAY"],[L.pos+", PROCEEDING TO YOUR POSITION, ETA 15 MINUTES"],[L.over]],
     extra:[L.r3,"SEELONCE FEENEE",L.out]}),
   relay:()=>({title:"MAYDAY RELAY",hint:"MAYDAY RELAY ×3 · naslov (MRCC ali ALL STATIONS) ×3 · THIS IS ... · podatki ponesrečenca · Over",
-    slots:[[L.r3],["MRCC KOPER, MRCC KOPER, MRCC KOPER",L.all],[L.ti],[L.id],["FOLLOWING RECEIVED FROM MARE, MMSI 278555111"],["MAYDAY MARE, POSITION "+MARE.pos],["SINKING, FOUR PERSONS ON BOARD, REQUIRES IMMEDIATE ASSISTANCE"],[L.over]],
+    slots:[[L.r3],["MRCC KOPER, MRCC KOPER, MRCC KOPER",L.all],[L.ti],[L.id],["FOLLOWING RECEIVED FROM "+VES.name+", MMSI "+VES.mmsi],["MAYDAY "+VES.name+", POSITION "+VES.pos],[VES.say+", "+VES.persons+" PERSONS ON BOARD, REQUIRES IMMEDIATE ASSISTANCE"],[L.over]],
     extra:[L.m3,"RECEIVED MAYDAY",L.out]}),
   mayday_mob:()=>maydayMsg("MAYDAY — človek v morju","MAN OVERBOARD, ONE PERSON IN THE WATER, I AM RETURNING TO SEARCH","THREE PERSONS ON BOARD, ONE IN THE WATER"),
   mayday_ground:()=>maydayMsg("MAYDAY — nasedanje","AGROUND ON ROCKS, TAKING WATER","FOUR PERSONS ON BOARD, WEARING LIFEJACKETS"),
   mayday_coll:()=>maydayMsg("MAYDAY — trčenje","COLLISION WITH FISHING BOAT, HOLED BELOW WATERLINE","FOUR PERSONS ON BOARD, NO INJURIES"),
-  pan_med:()=>({title:"PAN PAN MEDICO — zdravniški nasvet",hint:"PAN PAN MEDICO ×3 · MRCC KOPER ×3 · identiteta · položaj · bolnik · I REQUIRE MEDICAL ADVICE · Over",
-    slots:[["PAN PAN MEDICO, PAN PAN MEDICO, PAN PAN MEDICO"],["MRCC KOPER, MRCC KOPER, MRCC KOPER"],[L.ti],[L.id],[L.pos],["ONE CREW MEMBER, MALE, FIFTY YEARS OLD, SEVERE CHEST PAIN FOR ONE HOUR, CONSCIOUS"],["I REQUIRE MEDICAL ADVICE"],[L.over]],
-    extra:[L.p3,L.all,L.m3,"I REQUIRE IMMEDIATE ASSISTANCE"]}),
-  sec_wx:()=>({title:"SECURITE — vremensko opozorilo",hint:"Kratko opozorilo v celoti na 16: SECURITE ×3 · ALL STATIONS ×3 · identiteta · vsebina · Out",
-    slots:[[L.s3],[L.all],[L.ti],[L.id],["WEATHER WARNING, GULF OF TRIESTE, NORTH-EAST WIND FORCE EIGHT, GUSTING NINE, NOT FORECAST"],[L.out]],
-    extra:[L.p3,L.over,"I REQUIRE A TOW"]}),
+  pan_med:()=>medMsg("PAN PAN MEDICO — zdravniški nasvet","ONE CREW MEMBER, MALE, FIFTY YEARS OLD, SEVERE CHEST PAIN FOR ONE HOUR, CONSCIOUS"),
+  sec_wx:()=>secShort("SECURITE — vremensko opozorilo","WEATHER WARNING, GULF OF TRIESTE, NORTH-EAST WIND FORCE EIGHT, GUSTING NINE, NOT FORECAST"),
   radiocheck:()=>({title:"Radio check",hint:"Klicana postaja ×3 · THIS IS + tvoje ime ×3 · RADIO CHECK, HOW DO YOU READ? · Over",
     slots:[["ALBATROS, ALBATROS, ALBATROS"],[L.ti],["RADIO CHECK, HOW DO YOU READ?"],[L.over]],
     extra:[L.all,L.m3,L.out]}),
@@ -754,7 +764,21 @@ const MSG={
     extra:[L.all,L.m3,L.out]}),
   relay_flares:()=>({title:"MAYDAY RELAY — rakete",hint:"MAYDAY RELAY ×3 · MRCC KOPER ali ALL STATIONS ×3 · THIS IS ... · kaj si videl · položaj · Over",
     slots:[[L.r3],["MRCC KOPER, MRCC KOPER, MRCC KOPER",L.all],[L.ti],[L.id],["RED PARACHUTE FLARES SEEN BEARING TWO SEVEN ZERO, THREE MILES FROM MY POSITION"],[L.pos],["NO RADIO CONTACT WITH VESSEL IN DISTRESS, I AM PROCEEDING TO INVESTIGATE"],[L.over]],
-    extra:[L.m3,"RECEIVED MAYDAY",L.oao]})
+    extra:[L.m3,"RECEIVED MAYDAY",L.oao]}),
+  mayday_expl:()=>maydayMsg("MAYDAY — eksplozija","EXPLOSION IN GALLEY, FIRE SPREADING","TWO PERSONS ON BOARD, ONE BADLY BURNED"),
+  mayday_adrift:()=>maydayMsg("MAYDAY — nevarno odnašanje","ENGINE FAILURE, DRIFTING ONTO ROCKS, ANCHOR NOT HOLDING","THREE PERSONS ON BOARD"),
+  mayday_capsize:()=>maydayMsg("MAYDAY — prevračanje","KNOCKED DOWN BY SQUALL, TAKING WATER, IN DANGER OF CAPSIZING","TWO PERSONS ON BOARD"),
+  mayday_abandon:()=>maydayMsg("MAYDAY — zapuščanje plovila","SINKING, ABANDONING TO LIFERAFT","FOUR PERSONS ON BOARD"),
+  pan_rudder:()=>panMsg("PAN PAN — odpoved krmila","RUDDER FAILURE, UNABLE TO STEER, NO IMMEDIATE DANGER","I REQUIRE A TOW","TWO PERSONS ON BOARD"),
+  pan_med2:()=>medMsg("PAN PAN MEDICO — vročina","ONE CHILD, EIGHT YEARS OLD, HIGH FEVER AND VOMITING SINCE MORNING, CONSCIOUS"),
+  sec_light:()=>secShort("SECURITE — ugasnjena luč","LIGHT AT ENTRANCE TO IZOLA MARINA UNLIT"),
+  sec_ann77:()=>({title:"SECURITE — napoved na CH 16",hint:"Na 16 samo napoved in delovni kanal; vsebina gre na delovni kanal.",
+    slots:[[L.s3],[L.all],[L.ti],[L.id],["FOR NAVIGATIONAL WARNING LISTEN ON CHANNEL SEVEN SEVEN"],[L.out]],
+    extra:["FOR NAVIGATIONAL WARNING LISTEN ON CHANNEL SEVEN TWO","DRIFTING TREE TRUNK, DANGER TO NAVIGATION",L.over,L.p3]}),
+  sec_msg77:()=>({title:"SECURITE — sporočilo na CH 77",hint:"Ponovi SECURITE in identiteto, nato vsebina in Out.",
+    slots:[[L.s3],[L.all],[L.ti],["DRIFTING TREE TRUNK, ABOUT TEN METRES LONG, DANGER TO NAVIGATION"],["IN POSITION 45°29,0' N, 013°25,5' E"],[L.out]],
+    extra:[L.r3,L.over,"I REQUIRE A TOW"]}),
+  routine77:()=>routineMsg("Rutinski klic na CH 77","WE ARE ANCHORED IN STRUNJAN BAY, JOIN US FOR DINNER AT 1900")
 };
 
 /* ---------- composer ---------- */
@@ -849,8 +873,8 @@ const SC=[
    {h:"Ostani na CH 16 in poslušaj. Ko MRCC Koper potrdi, potrdi prejem po govoru (PTT).",voice:"ack",ch:16,match:e=>e.type==="voice"&&e.ok&&e.ch===16&&S.flags.mrcc,forbid:e=>e.type==="voice"&&e.ok&&!S.flags.mrcc?{msg:"V A1 najprej počakaj, da alarm potrdi obalna postaja.",minor:true}:null}
   ],showWait:false,
   react:e=>{if(e.type==="alarm_silenced"){
-     later(1500,()=>spk("rx","MARE (CH16): MAYDAY MAYDAY MAYDAY, THIS IS MARE MARE MARE, MMSI 278555111, MAYDAY MARE, POSITION "+MARE.pos+", SINKING, FOUR PERSONS ON BOARD, REQUIRE IMMEDIATE ASSISTANCE, OVER"));
-     later(5000,()=>{S.flags.mrcc=true;spk("dsc","DSC SPREJET: DISTRESS ACK od "+MRCC+" MRCC KOPER za 278555111");spk("rx","MRCC KOPER (CH16): MAYDAY, MARE MARE MARE, THIS IS MRCC KOPER MRCC KOPER MRCC KOPER, RECEIVED MAYDAY. ALL VESSELS IN VICINITY REPORT. OVER");beep(1600,.2,.05);});}}},
+     later(1500,()=>spk("rx",vesMayday()));
+     later(5000,()=>{S.flags.mrcc=true;spk("dsc","DSC SPREJET: DISTRESS ACK od "+MRCC+" MRCC KOPER za "+VES.mmsi);spk("rx","MRCC KOPER (CH16): MAYDAY, "+VES.name+" "+VES.name+" "+VES.name+", THIS IS MRCC KOPER MRCC KOPER MRCC KOPER, RECEIVED MAYDAY. ALL VESSELS IN VICINITY REPORT. OVER");beep(1600,.2,.05);});}}},
  {id:"rx_relay",title:"Tuj alarm, 12 NM stran",desc:"Postaja prejme DSC alarm v stiski. Si 12 NM stran. Nihče ga ne potrdi.",
   setup:()=>later(1500,incomingDistress),
   steps:[
@@ -858,7 +882,7 @@ const SC=[
    {h:"Poslušaj CH 16. Ker ni odziva, počakaj (gumb ⏩ 5 minut pod zvočnikom).",match:e=>e.type==="wait",forbid:e=>e.type==="voice"&&e.ok?{msg:"Prehitro — počakaj ~5 min na obalno postajo.",minor:true}:null},
    {h:"Obalna postaja se ne odziva: oddaj MAYDAY RELAY na CH 16 (naslov MRCC KOPER ali ALL STATIONS).",voice:"relay",ch:16,match:e=>e.type==="voice"&&e.ok&&e.ch===16&&S.flags.waited}
   ],showWait:true,
-  react:e=>{if(e.type==="alarm_silenced")later(1500,()=>spk("rx","MARE (CH16, šibko): MAYDAY MAYDAY MAYDAY, THIS IS MARE MARE MARE, MMSI 278555111, POSITION "+MARE.pos+", SINKING, FOUR PERSONS ON BOARD, OVER"));
+  react:e=>{if(e.type==="alarm_silenced")later(1500,()=>spk("rx",vesMayday(", šibko")));
     if(e.type==="wait"){S.flags.waited=true;R.offsetMin+=5;render();spk("sys","(minilo je 5 minut — ni DSC potrditve obalne postaje, ni odgovora na CH 16)");}}},
  {id:"test",title:"Preverjanje postaje pred izplutjem",desc:"Pred izplutjem preveri delovanje DSC postaje s testnim klicem MRCC Koper.",
   steps:[
@@ -870,7 +894,7 @@ const SC=[
 /* ACK obalne ali druge postaje na naš individualni klic: preklop na delovni kanal */
 function indivAck(mmsi,name,ch){later(3500,()=>{S.flags.acked=true;R.ch=ch;R.info={t:"ACK RCVD",l:[name,"ABLE TO COMPLY","CH "+ch]};beep(1600,.2,.05);spk("dsc","DSC SPREJET: ACK od "+mmsi+" "+name+" — ABLE TO COMPLY — CH "+ch);logLine("RX ACK "+mmsi);render();});}
 const voiceOk=ch=>e=>e.type==="voice"&&e.ok&&e.ch===ch;
-const wrongNature=n=>e=>isDistress(e)&&e.nature!==n?{msg:"Izbrana narava ni "+n+" — čas je bil za določen alarm.",minor:true}:null;
+const wrongNature=(...ns)=>e=>isDistress(e)&&!ns.includes(e.nature)?{msg:"Izbrana narava ni "+ns.join(" ali ")+" — čas je bil za določen alarm.",minor:true}:null;
 const ackDistress=ms=>e=>{if(isDistress(e))later(ms,distressAcked);};
 const needAck=e=>e.type==="voice"&&e.ok&&!S.flags.acked?{msg:"Najprej počakaj DSC potrditev.",minor:true}:null;
 const noPowerOff=e=>e.type==="power_off"?{msg:"Postaje ne smeš ugasniti! Alarm bi se lahko ponavljal, reševalci pa ne bi dobili preklica."}:null;
@@ -908,7 +932,7 @@ SC.push(
   ],react:e=>{if(e.type==="dsc_individual"&&e.mmsi===MRCC&&e.cat==="URGENCY")indivAck(MRCC,"MRCC KOPER",16);}},
  {id:"sec_wx",title:"Nenaden veter v zalivu",desc:"V Tržaškem zalivu nenadoma zapiha burja, severovzhodnik 8 Bf s sunki 9 Bf. Napovedi tega ni imela. Opozori ostala plovila.",
   steps:[
-   {h:"MENU → ALL SHIPS CALL → SAFETY → CH 16 → ENT.",match:e=>e.type==="dsc_allships"&&e.cat==="SAFETY"&&e.ch===16,forbid:e=>e.type==="dsc_allships"?(e.cat!=="SAFETY"?{msg:"Vremensko opozorilo je SAFETY (SECURITE).",minor:true}:(e.ch!==16?{msg:"Kratko opozorilo oddaš na CH 16.",minor:true}:null)):null},
+   {h:"MENU → ALL SHIPS CALL → SAFETY → CH 16 → ENT.",match:e=>e.type==="dsc_allships"&&e.cat==="SAFETY"&&e.ch===16,forbid:e=>e.type==="dsc_allships"?(e.cat!=="SAFETY"?{msg:"Vremensko ali navigacijsko opozorilo je SAFETY (SECURITE).",minor:true}:(e.ch!==16?{msg:"Kratko opozorilo oddaš na CH 16.",minor:true}:null)):null},
    {h:"Počakaj trenutek, da se postaje preklopijo, nato PTT na CH 16 in oddaj SECURITE.",voice:"sec_wx",ch:16,match:voiceOk(16)}
   ]},
  {id:"radiocheck",title:"Preverjanje zveze z ALBATROSOM",desc:"Pred izplutjem iz Pirana želiš preveriti, kako te sliši jadrnica ALBATROS (MMSI 278987654). Dogovorita se za kanal 8, ne za 16.",
@@ -938,8 +962,8 @@ SC.push(
    {h:"Poslušaj CH 16 in ne oddajaj. Počakaj (gumb ⏩ 5 minut pod zvočnikom).",match:e=>e.type==="wait",forbid:e=>(e.type==="dsc_individual"||e.type==="dsc_allships")?{msg:"Nepotreben klic: MRCC že vodi reševanje.",minor:true}:null}
   ],showWait:true,
   react:e=>{if(e.type==="alarm_silenced"){
-     later(1500,()=>spk("rx","MARE (CH16): MAYDAY MAYDAY MAYDAY, THIS IS MARE MARE MARE, MMSI 278555111, POSITION "+MARE.pos+", SINKING, FOUR PERSONS ON BOARD, OVER"));
-     later(4000,()=>{spk("dsc","DSC SPREJET: DISTRESS ACK od "+MRCC+" MRCC KOPER za 278555111");spk("rx","MRCC KOPER (CH16): MAYDAY, MARE MARE MARE, THIS IS MRCC KOPER, RECEIVED MAYDAY. MOTOR VESSEL VIKING, PROCEED TO POSITION. ALL OTHER STATIONS, SEELONCE MAYDAY. OUT");beep(1600,.2,.05);});}
+     later(1500,()=>spk("rx",vesMayday()));
+     later(4000,()=>{spk("dsc","DSC SPREJET: DISTRESS ACK od "+MRCC+" MRCC KOPER za "+VES.mmsi);spk("rx","MRCC KOPER (CH16): MAYDAY, "+VES.name+" "+VES.name+" "+VES.name+", THIS IS MRCC KOPER, RECEIVED MAYDAY. MOTOR VESSEL VIKING, PROCEED TO POSITION. ALL OTHER STATIONS, SEELONCE MAYDAY. OUT");beep(1600,.2,.05);});}
     if(e.type==="wait"){R.offsetMin+=5;render();spk("sys","(minilo je 5 minut — MRCC je prevzel vodenje, VIKING je ponesrečence že rešil; molk na CH 16 je bil pravilen)");}}},
  {id:"relay_flares",title:"Rdeče rakete na obzorju",desc:"Na smeri 270°, približno 3 NM stran, opaziš rdeče padalske rakete. Na CH 16 ne slišiš nobenega klica, DSC alarma ni bilo — ponesrečenec očitno nima delujočega radia.",
   setup:()=>spk("sys","Na obzorju (270°, ~3 NM) vidiš dve rdeči padalski raketi. CH 16 je tiho."),
@@ -952,6 +976,42 @@ SC.push(
    {h:"Izberi kanal 8 (CH ▲▼ ali ▲▼), vklopi dvojno poslušanje (DW) in preklopi moč na 1 W (H/L). Vrstni red je poljuben.",match:e=>(e.type==="channel"||e.type==="dw"||e.type==="power")&&R.ch===8&&R.dw&&!R.hi}
   ]}
 );
+/* različice: isti postopek, druga vsebina */
+const mayScn=(id,title,desc,natures,voice,ms)=>({id,title,desc,
+  steps:[{h:"MENU → DISTRESS ALERT → "+natures[0]+", nato tapni pokrov in drži DISTRESS 3 s.",match:isDistress,forbid:wrongNature(...natures)},
+         {h:"Na CH 16 počakaj DSC potrditev, nato PTT in oddaj MAYDAY.",voice,ch:16,match:voiceOk(16)}],
+  allowDistress:true,react:ackDistress(ms||5000)});
+/* kopija obstoječega scenarija; voices = {indeks koraka: id sporočila} */
+const variant=(base,o,voices)=>{const b=SC.find(s=>s.id===base);
+  return Object.assign({},b,o,{steps:b.steps.map((st,i)=>voices&&voices[i]?Object.assign({},st,{voice:voices[i]}):st)});};
+const indivForbid=(mmsi,cat,ch)=>e=>e.type==="dsc_individual"?(e.mmsi!==mmsi?{msg:"Napačen MMSI.",minor:true}:(e.cat!==cat?{msg:"Pravilna kategorija je "+cat+".",minor:true}:(e.ch!==ch?{msg:"Dogovorjeni kanal je "+ch+".",minor:true}:null))):null;
+
+SC.push(
+ mayScn("expl","Plinska jeklenka v kuhinji","V kuhinji je eksplodirala plinska jeklenka in ogenj se širi. Na krovu sta 2 osebi, ena ima hude opekline.",["FIRE/EXPLOSION"],"mayday_expl"),
+ mayScn("adrift","Sidro ne drži","Motor je odpovedal 200 m od skal. Piha močan jugo, sidro ne drži in čoln nese proti obali. Na krovu so 3 osebe.",["DISABLED ADRIFT"],"mayday_adrift"),
+ mayScn("capsize","Nenaden sunek vetra","Sunek vetra je jadrnico položil na bok, voda vdira skozi vhod v kabino, grozi prevrnitev. Na krovu sta 2 osebi.",["LISTING/CAPSIZE"],"mayday_capsize",4000),
+ mayScn("abandon","Splav ob boku","Voda je zalila strojnico in SIRENA bo v nekaj minutah potonila. Vse 4 osebe prestopajo v rešilni splav.",["ABANDONING SHIP","SINKING"],"mayday_abandon",4000),
+ variant("panpan",{id:"rudder",title:"Krmilo se ne odziva",desc:"Na odprtem morju, 5 NM od obale, je odpovedalo krmilo. Morje je mirno, v bližini ni plovil ali ovir. Na krovu sta 2 osebi. Potrebuješ vleko."},{1:"pan_rudder"}),
+ variant("medico",{id:"medico2",title:"Otrok z vročino",desc:"8-letni otrok ima od jutra visoko vročino in bruha, a je pri zavesti. Potrebuješ zdravniški nasvet. Pokliči MRCC Koper."},{1:"pan_med2"}),
+ variant("sec_wx",{id:"sec_light",title:"Ugasnjena luč pred marino",desc:"Ob vplutju v Izolo opaziš, da luč na vhodu v marino ne sveti. Opozori ostala plovila."},{1:"sec_light"}),
+ variant("false",{id:"false_kid",title:"Otrok in rdeča tipka",desc:"Otrok se je igral s postajo, odprl pokrov in držal rdečo tipko. Alarm je že odšel."}),
+ variant("rx_ack",{id:"rx_ack2",title:"Tuj alarm, dim na obzorju",desc:"Postaja prejme DSC alarm v stiski. Na obzorju vidiš dim; ponesrečenec je 2 NM od tebe in lahko pomagaš.",vessel:LUNA}),
+ variant("rx_relay",{id:"rx_relay2",title:"Tuj alarm, šibek signal",desc:"Postaja prejme DSC alarm v stiski. Si 15 NM stran, signal je šibek. Nihče ga ne potrdi.",vessel:DELFIN}),
+ {id:"sec_log",title:"Deblo na plovni poti",desc:"Na položaju 45°29,0' N, 013°25,5' E opaziš plavajoče deblo, dolgo okoli 10 m, nevarno za plovbo. Daljše opozorilo boš oddal na kanalu 77.",
+  steps:[
+   {h:"MENU → ALL SHIPS CALL → SAFETY → CH 16 → ENT.",match:e=>e.type==="dsc_allships"&&e.cat==="SAFETY",forbid:e=>e.type==="dsc_allships"&&e.cat!=="SAFETY"?{msg:"Navigacijsko opozorilo je SAFETY (SECURITE).",minor:true}:null},
+   {h:"Na CH 16 oddaj napoved SECURITE z delovnim kanalom 77.",voice:"sec_ann77",ch:16,match:voiceOk(16)},
+   {h:"Preklopi na kanal 77 (CH ▲▼).",match:e=>e.type==="channel"&&e.ch===77},
+   {h:"Na CH 77 oddaj vsebino opozorila.",voice:"sec_msg77",ch:77,match:voiceOk(77)}
+  ]},
+ {id:"routine2",title:"Vabilo na večerjo",desc:"Zasidran si v Strunjanskem zalivu. Pokliči jadrnico ALBATROS (MMSI 278987654), za pogovor predlagaj kanal 77 in jo povabi na večerjo ob 1900.",
+  steps:[
+   {h:"MENU → INDIVIDUAL CALL → 278987654 (Imenik) → ROUTINE → CH 77 → ENT.",match:e=>e.type==="dsc_individual"&&e.mmsi==="278987654"&&e.cat==="ROUTINE"&&e.ch===77,forbid:indivForbid("278987654","ROUTINE",77)},
+   {h:"Počakaj potrditev (postaja preklopi na 77). Nato PTT in povabi ALBATROS.",voice:"routine77",ch:77,match:e=>voiceOk(77)(e)&&S.flags.acked,forbid:needAck,
+    after:()=>later(1500,()=>spk("rx","ALBATROS (CH77): SIRENA, THIS IS ALBATROS, THANK YOU, WE WILL COME AT 1900. OUT"))}
+  ],react:e=>{if(e.type==="dsc_individual"&&e.mmsi==="278987654"&&e.cat==="ROUTINE"&&e.ch===77)indivAck("278987654","ALBATROS",77);}}
+);
+
 /* naključen vrstni red ob vsakem nalaganju, da seznam ne izda rešitve */
 SC.splice(0,SC.length,...shuffle(SC));
 
@@ -993,10 +1053,11 @@ function renderTask(){
 let MODE="learn";
 $("#modeSeg").onclick=e=>{const b=e.target.closest("button");if(!b)return;MODE=b.dataset.m;document.querySelectorAll("#modeSeg button").forEach(x=>x.classList.toggle("on",x===b));};
 function fillSel(){const best=store.get("sc",{});const cur=$("#scSel").value;$("#scSel").innerHTML=SC.map((s,i)=>`<option value="${i}">${i+1}. ${esc(s.title)}${best[s.id]===2?"  ✓✓":(best[s.id]?"  ✓":"")}</option>`).join("");if(cur)$("#scSel").value=cur;}
-function start(){clearTimers();closeComposerSilent();resetRadio();spkClear();const def=SC[+$("#scSel").value];S={def,step:0,mode:MODE,errors:[],crit:false,done:false,t0:Date.now(),flags:{}};
+function start(){clearTimers();closeComposerSilent();resetRadio();spkClear();const def=SC[+$("#scSel").value];VES=def.vessel||MARE;S={def,step:0,mode:MODE,errors:[],crit:false,done:false,t0:Date.now(),flags:{}};
   spk("sys","Scenarij: "+def.title);if(def.setup)def.setup();render();renderTask();$("#radio").scrollIntoView({behavior:"smooth",block:"start"});}
 function closeComposerSilent(){$("#cmp").classList.remove("on");C=null;}
 $("#startBtn").onclick=()=>{beep(800,.01,.001);start();};
+$("#rndBtn").onclick=()=>{const cur=+$("#scSel").value;let i;do{i=Math.floor(Math.random()*SC.length);}while(SC.length>1&&i===cur);$("#scSel").value=String(i);beep(800,.01,.001);start();};
 $("#freeBtn").onclick=()=>{clearTimers();closeComposerSilent();resetRadio();spkClear();S=null;spk("sys","Prosta vaja: preizkusi tipke in menije brez ocenjevanja.");
   $("#taskTitle").textContent="Prosta vaja";$("#taskDesc").textContent="Brez ocenjevanja. Alarm v stiski tu ne odide nikamor.";$("#taskSteps").innerHTML="";$("#taskHint").innerHTML="";$("#taskErrs").innerHTML="";$("#taskRes").innerHTML="";$("#waitBtn").style.display="none";render();};
 $("#waitBtn").onclick=()=>emit({type:"wait"});
